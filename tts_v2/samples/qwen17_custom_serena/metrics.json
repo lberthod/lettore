@@ -1,0 +1,82 @@
+{
+ "spec": "qwen:custom:Serena",
+ "load_s": 88.6,
+ "mean_gen_s": 7.15,
+ "rtf": 1.264,
+ "est_hours_12000": 23.8,
+ "est_hours_catalog": 36.7,
+ "rows": [
+  {
+   "n": 1,
+   "gen_s": 5.75,
+   "raw_dur_s": 3.04,
+   "dur_s": 3.04,
+   "rtf": 1.892,
+   "cps": 18.1,
+   "flags": [],
+   "lead_s": 0.08,
+   "tail_s": 0.06,
+   "max_gap_s": 0.12
+  },
+  {
+   "n": 2,
+   "gen_s": 6.24,
+   "raw_dur_s": 3.2,
+   "dur_s": 3.2,
+   "rtf": 1.95,
+   "cps": 14.7,
+   "flags": [],
+   "lead_s": 0.08,
+   "tail_s": 0.04,
+   "max_gap_s": 0.16
+  },
+  {
+   "n": 3,
+   "gen_s": 8.89,
+   "raw_dur_s": 6.48,
+   "dur_s": 6.48,
+   "rtf": 1.372,
+   "cps": 16.8,
+   "flags": [],
+   "lead_s": 0.08,
+   "tail_s": 0.06,
+   "max_gap_s": 0.4
+  },
+  {
+   "n": 4,
+   "gen_s": 5.7,
+   "raw_dur_s": 6.48,
+   "dur_s": 6.48,
+   "rtf": 0.88,
+   "cps": 16.8,
+   "flags": [],
+   "lead_s": 0.08,
+   "tail_s": 0.02,
+   "max_gap_s": 0.1
+  },
+  {
+   "n": 5,
+   "gen_s": 10.39,
+   "raw_dur_s": 7.36,
+   "dur_s": 7.36,
+   "rtf": 1.412,
+   "cps": 16.7,
+   "flags": [],
+   "lead_s": 0.08,
+   "tail_s": 0.06,
+   "max_gap_s": 0.22
+  },
+  {
+   "n": 6,
+   "gen_s": 5.9,
+   "raw_dur_s": 7.36,
+   "dur_s": 7.36,
+   "rtf": 0.801,
+   "cps": 12.0,
+   "flags": [],
+   "lead_s": 0.08,
+   "tail_s": 0.02,
+   "max_gap_s": 0.42
+  }
+ ]
+}

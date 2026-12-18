@@ -1,0 +1,82 @@
+{
+ "spec": "qwen:clone:/Users/loicberthod/Desktop/Coding/lettore-italiano/tts_v2/voices/marco.wav",
+ "load_s": 12.7,
+ "mean_gen_s": 4.14,
+ "rtf": 0.598,
+ "est_hours_12000": 13.8,
+ "est_hours_catalog": 21.3,
+ "rows": [
+  {
+   "n": 1,
+   "gen_s": 3.04,
+   "raw_dur_s": 5.12,
+   "dur_s": 4.3,
+   "rtf": 0.593,
+   "cps": 12.8,
+   "flags": [],
+   "lead_s": 0.84,
+   "tail_s": 0.22,
+   "max_gap_s": 0.28
+  },
+  {
+   "n": 2,
+   "gen_s": 2.48,
+   "raw_dur_s": 4.08,
+   "dur_s": 3.5,
+   "rtf": 0.607,
+   "cps": 13.4,
+   "flags": [],
+   "lead_s": 0.56,
+   "tail_s": 0.26,
+   "max_gap_s": 0.28
+  },
+  {
+   "n": 3,
+   "gen_s": 4.45,
+   "raw_dur_s": 7.6,
+   "dur_s": 7.06,
+   "rtf": 0.585,
+   "cps": 15.4,
+   "flags": [],
+   "lead_s": 0.54,
+   "tail_s": 0.24,
+   "max_gap_s": 0.5
+  },
+  {
+   "n": 4,
+   "gen_s": 4.78,
+   "raw_dur_s": 7.6,
+   "dur_s": 6.86,
+   "rtf": 0.629,
+   "cps": 15.9,
+   "flags": [],
+   "lead_s": 0.72,
+   "tail_s": 0.26,
+   "max_gap_s": 0.3
+  },
+  {
+   "n": 5,
+   "gen_s": 5.2,
+   "raw_dur_s": 9.12,
+   "dur_s": 8.36,
+   "rtf": 0.57,
+   "cps": 14.7,
+   "flags": [],
+   "lead_s": 0.66,
+   "tail_s": 0.34,
+   "max_gap_s": 0.3
+  },
+  {
+   "n": 6,
+   "gen_s": 4.88,
+   "raw_dur_s": 8.0,
+   "dur_s": 7.66,
+   "rtf": 0.61,
+   "cps": 11.5,
+   "flags": [],
+   "lead_s": 0.46,
+   "tail_s": 0.0,
+   "max_gap_s": 0.56
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "ref1": {
+  "hyp": "Ma il re risponde, ho promesso la mano di mia figlia a chi è intelligente, non a chi è ricco.",
+  "wer": 0.0
+ },
+ "ref2": {
+  "hyp": "Una notte, però, fa un sogno terribile e vede la bestia che muore lentamente in giardino vicino alle rose.",
+  "wer": 0.056
+ }
+}

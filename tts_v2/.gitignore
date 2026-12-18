@@ -1,0 +1,6 @@
+envs/
+out/
+logs/
+hf_cache/
+samples/**/*.wav
+__pycache__/

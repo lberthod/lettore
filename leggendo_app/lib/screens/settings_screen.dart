@@ -1,0 +1,153 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../audio/reader_audio.dart';
+import '../models.dart';
+import '../premium/premium.dart';
+import 'paywall_screen.dart';
+import '../store.dart';
+import '../ui/theme.dart';
+import 'onboarding_screen.dart';
+
+class SettingsScreen extends StatefulWidget {
+  const SettingsScreen({super.key});
+
+  @override
+  State<SettingsScreen> createState() => _SettingsScreenState();
+}
+
+class _SettingsScreenState extends State<SettingsScreen> {
+  int? _cache;
+
+  @override
+  void initState() {
+    super.initState();
+    _refreshCache();
+  }
+
+  Future<void> _refreshCache() async {
+    final n = await ReaderAudio.cacheBytes();
+    if (mounted) setState(() => _cache = n);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = context.watch<AppStore>();
+    final t = Theme.of(context);
+    return SafeArea(
+      child: ListView(
+        padding: const EdgeInsets.symmetric(vertical: 20),
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: Text(
+              'Réglages',
+              style: TextStyle(
+                fontFamily: readingFont,
+                fontSize: 28,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          Consumer<PremiumService>(
+            builder: (context, prem, _) => ListTile(
+              leading: Icon(
+                Icons.workspace_premium,
+                color: prem.isPremium ? Palette.olive : Palette.terracotta,
+              ),
+              title: Text(
+                prem.isPremium ? 'Premium activé' : 'Leggendo Premium',
+              ),
+              subtitle: Text(
+                prem.isPremium
+                    ? 'Merci ! Tout est débloqué sur cet appareil.'
+                    : 'Tout débloquer pour ${prem.price}, une seule fois',
+              ),
+              trailing: prem.isPremium
+                  ? null
+                  : TextButton(
+                      onPressed: prem.busy ? null : prem.restore,
+                      child: const Text('Restaurer'),
+                    ),
+              onTap: prem.isPremium ? null : () => showPaywall(context),
+            ),
+          ),
+          ListTile(
+            title: const Text('Mon niveau'),
+            subtitle: Text(levelDescriptions[s.level] ?? ''),
+            trailing: DropdownButton<String>(
+              value: s.level,
+              underline: const SizedBox(),
+              items: [
+                for (final l in levels)
+                  DropdownMenuItem(value: l, child: LevelBadge(l)),
+              ],
+              onChanged: (v) => s.update((x) => x.level = v!),
+            ),
+          ),
+          ListTile(
+            title: const Text('Objectif quotidien'),
+            trailing: DropdownButton<int>(
+              value: s.dailyGoalMinutes,
+              underline: const SizedBox(),
+              items: [
+                for (final m in [5, 10, 15, 20, 30])
+                  DropdownMenuItem(value: m, child: Text('$m min')),
+              ],
+              onChanged: (v) => s.update((x) => x.dailyGoalMinutes = v!),
+            ),
+          ),
+          ListTile(
+            title: const Text('Apparence'),
+            trailing: SegmentedButton<ThemeMode>(
+              showSelectedIcon: false,
+              segments: const [
+                ButtonSegment(
+                  value: ThemeMode.system,
+                  icon: Icon(Icons.brightness_auto),
+                ),
+                ButtonSegment(
+                  value: ThemeMode.light,
+                  icon: Icon(Icons.light_mode),
+                ),
+                ButtonSegment(
+                  value: ThemeMode.dark,
+                  icon: Icon(Icons.dark_mode),
+                ),
+              ],
+              selected: {s.themeMode},
+              onSelectionChanged: (v) => s.update((x) => x.themeMode = v.first),
+            ),
+          ),
+          const Divider(height: 32),
+          ListTile(
+            leading: const Icon(Icons.graphic_eq),
+            title: const Text('Audio téléchargé'),
+            subtitle: Text(
+              _cache == null
+                  ? '…'
+                  : '${(_cache! / 1e6).toStringAsFixed(1)} Mo — les textes déjà écoutés se réécoutent hors ligne',
+            ),
+            trailing: TextButton(
+              onPressed: () async {
+                await ReaderAudio.clearCache();
+                _refreshCache();
+              },
+              child: const Text('Vider'),
+            ),
+          ),
+          const Divider(height: 32),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: Text(
+              'Leggendo est gratuit, sans compte et sans publicité. Vos progrès et vos mots '
+              'restent sur cet appareil.\nleggendo.fr',
+              style: t.textTheme.bodySmall,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

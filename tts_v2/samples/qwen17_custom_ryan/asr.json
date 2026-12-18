@@ -1,0 +1,26 @@
+{
+ "1": {
+  "hyp": "La mattina Marco si sveglia presto e prepara il caffè.",
+  "wer": 0.0
+ },
+ "2": {
+  "hyp": "scusi professore non ho capito l'esercizio",
+  "wer": 0.0
+ },
+ "3": {
+  "hyp": "Pinocchio, che non aveva giudizio, vendete l'abescedario per comprare un biglietto del teatro dei Burattini.",
+  "wer": 0.125
+ },
+ "4": {
+  "hyp": "Nonostante la pioggia, migliaia di persone si erano radunate in piazza per ascoltare il discorso del sindaco.",
+  "wer": 0.0
+ },
+ "5": {
+  "hyp": "L'architettura di Palladio, ispirata ai modelli classici, influenzò profondamente l'edilizia europea dei secoli successivi.",
+  "wer": 0.0
+ },
+ "6": {
+  "hyp": "Nel 1861, dopo l'unificazione, l'Italia contava poco più di 22 milioni di abitanti.",
+  "wer": 0.067
+ }
+}
