@@ -79,6 +79,17 @@ def save_json_atomic(obj, path):
     os.replace(tmp, path)
 
 
+def free_device_memory():
+    import gc
+    gc.collect()
+    try:
+        import torch
+        if torch.backends.mps.is_available():
+            torch.mps.empty_cache()
+    except Exception:
+        pass
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default=DEFAULT_MODEL,
@@ -86,6 +97,10 @@ def main():
     ap.add_argument("--sentences", default=os.path.join(HERE, "out", "sentences.json"))
     ap.add_argument("--out", default=os.path.join(HERE, "out", "audio"))
     ap.add_argument("--only", nargs="*", help="textId, bookId ou bookId/chapterId")
+    ap.add_argument("--max-per-run", type=int, default=0,
+                    help="s'arrête (code 75) après N phrases : la mémoire MPS fuit, run_full.sh relance")
+    ap.add_argument("--batch-chars", type=int, default=2400,
+                    help="plafond nb de phrases x longueur de la plus longue (mémoire)")
     ap.add_argument("--batch", type=int, default=32, help="phrases par lot (Qwen : 32 ≈ 1,6 s/phrase sur M5 Pro)")
     ap.add_argument("--limit", type=int, default=0, help="nb max de phrases à générer (test)")
     ap.add_argument("--retries", type=int, default=2, help="régénérations si contrôle qualité KO")
@@ -147,10 +162,20 @@ def main():
     for job in todo:
         remaining[job[1]] = remaining.get(job[1], 0) + 1
     pending_align = []
-    for b in range(0, len(todo), a.batch):
+    # lots limités en nombre (--batch) ET en volume : lot de 32 phrases longues
+    # = processus tué par manque de mémoire, sans message (20 déc.)
+    lots, cur = [], []
+    for job in todo:
+        if cur and (len(cur) >= a.batch or
+                    (len(cur) + 1) * max(len(job[4]), *(len(j[4]) for j in cur)) > a.batch_chars):
+            lots.append(cur)
+            cur = []
+        cur.append(job)
+    if cur:
+        lots.append(cur)
+    for lot in lots:
         if stop["flag"]:
             break
-        lot = todo[b: b + a.batch]
         results = synth_batch(be, [j[4] for j in lot])
         for job, (wav, sr) in zip(lot, results):
             fid, outkey, i, disp, spoken, h, mp3 = job
@@ -171,12 +196,18 @@ def main():
                 touched.append(outkey)
                 pending_align.append(outkey)
         save_json_atomic(manifest, man_path)
+        free_device_memory()
         el = time.time() - t0
         print(f"[{done}/{len(todo)}] {lot[-1][1]} — {el/done:.2f} s/phrase, reste ~{(len(todo)-done)*el/done/3600:.1f} h",
               flush=True)
         if len(pending_align) >= 40:
             run_align(pending_align)
             pending_align = []
+        if a.max_per_run and done >= a.max_per_run:
+            run_align(pending_align)
+            save_json_atomic(manifest, man_path)
+            print(f"Pause mémoire après {done} phrases (relance par run_full.sh).", flush=True)
+            sys.exit(75)
     run_align(pending_align)
     save_json_atomic(manifest, man_path)
     bad = {k: v["qc"] for k, v in manifest.items() if v.get("qc")}
