@@ -86,7 +86,7 @@ def main():
     ap.add_argument("--sentences", default=os.path.join(HERE, "out", "sentences.json"))
     ap.add_argument("--out", default=os.path.join(HERE, "out", "audio"))
     ap.add_argument("--only", nargs="*", help="textId, bookId ou bookId/chapterId")
-    ap.add_argument("--batch", type=int, default=12, help="phrases par lot (Qwen : 12 ≈ 3x plus rapide)")
+    ap.add_argument("--batch", type=int, default=32, help="phrases par lot (Qwen : 32 ≈ 1,6 s/phrase sur M5 Pro)")
     ap.add_argument("--limit", type=int, default=0, help="nb max de phrases à générer (test)")
     ap.add_argument("--retries", type=int, default=2, help="régénérations si contrôle qualité KO")
     ap.add_argument("--align", action="store_true",
@@ -135,38 +135,49 @@ def main():
         subprocess.run([py, os.path.join(HERE, "align_words.py"), "--audio-dir", a.out,
                         "--sentences", a.sentences, "--keys", *keys], check=False)
 
-    # lots groupés par texte (pour aligner dès qu'un texte est complet)
-    by_key = {}
+    # Lots formés à travers les textes (des lots pleins vont ~2x plus vite que
+    # les restes de fin de texte). Un texte est aligné quand toutes ses phrases
+    # sont faites, par paquets de textes pour ne charger l'aligneur qu'une fois.
+    # longueurs proches dans un lot = moins de remplissage ; tri par fenêtres
+    # de 512 phrases pour que les textes se terminent quand même au fil de l'eau
+    W = 512
+    todo = [j for w in range(0, len(todo), W)
+            for j in sorted(todo[w:w + W], key=lambda j: len(j[4]))]
+    remaining = {}
     for job in todo:
-        by_key.setdefault(job[1], []).append(job)
-    for outkey, jobs in by_key.items():
-        for b in range(0, len(jobs), a.batch):
-            if stop["flag"]:
-                break
-            lot = jobs[b: b + a.batch]
-            results = synth_batch(be, [j[4] for j in lot])
-            for job, (wav, sr) in zip(lot, results):
-                fid, _, i, disp, spoken, h, mp3 = job
-                audio, info = postprocess(wav, sr)
-                flags, cps = qc_flags(spoken, len(audio) / sr, info)
-                tries = 0
-                while flags and tries < a.retries:  # nouvelle tentative, en solo
-                    tries += 1
-                    audio, info = postprocess(*be.synth(spoken))
-                    flags, cps = qc_flags(spoken, len(audio) / sr, info)
-                write_mp3(audio, sr, mp3)
-                manifest[fid] = {"hash": h, "dur": round(len(audio) / sr, 2), "cps": cps,
-                                 **({"qc": flags} if flags else {}),
-                                 **({"spoken": spoken} if spoken != disp else {})}
-                done += 1
-            save_json_atomic(manifest, man_path)
-            el = time.time() - t0
-            print(f"[{done}/{len(todo)}] {outkey} — {el/done:.2f} s/phrase, reste ~{(len(todo)-done)*el/done/3600:.1f} h",
-                  flush=True)
+        remaining[job[1]] = remaining.get(job[1], 0) + 1
+    pending_align = []
+    for b in range(0, len(todo), a.batch):
         if stop["flag"]:
             break
-        touched.append(outkey)
-        run_align([outkey])
+        lot = todo[b: b + a.batch]
+        results = synth_batch(be, [j[4] for j in lot])
+        for job, (wav, sr) in zip(lot, results):
+            fid, outkey, i, disp, spoken, h, mp3 = job
+            audio, info = postprocess(wav, sr)
+            flags, cps = qc_flags(spoken, len(audio) / sr, info)
+            tries = 0
+            while flags and tries < a.retries:  # nouvelle tentative, en solo
+                tries += 1
+                audio, info = postprocess(*be.synth(spoken))
+                flags, cps = qc_flags(spoken, len(audio) / sr, info)
+            write_mp3(audio, sr, mp3)
+            manifest[fid] = {"hash": h, "dur": round(len(audio) / sr, 2), "cps": cps,
+                             **({"qc": flags} if flags else {}),
+                             **({"spoken": spoken} if spoken != disp else {})}
+            done += 1
+            remaining[outkey] -= 1
+            if remaining[outkey] == 0:
+                touched.append(outkey)
+                pending_align.append(outkey)
+        save_json_atomic(manifest, man_path)
+        el = time.time() - t0
+        print(f"[{done}/{len(todo)}] {lot[-1][1]} — {el/done:.2f} s/phrase, reste ~{(len(todo)-done)*el/done/3600:.1f} h",
+              flush=True)
+        if len(pending_align) >= 40:
+            run_align(pending_align)
+            pending_align = []
+    run_align(pending_align)
     save_json_atomic(manifest, man_path)
     bad = {k: v["qc"] for k, v in manifest.items() if v.get("qc")}
     print(f"Terminé : {done} fichiers en {(time.time()-t0)/60:.1f} min ; {len(bad)} signalés QC dans le manifeste.")
