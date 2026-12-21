@@ -16,6 +16,14 @@ def pick_device():
     return "cpu"
 
 
+def max_tokens_for(texts, hz=12):
+    """Plafond de génération (codes audio à 12 Hz) : sans lui, une phrase qui
+    « oublie » de s'arrêter fait tourner tout le lot jusqu'à 4096 codes (~5 min).
+    Base : 8 caractères/s au plus lent, marge x1,6, minimum 4 s."""
+    longest = max(len(t) for t in texts)
+    return int(max(4.0, longest / 8.0) * hz * 1.6) + 24
+
+
 class Kokoro:
     name = "kokoro"
     def __init__(self, voice="if_sara", device=None, speed=1.0):
@@ -58,7 +66,8 @@ class Qwen:
                                                         instruct=self.instruct)
         else:
             wavs, sr = self.model.generate_voice_clone(text=text, language="Italian",
-                                                       voice_clone_prompt=self.prompt)
+                                                       voice_clone_prompt=self.prompt,
+                                                       max_new_tokens=max_tokens_for([text]))
         return np.asarray(wavs[0], dtype=np.float32), sr
 
     def synth_batch(self, texts):
@@ -69,7 +78,8 @@ class Qwen:
                                                         instruct=[self.instruct or ""] * n)
         elif self.mode == "clone":
             wavs, sr = self.model.generate_voice_clone(text=texts, language=["Italian"] * n,
-                                                       voice_clone_prompt=self.prompt)
+                                                       voice_clone_prompt=self.prompt,
+                                                       max_new_tokens=max_tokens_for(texts))
         else:
             return [self.synth(t) for t in texts]
         return [(np.asarray(w, dtype=np.float32), sr) for w in wavs]
