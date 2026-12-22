@@ -1902,7 +1902,7 @@
         "it": "I bambini giocano nel parco vicino a casa."
       }
     ],
-    "fr": "parc ; sobre, modéré",
+    "fr": "parc",
     "isVerb": false,
     "lemma": "parco",
     "pos": "sostantivo (maschile) / aggettivo",
@@ -5969,7 +5969,7 @@
         "it": "Il dolore persiste nonostante le cure."
       }
     ],
-    "fr": "persiste",
+    "fr": "persister",
     "isVerb": true,
     "lemma": "persistere",
     "pos": "verbo (intransitivo, irregolare) - presente indicativo, 3a persona singolare",
@@ -6262,7 +6262,7 @@
         "it": "Prima di partire pesiamo le valigie."
       }
     ],
-    "fr": "nous pesons",
+    "fr": "peser",
     "isVerb": true,
     "lemma": "pesare",
     "pos": "verbo (transitivo, regolare) - presente indicativo, 1a persona plurale",
@@ -6914,7 +6914,7 @@
         "it": "Cammina pian piano per non svegliare nessuno."
       }
     ],
-    "fr": "plat, plan ; doucement, lentement ; étage, plan, projet",
+    "fr": "étage ; plan, projet ; (adverbe) doucement, lentement ; (adjectif) plat ; piano",
     "isVerb": false,
     "lemma": "piano",
     "pos": "aggettivo / avverbio / sostantivo maschile",
@@ -12133,7 +12133,7 @@
         "it": "Devo prenderle prima che scadano."
       }
     ],
-    "fr": "les prendre",
+    "fr": "prendre, saisir ; attraper",
     "isVerb": true,
     "lemma": "prendere",
     "pos": "verbo (transitivo, irregolare) - infinito con pronome enclitico",
@@ -14848,7 +14848,7 @@
         "it": "L'architetto progettò la chiesa nel Cinquecento."
       }
     ],
-    "fr": "conçut / projeta",
+    "fr": "concevoir, projeter, planifier",
     "isVerb": true,
     "lemma": "progettare",
     "pos": "verbo (transitivo, regolare) - passato remoto, 3a persona singolare",
@@ -17692,5 +17692,19 @@
     "synonyms": [
       "patapunfete"
     ]
+  },
+  "prego": {
+    "definition_it": "Si dice per rispondere a «grazie» o per invitare qualcuno a fare qualcosa.",
+    "examples": [
+      {
+        "fr": "— Merci beaucoup ! — De rien !",
+        "it": "— Grazie mille! — Prego!"
+      }
+    ],
+    "fr": "je vous en prie, je t'en prie, de rien",
+    "isVerb": false,
+    "lemma": "prego",
+    "pos": "interiezione",
+    "synonyms": []
   }
 }

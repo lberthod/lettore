@@ -284,7 +284,10 @@ class _StreakBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final on = streak > 0;
+    final t = Theme.of(context);
+    final color = streak > 0
+        ? readableOn(Palette.terracotta, t.cardTheme.color!)
+        : t.colorScheme.onSurfaceVariant;
     return Tooltip(
       message: 'Jours de lecture consécutifs',
       child: Container(
@@ -296,18 +299,12 @@ class _StreakBadge extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
-              Icons.local_fire_department,
-              size: 20,
-              color: on ? Palette.terracotta : Colors.grey,
-            ),
+            Icon(Icons.local_fire_department, size: 20, color: color),
             const SizedBox(width: 4),
             Text(
               '$streak',
-              style: TextStyle(
-                fontWeight: FontWeight.w700,
-                color: on ? Palette.terracotta : Colors.grey,
-              ),
+              semanticsLabel: '$streak jours de lecture consécutifs',
+              style: TextStyle(fontWeight: FontWeight.w700, color: color),
             ),
           ],
         ),
@@ -381,7 +378,7 @@ class _PremiumBanner extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
           gradient: const LinearGradient(
-            colors: [Palette.terracotta, Color(0xFFD9824E)],
+            colors: [Palette.terracottaText, Color(0xFFAD5A22)],
           ),
         ),
         child: Row(
@@ -402,10 +399,7 @@ class _PremiumBanner extends StatelessWidget {
                   ),
                   Text(
                     '466 textes, classiques, chansons, flashcards, dictionnaire · $price une fois',
-                    style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.9),
-                      fontSize: 13,
-                    ),
+                    style: TextStyle(color: Colors.white, fontSize: 13),
                   ),
                 ],
               ),

@@ -5345,7 +5345,7 @@
         "it": "Le gride contro i bravi restavano lettera morta."
       }
     ],
-    "fr": "édit, proclamation publique (ancien)",
+    "fr": "cris (pluriel de « grido ») ; édit, proclamation publique (ancien)",
     "isVerb": false,
     "lemma": "grida",
     "pos": "sostantivo femminile (storico)",
@@ -6487,5 +6487,19 @@
       "appetitoso",
       "delizioso"
     ]
+  },
+  "governo": {
+    "definition_it": "L'insieme delle persone che dirigono uno Stato.",
+    "examples": [
+      {
+        "fr": "Le gouvernement a approuvé une nouvelle loi.",
+        "it": "Il governo ha approvato una nuova legge."
+      }
+    ],
+    "fr": "gouvernement",
+    "isVerb": false,
+    "lemma": "governo",
+    "pos": "sostantivo (m.)",
+    "synonyms": []
   }
 }

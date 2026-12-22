@@ -93,6 +93,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
+          tooltip: 'Fermer',
           icon: const Icon(Icons.close),
           onPressed: () => Navigator.pop(context),
         ),

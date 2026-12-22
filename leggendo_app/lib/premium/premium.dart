@@ -236,7 +236,7 @@ class Access {
   static const freeSavedWords = 30;
   static const freeDictionaryLookupsPerDay = 5;
   static const samplesPerLevel = 3;
-  static const freeDeckIds = {'essenziali_A1', 'mine'};
+  static const freeDeckIds = {'primi_passi', 'essenziali_A1', 'mine'};
 
   final bool premium;
   final Set<String> _sampleIds;

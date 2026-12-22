@@ -33,6 +33,9 @@ class LearnStore extends ChangeNotifier {
   static const assetPath = 'assets/learn/decks.json';
   static const mineDeckId = 'mine';
 
+  /// « Primi passi » : les tout premiers mots, avant les paquets de niveau.
+  static const firstDeckId = 'primi_passi';
+
   static const _kStates = 'learn.states';
   static const _kMine = 'learn.mine';
   static const _kMineIds = 'learn.mineIds';
@@ -252,11 +255,14 @@ class LearnStore extends ChangeNotifier {
   }
 
   /// Active le deck « Essenziali » du niveau de l'utilisateur si aucun deck
-  /// n'est encore actif.
+  /// n'est encore actif ; un débutant commence par « Primi passi ».
   void ensureDefaultDeck(String level) {
     if (activeDecks.isNotEmpty || !hasDecks) return;
     final d = library.deck('essenziali_$level') ?? library.decks.first;
-    activeDecks.add(d.id);
+    if (level == 'A1' && library.deck(firstDeckId) != null) {
+      activeDecks.add(firstDeckId);
+    }
+    if (!activeDecks.contains(d.id)) activeDecks.add(d.id);
     _changed();
   }
 
@@ -272,9 +278,17 @@ class LearnStore extends ChangeNotifier {
   /// Candidats de la file globale : toutes les cartes déjà vues, puis les
   /// nouvelles des decks actifs (et des mots sauvés) en alternance.
   List<String> _globalCandidates() {
+    bool fresh(String id) => states[id]?.isNew ?? true;
+    // tant que « Primi passi » n'est pas fini, il passe avant les autres decks
+    final first = isActive(firstDeckId)
+        ? library.deck(firstDeckId)?.cardIds ?? const <String>[]
+        : const <String>[];
     final sources = [
       if (_mineIds.isNotEmpty) _mineIds,
-      for (final id in activeDecks) ?library.deck(id)?.cardIds,
+      if (first.any(fresh))
+        first
+      else
+        for (final id in activeDecks) ?library.deck(id)?.cardIds,
     ];
     final silenced = _silenced();
     final out = <String>[
@@ -386,13 +400,30 @@ class LearnStore extends ChangeNotifier {
     return out;
   }
 
+  /// Mots des autres cartes de même sens : « acquistare » est une réponse
+  /// juste pour « acheter », au même titre que « comprare ».
+  List<String> synonyms(VocabCard c) {
+    Set<String> senses(String fr) => {
+      for (final s in fr.toLowerCase().split(RegExp('[,;]')))
+        s.replaceAll(RegExp(r'\([^)]*\)'), '').trim(),
+    };
+    final main = senses(c.fr).first;
+    return [
+      for (final o in library.cards.values)
+        if (o.id != c.id && o.pos == c.pos && senses(o.fr).first == main) o.it,
+    ];
+  }
+
   /// Autres cartes du même deck (ou de la bibliothèque) pour les QCM.
   List<VocabCard> distractors(VocabCard c, {int n = 3, Deck? deck}) {
     final pool = <VocabCard>[];
     final ids = deck?.cardIds ?? library.cards.keys.toList();
     for (final id in ids) {
       final o = card(id);
-      if (o != null && o.id != c.id && o.fr != c.fr) pool.add(o);
+      if (o == null || o.id == c.id || o.fr == c.fr) continue;
+      // hors deck : mêmes niveaux, pour des choix de difficulté comparable
+      if (deck == null && o.level != c.level) continue;
+      pool.add(o);
     }
     if (pool.length < n) {
       for (final o in library.cards.values) {

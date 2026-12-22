@@ -141,7 +141,7 @@ class _FlashcardSessionScreenState extends State<FlashcardSessionScreen> {
     if (_answered) return;
     final accepted = _ex == Exercise.cloze
         ? [c.clozeAnswer]
-        : [c.it, c.display, ?c.form];
+        : [c.it, c.display, ?c.form, ..._learn.synonyms(c)];
     setState(() {
       _match = checkAnswer(_input.text, accepted);
       _answered = true;
@@ -310,6 +310,7 @@ class _FlashcardSessionScreenState extends State<FlashcardSessionScreen> {
                 children: [
                   Text(c.display, textAlign: TextAlign.center, style: big),
                   IconButton(
+                    tooltip: 'Écouter le mot',
                     icon: const Icon(Icons.volume_up_outlined),
                     onPressed: () => _say(c.it),
                   ),
@@ -338,6 +339,7 @@ class _FlashcardSessionScreenState extends State<FlashcardSessionScreen> {
             children: [
               Text(c.display, textAlign: TextAlign.center, style: big),
               IconButton(
+                tooltip: 'Écouter le mot',
                 icon: const Icon(Icons.volume_up_outlined),
                 onPressed: () => _say(c.it),
               ),
@@ -355,6 +357,7 @@ class _FlashcardSessionScreenState extends State<FlashcardSessionScreen> {
           child: Column(
             children: [
               IconButton.filledTonal(
+                tooltip: 'Écouter le mot',
                 iconSize: 44,
                 padding: const EdgeInsets.all(18),
                 icon: const Icon(Icons.volume_up),
@@ -592,7 +595,7 @@ class _ChoiceButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = Theme.of(context);
     final color = switch (state) {
-      true => Palette.olive,
+      true => t.colorScheme.secondary,
       false => t.colorScheme.error,
       null => t.colorScheme.outlineVariant,
     };
@@ -700,14 +703,14 @@ class _Feedback extends StatelessWidget {
     final t = Theme.of(context);
     final (String? verdict, Color color) = switch (match) {
       null => (null, t.colorScheme.primary),
-      AnswerMatch.exact => ('Esatto !', Palette.olive),
+      AnswerMatch.exact => ('Esatto !', t.colorScheme.secondary),
       AnswerMatch.accents => (
         'Juste, attention aux accents',
-        Colors.orange.shade800,
+        readableOn(Colors.orange.shade800, t.cardTheme.color!),
       ),
       AnswerMatch.typo => (
         'Presque : une lettre de différence',
-        Colors.orange.shade800,
+        readableOn(Colors.orange.shade800, t.cardTheme.color!),
       ),
       AnswerMatch.wrong => ('Pas tout à fait', t.colorScheme.error),
     };
@@ -740,6 +743,7 @@ class _Feedback extends StatelessWidget {
                   ),
                 ),
                 IconButton(
+                  tooltip: 'Écouter le mot',
                   icon: const Icon(Icons.volume_up_outlined),
                   onPressed: () => onSay(card.it),
                 ),
@@ -798,7 +802,7 @@ class _RatingBar extends StatelessWidget {
     Color colorOf(Rating r) => switch (r) {
       Rating.again => t.colorScheme.error,
       Rating.hard => Colors.orange.shade800,
-      Rating.good => Palette.olive,
+      Rating.good => t.colorScheme.secondary,
       Rating.easy => const Color(0xFF3D85A8),
     };
     return Row(
@@ -837,9 +841,19 @@ class _RateButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fg = highlighted ? Colors.white : color;
+    final surface = Theme.of(context).colorScheme.surface;
+    final bg = Color.alphaBlend(
+      color.withValues(alpha: highlighted ? 1 : 0.12),
+      surface,
+    );
+    // sur le bouton suggéré : texte clair ou sombre selon la couleur
+    final fg = highlighted
+        ? (contrastRatio(Colors.white, bg) >= 4.5
+              ? Colors.white
+              : Palette.night)
+        : readableOn(color, bg);
     return Material(
-      color: highlighted ? color : color.withValues(alpha: 0.1),
+      color: bg,
       borderRadius: BorderRadius.circular(12),
       child: InkWell(
         borderRadius: BorderRadius.circular(12),

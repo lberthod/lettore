@@ -257,7 +257,10 @@ void main() {
       expect(file.existsSync(), isTrue, reason: 'lancer tool/build_decks.py');
       expect(file.lengthSync(), lessThan(3 * 1024 * 1024));
       final lib = diskLibrary();
-      final levels = lib.decks.where((d) => d.kind == DeckKind.level).toList();
+      // « Primi passi » est écrit à la main : vérifié dans lot2_test.dart
+      final levels = lib.decks
+          .where((d) => d.kind == DeckKind.level && d.level != null)
+          .toList();
       expect(
         [for (final d in levels) d.level],
         ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'],
@@ -280,9 +283,11 @@ void main() {
           expect(c.fr, isNotEmpty);
           expect(c.ex, isNotNull);
           expect(c.exFr, isNotNull);
-          expect(c.textId, isNotNull);
         }
       }
+      // seules les cartes écrites à la main n'ont pas de texte source
+      final handmade = lib.cards.values.where((c) => c.textId == null);
+      expect(handmade.length, lessThan(130));
       // les formes de la phrase d'exemple se retrouvent pour la phrase à trous
       final withCloze = lib.cards.values.where((c) => c.cloze != null).length;
       expect(withCloze / lib.cards.length, greaterThan(0.95));
@@ -297,7 +302,7 @@ void main() {
       final texts = Directory('assets/content/texts');
       if (!texts.existsSync()) return; // catalogue non synchronisé
       final lib = diskLibrary();
-      final ids = lib.cards.values.map((c) => c.textId).toSet();
+      final ids = {for (final c in lib.cards.values) ?c.textId};
       for (final id in ids) {
         expect(File('${texts.path}/$id.json').existsSync(), isTrue, reason: id);
       }

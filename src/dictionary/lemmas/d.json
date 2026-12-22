@@ -1115,7 +1115,7 @@
         "it": "Lo scienziato definì con precisione il fenomeno osservato."
       }
     ],
-    "fr": "il/elle définit",
+    "fr": "définir",
     "isVerb": true,
     "lemma": "definire",
     "pos": "verbo (transitivo, irregolare) - passato remoto",
@@ -6828,7 +6828,7 @@
         "it": "Studiò la materia per anni, diventandone un esperto."
       }
     ],
-    "fr": "en en devenant",
+    "fr": "devenir",
     "isVerb": true,
     "lemma": "diventare",
     "pos": "verbo (intransitivo, irregolare) - gerundio + pronome",
@@ -8916,6 +8916,22 @@
     "register": "letterario",
     "synonyms": [
       "giorno"
+    ]
+  },
+  "dipinto": {
+    "definition_it": "Opera realizzata con i colori su tela, legno o muro.",
+    "examples": [
+      {
+        "fr": "Le tableau est accroché dans le salon.",
+        "it": "Il dipinto è appeso in salotto."
+      }
+    ],
+    "fr": "tableau, peinture",
+    "isVerb": false,
+    "lemma": "dipinto",
+    "pos": "sostantivo (m.)",
+    "synonyms": [
+      "quadro"
     ]
   }
 }

@@ -7020,5 +7020,21 @@
       "gettare",
       "lanciare"
     ]
+  },
+  "battuta": {
+    "definition_it": "Frase spiritosa, oppure frase detta da un attore.",
+    "examples": [
+      {
+        "fr": "Marco fait toujours une plaisanterie pour nous faire rire.",
+        "it": "Marco fa sempre una battuta per farci ridere."
+      }
+    ],
+    "fr": "plaisanterie, bon mot ; réplique",
+    "isVerb": false,
+    "lemma": "battuta",
+    "pos": "sostantivo (f.)",
+    "synonyms": [
+      "scherzo"
+    ]
   }
 }

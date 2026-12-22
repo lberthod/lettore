@@ -31,6 +31,8 @@ import re
 import sys
 from collections import Counter, defaultdict
 
+from carte_manuali import CARTE, GLOSS, MOTS_EXCLUS, NON_A1, TESTI_ESCLUSI, primi_passi
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 APP = os.path.dirname(HERE)
 ROOT = os.path.dirname(APP)
@@ -86,6 +88,26 @@ DET_GENDER = {
        "sua nostra vostra".split()},
 }
 
+# Déterminants qui annoncent un nom : « il posto » n'illustre pas « porre ».
+# (la, lo, le, gli, i sont exclus : ce sont aussi des pronoms, « lo vedo ».)
+NOUN_DET = set(
+    """il un uno una del dello della dei degli delle al allo alla ai agli alle
+    nel nello nella nei negli nelle dal dallo dalla dai dagli dalle sul sullo
+    sulla sui sugli sulle quel quella quei quelle questa queste questi mio mia
+    tuo tua suo sua nostro nostra miei suoi sue mie l dell nell all sull dall
+    quest quell gli i ogni qualche""".split()
+)
+
+# Mots qui précèdent d'ordinaire un nom : « un porto », pas « vi porto ».
+BEFORE_NOUN = NOUN_DET | set(
+    """la lo le di d a ad da in con per su senza tra fra e o due tre quattro
+    cinque sei sette otto nove dieci venti cento mille molto molta molti molte
+    tanto tanta tanti tante poco poca pochi poche altro altra altri altre loro
+    questo quello quanti quante più grande grandi piccolo piccola piccoli
+    piccole bel bella bello belle bei buon buona nuovo nuova nuovi nuove primo
+    prima primi prime ultimo ultima vecchio vecchia che c""".split()
+)
+
 TOKEN_RE = re.compile(r"[^\W\d_]+", re.UNICODE)
 
 
@@ -132,6 +154,11 @@ def clean_gloss(fr: str, limit: int = 48, verb: bool = False) -> str:
             break
         out += ", " + p
     return out
+
+
+def short_gloss(fr: str, senses: int = 3) -> str:
+    """Une carte se retient mieux avec trois sens au plus."""
+    return ", ".join(fr.split(", ")[:senses])
 
 
 def clean_sentence(s: str) -> str:
@@ -280,7 +307,7 @@ def main() -> int:
     unit_info = {}  # unit -> dict(it, fr, pos, art) or None (exclu)
 
     def unit_of(w: str):
-        if w in STOP or len(w) < 2 or is_proper(w):
+        if w in STOP or w_index.get(w, w) in MOTS_EXCLUS or len(w) < 2 or is_proper(w):
             return None
         lemma = w_index.get(w) if use_dict else None
         key = lemma.lower() if lemma else w
@@ -338,8 +365,15 @@ def main() -> int:
             n = len(toks)
             if n < 3 or n > 22 or not fr_c:
                 continue
-            for w in {x.lower() for x in toks}:
-                sent_by_form[w].append((t["level"], t.get("category"), t["id"], it_c, fr_c, n))
+            if t["id"] in TESTI_ESCLUSI:
+                continue
+            low = [x.lower() for x in toks]
+            for w in set(low):
+                i = low.index(w)
+                after_det = i > 0 and low[i - 1] in NOUN_DET
+                sent_by_form[w].append(
+                    (t["level"], t.get("category"), t["id"], it_c, fr_c, n, after_det,
+                     i > 0 and low[i - 1] in BEFORE_NOUN))
 
     forms_of = defaultdict(Counter)  # unit -> form -> total occurrences
     for lv in LEVELS:
@@ -351,12 +385,18 @@ def main() -> int:
     def pick_example(unit: str, levels: set[str], theme: str | None = None):
         best = None
         forms = forms_of[unit]
+        pos = unit_info[unit].get("pos")
         for f, fc in forms.most_common(8):
-            for lv, th, tid, it, fr, n in sent_by_form.get(f, []):
+            for lv, th, tid, it, fr, n, after_det, noun_ok in sent_by_form.get(f, []):
                 if lv not in levels:
+                    continue
+                # un verbe précédé d'un déterminant est en fait un nom
+                if pos == "v" and after_det and not f.endswith("re"):
                     continue
                 score = abs(n - 9) + (0 if theme is None or th == theme else 4)
                 score -= min(fc, 50) / 50  # forme fréquente préférée
+                if pos == "n" and not noun_ok:
+                    score += 6  # « un porto » plutôt que « vi porto »
                 cand = (score, len(it), tid, it, fr, f, lv)
                 if best is None or cand < best:
                     best = cand
@@ -372,7 +412,7 @@ def main() -> int:
             return None
         _, _, tid, it, fr, form, _ = ex
         info = unit_info[unit]
-        c = {"it": info["it"], "fr": info["fr"], "level": level, "textId": tid,
+        c = {"it": info["it"], "fr": GLOSS.get(unit) or short_gloss(info["fr"]), "level": level, "textId": tid,
              "ex": it, "exFr": fr}
         if form != info["it"].lower():
             c["form"] = form
@@ -380,13 +420,26 @@ def main() -> int:
             c["art"] = info["art"]
         if info.get("pos"):
             c["pos"] = info["pos"]
+        c.update(CARTE.get(unit, {}))
+        for k in [k for k, v in c.items() if v is None]:
+            del c[k]
         cards[unit] = c
         return unit
 
-    decks = []
+    # --- Primi passi : écrit à la main, avant les paquets calculés ---------
+    primi = primi_passi()
+    cards.update(primi)
+    decks = [{
+        "id": "primi_passi",
+        "kind": "level",
+        "title": "Primi passi",
+        "subtitle": f"Les {len(primi)} premiers mots : saluer, demander, compter",
+        "icon": "👋",
+        "cards": list(primi),
+    }]
 
     # --- Essenziali par niveau -------------------------------------------
-    assigned = set()
+    assigned = set(primi)
     for i, lv in enumerate(LEVELS):
         u_occ, u_df = Counter(), Counter()
         for w, c in occ[lv].items():
@@ -397,7 +450,8 @@ def main() -> int:
         for u in u_occ:
             u_df[u] = sum(1 for d in unit_docs[u] if text_level[d] == lv)
         ranked = sorted(
-            (u for u in u_occ if u not in assigned and u_df[u] >= LEVEL_MIN_DF),
+            (u for u in u_occ if u not in assigned and u_df[u] >= LEVEL_MIN_DF
+             and not (lv == "A1" and u in NON_A1)),
             key=lambda u: (-(math.sqrt(u_occ[u]) * u_df[u]), u),
         )
         ids = []

@@ -138,13 +138,14 @@ class _LearnScreenState extends State<LearnScreen> {
     final (due, fresh) = learn.counts();
     final levelDecks = [
       for (final d in learn.library.decks)
-        if (d.kind == DeckKind.level) d,
+        if (d.kind == DeckKind.level && d.id != LearnStore.firstDeckId) d,
     ];
     final themeDecks = [
       for (final d in learn.library.decks)
         if (d.kind == DeckKind.theme) d,
     ];
     final mine = learn.mineDeck;
+    final first = learn.library.deck(LearnStore.firstDeckId);
 
     return Scaffold(
       appBar: AppBar(
@@ -211,6 +212,10 @@ class _LearnScreenState extends State<LearnScreen> {
           if (mine != null) ...[
             const _Section('Le mie parole'),
             _DeckTile(deck: mine, onTap: () => _open(mine)),
+          ],
+          if (first != null) ...[
+            const _Section('Pour commencer'),
+            _DeckTile(deck: first, onTap: () => _open(first)),
           ],
           const _Section('Essenziali'),
           Padding(
@@ -416,7 +421,8 @@ class _Forecast extends StatelessWidget {
             Text('Prochains 7 jours', style: t.textTheme.titleSmall),
             const SizedBox(height: 10),
             SizedBox(
-              height: 92,
+              // les libellés grandissent avec la taille de texte du téléphone
+              height: 60 + MediaQuery.textScalerOf(context).scale(34),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
@@ -480,6 +486,7 @@ class _DeckTile extends StatelessWidget {
     final color = deck.level != null
         ? Palette.levelColors[deck.level] ?? t.colorScheme.primary
         : t.colorScheme.secondary;
+    final locked = !context.watch<Access>().canUseDeck(deck.id);
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
       child: Pressable(
@@ -573,11 +580,13 @@ class _DeckTile extends StatelessWidget {
                     const SizedBox(width: 12)
                   else
                     IconButton(
-                      tooltip: active
+                      tooltip: locked && !active
+                          ? 'Deck Premium'
+                          : active
                           ? 'Retirer du ripasso del giorno'
                           : 'Ajouter au ripasso del giorno',
                       icon: Icon(
-                        !context.watch<Access>().canUseDeck(deck.id)
+                        locked
                             ? Icons.lock_outline
                             : active
                             ? Icons.bookmark

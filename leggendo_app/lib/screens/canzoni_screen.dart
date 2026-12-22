@@ -39,7 +39,9 @@ class CanzoniScreen extends StatelessWidget {
         ),
       ),
       body: ListView(
-        padding: const EdgeInsets.only(bottom: 24),
+        padding: EdgeInsets.only(
+          bottom: 24 + MediaQuery.paddingOf(context).bottom,
+        ),
         children: [
           SceneHeader(
             path: ArtPath.scene('musica'),

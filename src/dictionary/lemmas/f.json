@@ -3849,7 +3849,7 @@
         "it": "Il re finanziò la spedizione con oro e navi."
       }
     ],
-    "fr": "il/elle finança",
+    "fr": "financer",
     "isVerb": true,
     "lemma": "finanziare",
     "pos": "verbo (transitivo) - passato remoto",
@@ -4272,7 +4272,7 @@
         "it": "Le arti fiorirono a Firenze durante il Rinascimento."
       }
     ],
-    "fr": "ils/elles fleurirent",
+    "fr": "fleurir",
     "isVerb": true,
     "lemma": "fiorire",
     "pos": "verbo (intransitivo) - passato remoto",
@@ -6028,7 +6028,7 @@
         "it": "C'è un foro nel muro."
       }
     ],
-    "fr": "trou / forum",
+    "fr": "trou ; forum (place antique)",
     "isVerb": false,
     "lemma": "foro",
     "pos": "sostantivo maschile",
@@ -6336,7 +6336,7 @@
         "it": "La statua era così bella che decisi di fotografarla."
       }
     ],
-    "fr": "la photographier",
+    "fr": "photographier",
     "isVerb": true,
     "lemma": "fotografare",
     "pos": "verbo (transitivo) - infinito + pronome",
@@ -7458,7 +7458,7 @@
         "it": "Al ristorante abbiamo ordinato calamari fritti."
       }
     ],
-    "fr": "frits",
+    "fr": "frire",
     "isVerb": true,
     "lemma": "friggere",
     "pos": "verbo (transitivo) - participio passato, plurale maschile",
@@ -8370,7 +8370,7 @@
         "it": "Il piano funzionò meglio del previsto."
       }
     ],
-    "fr": "il/elle fonctionna",
+    "fr": "fonctionner, marcher",
     "isVerb": true,
     "lemma": "funzionare",
     "pos": "verbo (intransitivo) - passato remoto",
@@ -8762,5 +8762,19 @@
     "synonyms": [
       "avvenire"
     ]
+  },
+  "fischio": {
+    "definition_it": "Suono acuto fatto con le labbra o con un fischietto.",
+    "examples": [
+      {
+        "fr": "Au coup de sifflet de l'arbitre, le match est terminé.",
+        "it": "Al fischio dell'arbitro la partita è finita."
+      }
+    ],
+    "fr": "sifflement, coup de sifflet",
+    "isVerb": false,
+    "lemma": "fischio",
+    "pos": "sostantivo (m.)",
+    "synonyms": []
   }
 }

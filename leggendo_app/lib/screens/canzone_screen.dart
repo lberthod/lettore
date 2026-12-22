@@ -314,6 +314,11 @@ class _CanzoneScreenState extends State<CanzoneScreen> {
             )
           else
             IconButton.filled(
+              tooltip: _error != null
+                  ? 'Réessayer'
+                  : _playing
+                  ? 'Pause'
+                  : 'Écouter la chanson',
               iconSize: 30,
               onPressed: _error != null
                   ? _load

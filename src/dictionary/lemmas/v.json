@@ -511,7 +511,7 @@
         "it": "Il regista valorizzò il talento dei giovani attori."
       }
     ],
-    "fr": "il/elle valorisa, mit en valeur",
+    "fr": "valoriser, mettre en valeur",
     "isVerb": true,
     "lemma": "valorizzare",
     "pos": "verbo (transitivo, regolare) - passato remoto, 3a persona singolare",
@@ -2504,7 +2504,7 @@
         "it": "Aspetta un attimo, verifico subito la disponibilità."
       }
     ],
-    "fr": "je vérifie / vérifier",
+    "fr": "vérifier, contrôler",
     "isVerb": true,
     "lemma": "verificare",
     "pos": "verbo (transitivo, regolare) - presente indicativo, 1a persona singolare",
@@ -4644,7 +4644,7 @@
         "it": "Il museo è bellissimo, ti consiglio di visitarlo."
       }
     ],
-    "fr": "le visiter / visiter",
+    "fr": "visiter",
     "isVerb": true,
     "lemma": "visitare",
     "pos": "verbo (transitivo, regolare) - infinito + pronome clitico 'lo'",
@@ -4835,7 +4835,7 @@
         "it": "Sulla collina crescono filari di vite."
       }
     ],
-    "fr": "vigne, vis",
+    "fr": "vigne ; vis ; (pluriel de « vita ») vies",
     "isVerb": false,
     "lemma": "vite",
     "pos": "sostantivo (f.)",
@@ -5435,7 +5435,7 @@
         "it": "Non so se domani i clienti vorranno ancora questo prodotto."
       }
     ],
-    "fr": "ils/elles voudront / vouloir",
+    "fr": "vouloir",
     "isVerb": true,
     "lemma": "volere",
     "pos": "verbo (transitivo, irregolare) - futuro semplice, 3a persona plurale",

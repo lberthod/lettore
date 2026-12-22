@@ -250,7 +250,7 @@
   "temeva": "temere",
   "temevano": "temere",
   "temevo": "temere",
-  "temi": "temere",
+  "temi": "tema",
   "temo": "temere",
   "temono": "temere",
   "tempaccio": "tempaccio",
@@ -281,7 +281,7 @@
   "tenace": "tenace",
   "tenaci": "tenace",
   "tenacia": "tenacia",
-  "tende": "tendere",
+  "tende": "tenda",
   "tendendo": "tendere",
   "tendenza": "tendenza",
   "tendenze": "tendenza",
@@ -545,7 +545,7 @@
   "tirarlo": "tirare",
   "tirarmi": "tirare",
   "tirarono": "tirare",
-  "tirarsi": "tirare",
+  "tirarsi": "tirarsi",
   "tirarti": "tirare",
   "tirassero": "tirare",
   "tirasti": "tirare",
@@ -593,7 +593,7 @@
   "toccherai": "toccare",
   "toccherà": "toccare",
   "tocchiamo": "toccare",
-  "tocco": "toccare",
+  "tocco": "tocco",
   "toccò": "toccare",
   "toga": "toga",
   "toghe": "toga",
@@ -1258,5 +1258,6 @@
   "tuttoché": "tuttoché",
   "tuttora": "tuttora",
   "tè": "tè",
-  "tòrre": "togliere"
+  "tòrre": "togliere",
+  "tenda": "tenda"
 }

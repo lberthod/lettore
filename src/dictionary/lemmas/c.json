@@ -3296,7 +3296,7 @@
         "it": "Un forte senso del dovere caratterizzava quel generale."
       }
     ],
-    "fr": "caractérisait",
+    "fr": "caractériser",
     "isVerb": true,
     "lemma": "caratterizzare",
     "pos": "verbo (transitivo, regolare)",
@@ -10648,7 +10648,7 @@
         "it": "Le battaglie più combattute avvennero nel 1943."
       }
     ],
-    "fr": "combattues, disputées",
+    "fr": "combattre, lutter",
     "isVerb": true,
     "lemma": "combattere",
     "pos": "verbo (irregolare, participio passato)/aggettivo (f. pl.)",
@@ -11690,7 +11690,7 @@
         "it": "Compiliamo insieme il modulo per la ricetta medica."
       }
     ],
-    "fr": "nous remplissons",
+    "fr": "remplir (un formulaire), compiler",
     "isVerb": true,
     "lemma": "compilare",
     "pos": "verbo (transitivo, regolare)",
@@ -13365,7 +13365,7 @@
         "it": "Confermo la prenotazione per le otto."
       }
     ],
-    "fr": "je confirme",
+    "fr": "confirmer",
     "isVerb": true,
     "lemma": "confermare",
     "pos": "verbo (transitivo, regolare)",
@@ -14286,7 +14286,7 @@
         "it": "Sono felice di conoscerti finalmente."
       }
     ],
-    "fr": "te connaître",
+    "fr": "connaître",
     "isVerb": true,
     "lemma": "conoscere",
     "pos": "verbo (transitivo, irregolare) + pronome clitico",
@@ -14650,7 +14650,7 @@
         "it": "Ti consiglierei di provare il ristorante vicino al mercato."
       }
     ],
-    "fr": "je conseillerais",
+    "fr": "conseiller",
     "isVerb": true,
     "lemma": "consigliare",
     "pos": "verbo (transitivo, regolare)",
@@ -15797,7 +15797,7 @@
         "it": "Il testimone contraddiceva la versione ufficiale dei fatti."
       }
     ],
-    "fr": "contredisait",
+    "fr": "contredire",
     "isVerb": true,
     "lemma": "contraddire",
     "pos": "verbo (transitivo, irregolare)",
@@ -19154,7 +19154,7 @@
         "it": "Spero che il bambino cresca sano e forte."
       }
     ],
-    "fr": "qu'il/elle grandisse, croisse",
+    "fr": "grandir, croître, pousser",
     "isVerb": true,
     "lemma": "crescere",
     "pos": "verbo (intransitivo, irregolare) - congiuntivo presente",
@@ -19541,7 +19541,7 @@
         "it": "La vecchia torre è crollata durante il terremoto."
       }
     ],
-    "fr": "effondrée, écroulée",
+    "fr": "s'effondrer, s'écrouler",
     "isVerb": true,
     "lemma": "crollare",
     "pos": "verbo (intransitivo) - participio passato, forma femminile",
@@ -20331,7 +20331,7 @@
         "it": "La mostra è stata curata da un famoso storico dell'arte."
       }
     ],
-    "fr": "soignée, organisée avec soin",
+    "fr": "soigner, prendre soin de",
     "isVerb": true,
     "lemma": "curare",
     "pos": "verbo (transitivo) - participio passato, forma femminile",
@@ -20583,5 +20583,79 @@
       "proteggere",
       "conservare"
     ]
+  },
+  "critica": {
+    "definition_it": "Giudizio su un'opera o sul comportamento di qualcuno.",
+    "examples": [
+      {
+        "fr": "Le film a reçu une bonne critique.",
+        "it": "Il film ha ricevuto una buona critica."
+      }
+    ],
+    "fr": "critique",
+    "isVerb": false,
+    "lemma": "critica",
+    "pos": "sostantivo (f.)",
+    "synonyms": [
+      "giudizio"
+    ]
+  },
+  "comando": {
+    "definition_it": "Ordine dato da chi ha autorità.",
+    "examples": [
+      {
+        "fr": "Le chien obéit à l'ordre de son maître.",
+        "it": "Il cane ubbidisce al comando del padrone."
+      }
+    ],
+    "fr": "ordre, commandement ; commande",
+    "isVerb": false,
+    "lemma": "comando",
+    "pos": "sostantivo (m.)",
+    "synonyms": [
+      "ordine"
+    ]
+  },
+  "contenuto": {
+    "definition_it": "Ciò che si trova dentro qualcosa, oppure l'argomento di un testo.",
+    "examples": [
+      {
+        "fr": "Vérifie le contenu de la valise.",
+        "it": "Controlla il contenuto della valigia."
+      }
+    ],
+    "fr": "contenu",
+    "isVerb": false,
+    "lemma": "contenuto",
+    "pos": "sostantivo (m.)",
+    "synonyms": []
+  },
+  "caduta": {
+    "definition_it": "Il fatto di cadere.",
+    "examples": [
+      {
+        "fr": "Après la chute, elle s'est relevée tout de suite.",
+        "it": "Dopo la caduta si è rialzata subito."
+      }
+    ],
+    "fr": "chute",
+    "isVerb": false,
+    "lemma": "caduta",
+    "pos": "sostantivo (f.)",
+    "synonyms": []
+  },
+  "casco": {
+    "definition_it": "Copricapo rigido che protegge la testa.",
+    "examples": [
+      {
+        "fr": "À moto, mets toujours ton casque !",
+        "it": "In moto metti sempre il casco!"
+      }
+    ],
+    "fr": "casque",
+    "isVerb": false,
+    "lemma": "casco",
+    "pos": "sostantivo (m.)",
+    "synonyms": []
   }
 }

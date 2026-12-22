@@ -5521,7 +5521,7 @@
         "it": "Napoleone fu incoronato imperatore nel 1804."
       }
     ],
-    "fr": "couronné",
+    "fr": "couronner",
     "isVerb": true,
     "lemma": "incoronare",
     "pos": "verbo (transitivo) - participio passato",
@@ -5947,7 +5947,7 @@
         "it": "Le continue guerre indebolirono l'impero."
       }
     ],
-    "fr": "ils/elles affaiblirent",
+    "fr": "affaiblir, rendre plus faible",
     "isVerb": true,
     "lemma": "indebolire",
     "pos": "verbo (transitivo) - passato remoto",
@@ -8060,7 +8060,7 @@
         "it": "Temo che questi eventi influenzino negativamente le vendite."
       }
     ],
-    "fr": "qu'ils/elles influencent",
+    "fr": "influencer, avoir un effet sur",
     "isVerb": true,
     "lemma": "influenzare",
     "pos": "verbo (transitivo) - congiuntivo presente",
@@ -9608,7 +9608,7 @@
         "it": "L'azienda innovò completamente il proprio sistema produttivo."
       }
     ],
-    "fr": "il/elle innova",
+    "fr": "innover",
     "isVerb": true,
     "lemma": "innovare",
     "pos": "verbo (transitivo) - passato remoto",

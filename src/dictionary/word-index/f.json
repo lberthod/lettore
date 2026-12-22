@@ -314,7 +314,7 @@
   "ferirsi": "ferire",
   "feriscono": "ferire",
   "ferita": "ferita",
-  "ferite": "ferire",
+  "ferite": "ferita",
   "feriti": "ferire",
   "ferito": "ferire",
   "ferma": "fermare",
@@ -351,7 +351,7 @@
   "fermi": "fermare",
   "fermiamo": "fermare",
   "fermiamoci": "fermare",
-  "fermo": "fermare",
+  "fermo": "fermo",
   "fermò": "fermare",
   "feroce": "feroce",
   "ferocemente": "ferocemente",
@@ -646,7 +646,7 @@
   "fisarmonica": "fisarmonica",
   "fiscale": "fiscale",
   "fiscali": "fiscale",
-  "fischi": "fischiare",
+  "fischi": "fischio",
   "fischia": "fischiare",
   "fischiai": "fischiare",
   "fischiando": "fischiare",
@@ -1195,5 +1195,6 @@
   "fé": "fede",
   "fïate": "fiata",
   "fóra": "forare",
-  "fóro": "foro"
+  "fóro": "foro",
+  "fischio": "fischio"
 }

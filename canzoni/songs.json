@@ -48,7 +48,7 @@
   "vocab": [["lunedì", "lundi"], ["venerdì", "vendredi"], ["domenica", "dimanche"], ["la settimana", "la semaine"], ["il lavoro", "le travail"], ["uscire", "sortir"], ["fino a tardi", "jusque tard"], ["pranzare", "déjeuner"]]},
 
  {"id": "la-mia-famiglia", "title": "La mia famiglia", "title_fr": "Ma famille", "level": "A1", "theme": "La famille",
-  "grammar": "Possessifs : mia madre, mio padre (sans article devant un nom de famille au singulier).",
+  "grammar": "Possessifs : mia madre, mio padre (sans article devant un nom de parenté au singulier).",
   "style": "warm acoustic ballad, acoustic guitar, soft strings, gentle cajon, tender female vocal, slow clear diction",
   "bpm": 84, "voice": "female",
   "sections": [

@@ -4377,7 +4377,7 @@
       "tu": "collegheresti",
       "lui/lei": "collegherebbe",
       "noi": "collegheremmo",
-      "voi": "collegereste",
+      "voi": "colleghereste",
       "loro": "collegherebbero"
     },
     "imperativo": {
@@ -6671,7 +6671,7 @@
   "conciliare": {
     "presente": {
       "io": "concilio",
-      "tu": "concilii",
+      "tu": "concili",
       "lui/lei": "concilia",
       "noi": "conciliamo",
       "voi": "conciliate",
@@ -9863,7 +9863,7 @@
   "contrariare": {
     "presente": {
       "io": "contrario",
-      "tu": "contrarii",
+      "tu": "contrari",
       "lui/lei": "contraria",
       "noi": "contrariamo",
       "voi": "contrariate",
@@ -10647,7 +10647,7 @@
       "tu": "coopereresti",
       "lui/lei": "coopererebbe",
       "noi": "coopereremmo",
-      "voi": "coopereste",
+      "voi": "cooperereste",
       "loro": "coopererebbero"
     },
     "imperativo": {
@@ -10889,7 +10889,7 @@
     "imperativo": {
       "tu": "coricati",
       "lei": "si corichi",
-      "noi": "coricamoci",
+      "noi": "corichiamoci",
       "voi": "coricatevi",
       "loro": "si corichino"
     }
@@ -10928,9 +10928,9 @@
       "loro": "correderanno"
     },
     "congiuntivoPresente": {
-      "io": "correda",
-      "tu": "correda",
-      "lui/lei": "correda",
+      "io": "corredi",
+      "tu": "corredi",
+      "lui/lei": "corredi",
       "noi": "corrediamo",
       "voi": "corrediate",
       "loro": "corredino"

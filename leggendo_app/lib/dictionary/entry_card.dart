@@ -437,18 +437,17 @@ class _Tag extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final c = tinted(context, color, a: 0.13);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.13),
+        color: c.bg,
         borderRadius: BorderRadius.circular(6),
       ),
       child: Text(
         text,
         style: TextStyle(
-          color: Theme.of(context).brightness == Brightness.dark
-              ? Color.lerp(color, Colors.white, 0.4)
-              : color,
+          color: c.fg,
           fontSize: 12,
           fontWeight: FontWeight.w600,
         ),

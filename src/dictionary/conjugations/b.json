@@ -498,7 +498,7 @@
     },
     "condizionale": {
       "io": "baluginerei",
-      "tu": "baluginereresti",
+      "tu": "balugineresti",
       "lui/lei": "baluginerebbe",
       "noi": "balugineremmo",
       "voi": "baluginereste",
@@ -1222,12 +1222,12 @@
       "loro": "beffavano"
     },
     "futuro": {
-      "io": "beffarò",
-      "tu": "beffarai",
-      "lui/lei": "beffarà",
-      "noi": "beffaremo",
-      "voi": "beffarete",
-      "loro": "beffaranno"
+      "io": "befferò",
+      "tu": "befferai",
+      "lui/lei": "befferà",
+      "noi": "befferemo",
+      "voi": "befferete",
+      "loro": "befferanno"
     },
     "congiuntivoPresente": {
       "io": "beffi",
@@ -1238,12 +1238,12 @@
       "loro": "beffino"
     },
     "condizionale": {
-      "io": "beffarei",
-      "tu": "beffaresti",
-      "lui/lei": "beffarebbe",
-      "noi": "beffaremmo",
-      "voi": "beffareste",
-      "loro": "beffarebbero"
+      "io": "befferei",
+      "tu": "befferesti",
+      "lui/lei": "befferebbe",
+      "noi": "befferemmo",
+      "voi": "beffereste",
+      "loro": "befferebbero"
     },
     "imperativo": {
       "tu": "beffa",
@@ -1429,9 +1429,9 @@
       "io": "benefico",
       "tu": "benefichi",
       "lui/lei": "benefica",
-      "noi": "beneficiamo",
+      "noi": "benefichiamo",
       "voi": "beneficate",
-      "loro": "benefìcano"
+      "loro": "beneficano"
     },
     "passatoProssimo": {
       "io": "ho beneficato",
@@ -1461,24 +1461,24 @@
       "io": "benefichi",
       "tu": "benefichi",
       "lui/lei": "benefichi",
-      "noi": "beneficiamo",
-      "voi": "beneficiate",
-      "loro": "benefìchino"
+      "noi": "benefichiamo",
+      "voi": "benefichiate",
+      "loro": "benefichino"
     },
     "condizionale": {
       "io": "beneficherei",
       "tu": "beneficheresti",
       "lui/lei": "beneficherebbe",
       "noi": "beneficheremmo",
-      "voi": "beneficherreste",
+      "voi": "benefichereste",
       "loro": "beneficherebbero"
     },
     "imperativo": {
       "tu": "benefica",
       "lei": "benefichi",
-      "noi": "beneficiamo",
+      "noi": "benefichiamo",
       "voi": "beneficate",
-      "loro": "benefìchino"
+      "loro": "benefichino"
     }
   },
   "beneficiare": {
@@ -1883,9 +1883,9 @@
   "biascicare": {
     "presente": {
       "io": "biascico",
-      "tu": "biaschichi",
+      "tu": "biascichi",
       "lui/lei": "biascica",
-      "noi": "biaschichiamo",
+      "noi": "biascichiamo",
       "voi": "biascicate",
       "loro": "biascicano"
     },
@@ -1914,12 +1914,12 @@
       "loro": "biascicheranno"
     },
     "congiuntivoPresente": {
-      "io": "biaschichi",
-      "tu": "biaschichi",
-      "lui/lei": "biaschichi",
-      "noi": "biaschichiamo",
-      "voi": "biaschichiate",
-      "loro": "biaschichino"
+      "io": "biascichi",
+      "tu": "biascichi",
+      "lui/lei": "biascichi",
+      "noi": "biascichiamo",
+      "voi": "biascichiate",
+      "loro": "biascichino"
     },
     "condizionale": {
       "io": "biascicherei",
@@ -1932,9 +1932,9 @@
     "imperativo": {
       "tu": "biascica",
       "lei": "biaschichi",
-      "noi": "biaschichiamo",
+      "noi": "biascichiamo",
       "voi": "biascicate",
-      "loro": "biaschichino"
+      "loro": "biascichino"
     }
   },
   "biasimare": {
@@ -2040,7 +2040,7 @@
       "tu": "bisbiglieresti",
       "lui/lei": "bisbiglierebbe",
       "noi": "bisbiglieremmo",
-      "voi": "bisbiglereste",
+      "voi": "bisbigliereste",
       "loro": "bisbiglierebbero"
     },
     "imperativo": {

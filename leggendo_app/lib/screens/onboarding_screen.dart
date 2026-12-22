@@ -131,27 +131,33 @@ class _Choice extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = Theme.of(context).colorScheme;
-    return InkWell(
-      borderRadius: BorderRadius.circular(14),
-      onTap: onTap,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 150),
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(
-            color: selected ? c.primary : c.outlineVariant,
-            width: selected ? 2 : 1,
+    return Semantics(
+      selected: selected,
+      inMutuallyExclusiveGroup: true,
+      button: true,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(14),
+        onTap: onTap,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 150),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(
+              color: selected ? c.primary : c.outlineVariant,
+              width: selected ? 2 : 1,
+            ),
+            color: selected ? c.primary.withValues(alpha: 0.06) : null,
           ),
-          color: selected ? c.primary.withValues(alpha: 0.06) : null,
-        ),
-        child: Row(
-          children: [
-            leading,
-            const SizedBox(width: 12),
-            Expanded(child: Text(label)),
-            if (selected) Icon(Icons.check_circle, color: c.primary, size: 20),
-          ],
+          child: Row(
+            children: [
+              leading,
+              const SizedBox(width: 12),
+              Expanded(child: Text(label)),
+              if (selected)
+                Icon(Icons.check_circle, color: c.primary, size: 20),
+            ],
+          ),
         ),
       ),
     );

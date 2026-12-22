@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
 
 import 'canzoni/canzoni.dart';
@@ -57,6 +58,10 @@ class LeggendoApp extends StatelessWidget {
     return MaterialApp(
       title: 'Leggendo',
       debugShowCheckedModeBanner: false,
+      // libellés du système (retour, copier, fermer…) en français
+      locale: const Locale('fr'),
+      supportedLocales: const [Locale('fr')],
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
       theme: buildTheme(Brightness.light),
       darkTheme: buildTheme(Brightness.dark),
       themeMode: store.themeMode,

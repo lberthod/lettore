@@ -234,7 +234,7 @@ class _HitTile extends StatelessWidget {
                 style: TextStyle(
                   fontFamily: readingFont,
                   fontStyle: FontStyle.italic,
-                  color: Palette.olive,
+                  color: Theme.of(context).colorScheme.secondary,
                 ),
               ),
             )
