@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../premium/premium.dart';
+import '../ui/art.dart';
 import '../ui/theme.dart';
 
 /// Raison qui a mené à la page Premium : le titre parle de ce que l'on voulait faire.
@@ -29,16 +30,28 @@ Future<void> showPaywall(
   );
 }
 
-class PaywallScreen extends StatelessWidget {
+class PaywallScreen extends StatefulWidget {
   final PaywallReason reason;
   const PaywallScreen({super.key, this.reason = PaywallReason.general});
+
+  @override
+  State<PaywallScreen> createState() => _PaywallScreenState();
+}
+
+class _PaywallScreenState extends State<PaywallScreen> {
+  @override
+  void initState() {
+    super.initState();
+    // app lancée hors ligne : on retente de joindre le store
+    context.read<PremiumService>().connect();
+  }
 
   static const _headline = {
     PaywallReason.general: 'Tutto Leggendo, per sempre',
     PaywallReason.text: 'Ce texte fait partie de Premium',
     PaywallReason.chapter: 'La suite de ce livre est dans Premium',
     PaywallReason.words: 'Gardez tous vos mots',
-    PaywallReason.studioVoice: 'Écoutez chaque texte avec la voix studio',
+    PaywallReason.studioVoice: 'Écoutez chaque texte avec la voix italienne',
     PaywallReason.learn: 'Débloquez tous les parcours de vocabulaire',
     PaywallReason.dictionary: 'Dictionnaire illimité',
     PaywallReason.song: 'Toutes les chansons CantaLingua',
@@ -80,6 +93,7 @@ class PaywallScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
+          tooltip: 'Fermer',
           icon: const Icon(Icons.close),
           onPressed: () => Navigator.pop(context),
         ),
@@ -88,6 +102,13 @@ class PaywallScreen extends StatelessWidget {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
           children: [
+            Art(
+              ArtPath.scene('pomeriggio'),
+              width: double.infinity,
+              height: 150,
+              radius: 18,
+            ),
+            const SizedBox(height: 18),
             Text(
               'Leggendo Premium',
               style: t.textTheme.labelLarge?.copyWith(
@@ -98,7 +119,7 @@ class PaywallScreen extends StatelessWidget {
             ),
             const SizedBox(height: 6),
             Text(
-              _headline[reason]!,
+              _headline[widget.reason]!,
               style: TextStyle(
                 fontFamily: readingFont,
                 fontSize: 28,
@@ -114,13 +135,20 @@ class PaywallScreen extends StatelessWidget {
             ),
             const _Feature(
               Icons.menu_book,
-              '16 Classici en entier',
-              'Pinocchio, Dante, Verga, Pirandello… chapitre après chapitre.',
+              '16 classiques italiens et contes',
+              'Pinocchio, Mattia Pascal et Rosso Malpelo en entier, des extraits de Dante, '
+                  'Machiavelli et Perodi, et dix contes adaptés aux débutants.',
             ),
             const _Feature(
               Icons.record_voice_over,
-              'Voix studio italienne partout',
-              'Chaque phrase lue, le mot suivi en direct, réécoutable hors ligne.',
+              'Voix italienne sur tous les textes',
+              'Voix de synthèse naturelle, mot suivi en direct. Un texte déjà écouté se '
+                  'réécoute hors ligne.',
+            ),
+            const _Feature(
+              Icons.music_note,
+              'Les 20 chansons CantaLingua',
+              'Karaoké avec traduction et paroles à trous.',
             ),
             const _Feature(
               Icons.style,
@@ -136,7 +164,7 @@ class PaywallScreen extends StatelessWidget {
             const _Feature(
               Icons.star,
               'Mots gardés illimités',
-              'Tout ce que vous touchez en lisant devient une carte à réviser.',
+              'En lisant, touchez l\'étoile d\'un mot : il devient une carte à réviser.',
             ),
             const SizedBox(height: 18),
             Container(
@@ -180,6 +208,10 @@ class PaywallScreen extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: TextStyle(color: t.colorScheme.error),
               ),
+            ],
+            if (prem.notice != null) ...[
+              const SizedBox(height: 10),
+              Text(prem.notice!, textAlign: TextAlign.center),
             ],
             const SizedBox(height: 6),
             TextButton(

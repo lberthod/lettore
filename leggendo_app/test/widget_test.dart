@@ -45,6 +45,33 @@ void main() {
     expect(n, greaterThan(400));
   });
 
+  test('tous les chapitres des livres se chargent', () {
+    var n = 0;
+    for (final f in Directory(
+      'assets/content/books',
+    ).listSync(recursive: true).whereType<File>()) {
+      final name = f.uri.pathSegments.last;
+      if (!name.endsWith('.json') ||
+          name == 'index.json' ||
+          name == 'book.json') {
+        continue;
+      }
+      final doc = ReadingDoc.fromJson(
+        jsonDecode(f.readAsStringSync()),
+        key: name,
+        audioPath: name,
+        level: 'B1',
+      );
+      expect(doc.sentences, isNotEmpty, reason: name);
+      for (final q in doc.questions) {
+        expect(q.q, isNotEmpty, reason: name);
+        expect(q.correct, inInclusiveRange(0, q.options.length - 1));
+      }
+      n++;
+    }
+    expect(n, 103);
+  });
+
   test('répétition espacée : boîte qui monte, retombe à zéro', () {
     final w = SavedWord(word: 'casa', translation: 'maison');
     w.grade(true);

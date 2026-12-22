@@ -1,10 +1,13 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../dictionary/dictionary_repo.dart';
 import '../dictionary/entry_card.dart';
+import '../premium/premium.dart';
 import '../ui/theme.dart';
+import 'paywall_screen.dart';
 
 /// Dizionario : recherche instantanée (italien, formes fléchies, français),
 /// puis fiche du mot.
@@ -27,12 +30,16 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
   Timer? _debounce;
   Map<String, dynamic>? _meta;
 
+  /// Fiches gratuites restantes aujourd'hui (null en Premium).
+  int? _left;
+
   DictionaryRepo get _repo => widget.repo ?? DictionaryRepo.instance;
 
   @override
   void initState() {
     super.initState();
     _repo.warmUp();
+    _refreshLeft();
     _repo.meta().then((m) {
       if (mounted) setState(() => _meta = m);
     });
@@ -70,8 +77,24 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
     });
   }
 
-  void _open(String lemma) {
+  bool get _premium => context.read<Access?>()?.premium ?? true;
+
+  Future<void> _refreshLeft() async {
+    if (_premium) return;
+    final n = await DailyQuota.dictionaryLookupsLeft();
+    if (mounted) setState(() => _left = n);
+  }
+
+  /// Seule l'ouverture d'une fiche compte ; chercher est libre.
+  Future<void> _open(String lemma) async {
     FocusScope.of(context).unfocus();
+    final ok = await DailyQuota.consumeDictionaryLookup(premium: _premium);
+    if (!mounted) return;
+    if (!ok) {
+      showPaywall(context, PaywallReason.dictionary);
+      return;
+    }
+    _refreshLeft();
     Navigator.of(context).push(
       MaterialPageRoute(
         builder: (_) => DictionaryWordScreen(form: lemma, repo: widget.repo),
@@ -119,6 +142,18 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
               ),
             ),
           ),
+          if (_left case final n?)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 6),
+              child: Text(
+                n == 0
+                    ? 'Plus de fiche gratuite aujourd\'hui'
+                    : '$n fiche${n > 1 ? 's' : ''} gratuite${n > 1 ? 's' : ''} aujourd\'hui',
+                style: t.textTheme.labelMedium?.copyWith(
+                  color: t.colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ),
           if (_searching)
             const LinearProgressIndicator(minHeight: 2)
           else
@@ -199,7 +234,7 @@ class _HitTile extends StatelessWidget {
                 style: TextStyle(
                   fontFamily: readingFont,
                   fontStyle: FontStyle.italic,
-                  color: Palette.olive,
+                  color: Theme.of(context).colorScheme.secondary,
                 ),
               ),
             )

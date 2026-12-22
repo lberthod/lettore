@@ -698,7 +698,7 @@
         "it": "Voglio che i disegni raffigurino la natura."
       }
     ],
-    "fr": "qu'ils/elles représentent",
+    "fr": "représenter, figurer",
     "isVerb": true,
     "lemma": "raffigurare",
     "pos": "verbo (transitivo, regolare) - congiuntivo presente, 3a persona plurale",
@@ -3021,7 +3021,7 @@
         "it": "Voglio regalarle un mazzo di fiori per il suo compleanno."
       }
     ],
-    "fr": "lui offrir",
+    "fr": "offrir (en cadeau), faire cadeau de",
     "isVerb": true,
     "lemma": "regalare",
     "pos": "verbo (transitivo, regolare) - infinito con pronome enclitico",
@@ -4494,7 +4494,7 @@
         "it": "Domani resterò a casa tutto il giorno."
       }
     ],
-    "fr": "je resterai / rester",
+    "fr": "rester, demeurer",
     "isVerb": true,
     "lemma": "restare",
     "pos": "verbo (intransitivo, regolare) - futuro semplice, 1a persona singolare",
@@ -7306,7 +7306,7 @@
         "it": "Durante il temporale, gli abitanti si rifugiano nelle case."
       }
     ],
-    "fr": "ils se réfugient / se réfugier",
+    "fr": "se réfugier",
     "isVerb": true,
     "lemma": "rifugiarsi",
     "pos": "verbo (pronominale, regolare) - presente indicativo, 3a persona plurale",
@@ -9239,7 +9239,7 @@
         "it": "Il nuovo direttore riorganizzò l'intero ufficio."
       }
     ],
-    "fr": "il/elle réorganisa",
+    "fr": "réorganiser",
     "isVerb": true,
     "lemma": "riorganizzare",
     "pos": "verbo (transitivo, regolare) - passato remoto, 3a persona singolare",
@@ -10376,7 +10376,7 @@
         "it": "Dopo anni riscoprì la passione per la pittura."
       }
     ],
-    "fr": "il/elle redécouvrit",
+    "fr": "redécouvrir",
     "isVerb": true,
     "lemma": "riscoprire",
     "pos": "verbo (transitivo, irregolare) - passato remoto, 3a persona singolare",
@@ -10677,7 +10677,7 @@
         "it": "Spero che il tecnico risolva presto il guasto."
       }
     ],
-    "fr": "qu'il/elle résolve / résoudre",
+    "fr": "résoudre ; (risolversi) se décider",
     "isVerb": true,
     "lemma": "risolvere",
     "pos": "verbo (transitivo, irregolare) - congiuntivo presente, 3a persona singolare",
@@ -11806,7 +11806,7 @@
         "it": "Alla fine riuscirono a completare il progetto in tempo."
       }
     ],
-    "fr": "ils réussirent / réussir",
+    "fr": "réussir, parvenir à",
     "isVerb": true,
     "lemma": "riuscire",
     "pos": "verbo (intransitivo, irregolare) - passato remoto, 3a persona plurale",
@@ -13814,6 +13814,38 @@
       "rotolare",
       "capitombolare",
       "precipitare"
+    ]
+  },
+  "ricordo": {
+    "definition_it": "Ciò che resta nella memoria di una persona, di un luogo o di un fatto.",
+    "examples": [
+      {
+        "fr": "J'ai un bon souvenir de ces vacances.",
+        "it": "Ho un bel ricordo di quella vacanza."
+      }
+    ],
+    "fr": "souvenir",
+    "isVerb": false,
+    "lemma": "ricordo",
+    "pos": "sostantivo (m.)",
+    "synonyms": [
+      "memoria"
+    ]
+  },
+  "rientro": {
+    "definition_it": "Il fatto di tornare a casa o al lavoro.",
+    "examples": [
+      {
+        "fr": "Le retour de vacances est toujours difficile.",
+        "it": "Il rientro dalle vacanze è sempre difficile."
+      }
+    ],
+    "fr": "retour, rentrée",
+    "isVerb": false,
+    "lemma": "rientro",
+    "pos": "sostantivo (m.)",
+    "synonyms": [
+      "ritorno"
     ]
   }
 }

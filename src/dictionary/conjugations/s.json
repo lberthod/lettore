@@ -408,12 +408,12 @@
       "loro": "saltano"
     },
     "passatoProssimo": {
-      "io": "sono saltato/a",
-      "tu": "sei saltato/a",
-      "lui/lei": "è saltato/a",
-      "noi": "siamo saltati/e",
-      "voi": "siete saltati/e",
-      "loro": "sono saltati/e"
+      "io": "ho saltato",
+      "tu": "hai saltato",
+      "lui/lei": "ha saltato",
+      "noi": "abbiamo saltato",
+      "voi": "avete saltato",
+      "loro": "hanno saltato"
     },
     "imperfetto": {
       "io": "saltavo",
@@ -453,7 +453,8 @@
       "noi": "saltiamo",
       "voi": "saltate",
       "loro": "saltino"
-    }
+    },
+    "note": "Avec « essere » pour un déplacement : sono saltato giù dal muro."
   },
   "salutare": {
     "presente": {
@@ -3978,7 +3979,7 @@
       "tu": "schioccheresti",
       "lui/lei": "schioccherebbe",
       "noi": "schioccheremmo",
-      "voi": "schioccereste",
+      "voi": "schiocchereste",
       "loro": "schioccherebbero"
     },
     "imperativo": {
@@ -9943,12 +9944,12 @@
       "loro": "sforacchiavano"
     },
     "futuro": {
-      "io": "sforaccherò",
-      "tu": "sforaccherai",
-      "lui/lei": "sforaccherà",
-      "noi": "sforaccheremo",
-      "voi": "sforaccherete",
-      "loro": "sforaccheranno"
+      "io": "sforacchierò",
+      "tu": "sforacchierai",
+      "lui/lei": "sforacchierà",
+      "noi": "sforacchieremo",
+      "voi": "sforacchierete",
+      "loro": "sforacchieranno"
     },
     "congiuntivoPresente": {
       "io": "sforacchi",
@@ -9959,12 +9960,12 @@
       "loro": "sforacchino"
     },
     "condizionale": {
-      "io": "sforaccherei",
-      "tu": "sforaccheresti",
-      "lui/lei": "sforaccherebbe",
-      "noi": "sforaccheremmo",
-      "voi": "sforacchereste",
-      "loro": "sforaccherebbero"
+      "io": "sforacchierei",
+      "tu": "sforacchieresti",
+      "lui/lei": "sforacchierebbe",
+      "noi": "sforacchieremmo",
+      "voi": "sforacchiereste",
+      "loro": "sforacchierebbero"
     },
     "imperativo": {
       "tu": "sforacchia",
@@ -16840,12 +16841,12 @@
       "loro": "spennacchiavano"
     },
     "futuro": {
-      "io": "spennaccherò",
-      "tu": "spennaccherai",
-      "lui/lei": "spennaccherà",
-      "noi": "spennaccheremo",
-      "voi": "spennaccherete",
-      "loro": "spennaccheranno"
+      "io": "spennacchierò",
+      "tu": "spennacchierai",
+      "lui/lei": "spennacchierà",
+      "noi": "spennacchieremo",
+      "voi": "spennacchierete",
+      "loro": "spennacchieranno"
     },
     "congiuntivoPresente": {
       "io": "spennacchi",
@@ -16856,12 +16857,12 @@
       "loro": "spennacchino"
     },
     "condizionale": {
-      "io": "spennaccherei",
-      "tu": "spennaccheresti",
-      "lui/lei": "spennaccherebbe",
-      "noi": "spennaccheremmo",
-      "voi": "spennacchereste",
-      "loro": "spennaccherebbero"
+      "io": "spennacchierei",
+      "tu": "spennacchieresti",
+      "lui/lei": "spennacchierebbe",
+      "noi": "spennacchieremmo",
+      "voi": "spennacchiereste",
+      "loro": "spennacchierebbero"
     },
     "imperativo": {
       "tu": "spennacchia",
@@ -21465,9 +21466,9 @@
       "loro": "striglieranno"
     },
     "congiuntivoPresente": {
-      "io": "striglia",
-      "tu": "striglia",
-      "lui/lei": "striglia",
+      "io": "strigli",
+      "tu": "strigli",
+      "lui/lei": "strigli",
       "noi": "strigliamo",
       "voi": "strigliate",
       "loro": "striglino"
@@ -23635,7 +23636,7 @@
       "tu": "sveli",
       "lui/lei": "sveli",
       "noi": "sveliamo",
-      "voi": "svelate",
+      "voi": "sveliate",
       "loro": "svelino"
     },
     "condizionale": {

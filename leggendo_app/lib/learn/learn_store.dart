@@ -33,6 +33,9 @@ class LearnStore extends ChangeNotifier {
   static const assetPath = 'assets/learn/decks.json';
   static const mineDeckId = 'mine';
 
+  /// « Primi passi » : les tout premiers mots, avant les paquets de niveau.
+  static const firstDeckId = 'primi_passi';
+
   static const _kStates = 'learn.states';
   static const _kMine = 'learn.mine';
   static const _kMineIds = 'learn.mineIds';
@@ -40,6 +43,7 @@ class LearnStore extends ChangeNotifier {
   static const _kNewDays = 'learn.newDays';
   static const _kNewPerDay = 'learn.newPerDay';
   static const _kActive = 'learn.active';
+  static const _kMuted = 'learn.muted';
 
   final DateTime Function() clock;
   final Scheduler scheduler;
@@ -60,6 +64,10 @@ class LearnStore extends ChangeNotifier {
 
   /// Ordre du deck « Le mie parole » (ids de cartes, du plus ancien au plus récent).
   final List<String> _mineIds = [];
+
+  /// Mots retirés de « Le mie parole » : plus révisés, mais leur progression
+  /// est gardée au cas où on les rajoute.
+  final Set<String> _muted = {};
 
   /// Révisions par jour (yyyy-mm-dd) et nouvelles cartes introduites par jour.
   final Map<String, int> reviewsByDay = {};
@@ -84,6 +92,9 @@ class LearnStore extends ChangeNotifier {
     _mineIds
       ..clear()
       ..addAll(p.getStringList(_kMineIds) ?? const []);
+    _muted
+      ..clear()
+      ..addAll(p.getStringList(_kMuted) ?? const []);
     activeDecks
       ..clear()
       ..addAll(p.getStringList(_kActive) ?? const []);
@@ -126,6 +137,7 @@ class LearnStore extends ChangeNotifier {
     p.setString(_kNewDays, jsonEncode(newByDay));
     p.setInt(_kNewPerDay, newPerDay);
     p.setStringList(_kActive, activeDecks);
+    p.setStringList(_kMuted, _muted.toList());
   }
 
   void _changed() {
@@ -185,6 +197,7 @@ class LearnStore extends ChangeNotifier {
         );
       }
       _mineIds.add(id);
+      _muted.remove(id);
       added++;
       if (!states.containsKey(id) && w.box >= 2) {
         final i =
@@ -202,8 +215,29 @@ class LearnStore extends ChangeNotifier {
     return added;
   }
 
-  /// Raccourci : importe les mots de l'AppStore.
-  int syncFromAppStore(AppStore app) => importSavedWords(app.words.values);
+  /// Aligne « Le mie parole » sur les mots de l'AppStore : ajoute les nouveaux
+  /// et retire ceux dont l'étoile a été enlevée. Retourne le nombre d'ajouts.
+  int syncFromAppStore(AppStore app) {
+    final added = importSavedWords(app.words.values);
+    final words = {for (final w in app.words.keys) w.toLowerCase().trim()};
+    final gone = [
+      for (final id in _mineIds)
+        if (!words.contains(card(id)?.it.toLowerCase())) id,
+    ];
+    if (gone.isNotEmpty) {
+      _mineIds.removeWhere(gone.contains);
+      _muted.addAll(gone);
+      _changed();
+    }
+    return added;
+  }
+
+  /// Une carte retirée reste révisée si un deck actif la contient.
+  Set<String> _silenced() => _muted.isEmpty
+      ? const {}
+      : _muted.difference({
+          for (final id in activeDecks) ...?library.deck(id)?.cardIds,
+        });
 
   // --- Réglages / decks actifs -----------------------------------------
 
@@ -221,11 +255,14 @@ class LearnStore extends ChangeNotifier {
   }
 
   /// Active le deck « Essenziali » du niveau de l'utilisateur si aucun deck
-  /// n'est encore actif.
+  /// n'est encore actif ; un débutant commence par « Primi passi ».
   void ensureDefaultDeck(String level) {
     if (activeDecks.isNotEmpty || !hasDecks) return;
     final d = library.deck('essenziali_$level') ?? library.decks.first;
-    activeDecks.add(d.id);
+    if (level == 'A1' && library.deck(firstDeckId) != null) {
+      activeDecks.add(firstDeckId);
+    }
+    if (!activeDecks.contains(d.id)) activeDecks.add(d.id);
     _changed();
   }
 
@@ -241,13 +278,22 @@ class LearnStore extends ChangeNotifier {
   /// Candidats de la file globale : toutes les cartes déjà vues, puis les
   /// nouvelles des decks actifs (et des mots sauvés) en alternance.
   List<String> _globalCandidates() {
+    bool fresh(String id) => states[id]?.isNew ?? true;
+    // tant que « Primi passi » n'est pas fini, il passe avant les autres decks
+    final first = isActive(firstDeckId)
+        ? library.deck(firstDeckId)?.cardIds ?? const <String>[]
+        : const <String>[];
     final sources = [
       if (_mineIds.isNotEmpty) _mineIds,
-      for (final id in activeDecks) ?library.deck(id)?.cardIds,
+      if (first.any(fresh))
+        first
+      else
+        for (final id in activeDecks) ?library.deck(id)?.cardIds,
     ];
+    final silenced = _silenced();
     final out = <String>[
       for (final e in states.entries)
-        if (!e.value.isNew) e.key,
+        if (!e.value.isNew && !silenced.contains(e.key)) e.key,
     ];
     final its = [for (final s in sources) s.iterator];
     var any = true;
@@ -344,13 +390,28 @@ class LearnStore extends ChangeNotifier {
   List<int> forecast([int days = 7]) {
     final today = Scheduler.dayStart(clock());
     final out = List<int>.filled(days, 0);
-    for (final s in states.values) {
-      if (s.isNew) continue;
+    final silenced = _silenced();
+    for (final MapEntry(key: id, value: s) in states.entries) {
+      if (s.isNew || silenced.contains(id)) continue;
       final d = Scheduler.dayStart(s.due).difference(today).inHours;
       final i = d <= 0 ? 0 : (d / 24).round();
       if (i < days) out[i]++;
     }
     return out;
+  }
+
+  /// Mots des autres cartes de même sens : « acquistare » est une réponse
+  /// juste pour « acheter », au même titre que « comprare ».
+  List<String> synonyms(VocabCard c) {
+    Set<String> senses(String fr) => {
+      for (final s in fr.toLowerCase().split(RegExp('[,;]')))
+        s.replaceAll(RegExp(r'\([^)]*\)'), '').trim(),
+    };
+    final main = senses(c.fr).first;
+    return [
+      for (final o in library.cards.values)
+        if (o.id != c.id && o.pos == c.pos && senses(o.fr).first == main) o.it,
+    ];
   }
 
   /// Autres cartes du même deck (ou de la bibliothèque) pour les QCM.
@@ -359,7 +420,10 @@ class LearnStore extends ChangeNotifier {
     final ids = deck?.cardIds ?? library.cards.keys.toList();
     for (final id in ids) {
       final o = card(id);
-      if (o != null && o.id != c.id && o.fr != c.fr) pool.add(o);
+      if (o == null || o.id == c.id || o.fr == c.fr) continue;
+      // hors deck : mêmes niveaux, pour des choix de difficulté comparable
+      if (deck == null && o.level != c.level) continue;
+      pool.add(o);
     }
     if (pool.length < n) {
       for (final o in library.cards.values) {

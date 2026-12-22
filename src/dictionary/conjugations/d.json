@@ -2546,7 +2546,7 @@
       "lui/lei": "devii",
       "noi": "deviamo",
       "voi": "deviate",
-      "loro": "devino"
+      "loro": "deviino"
     },
     "condizionale": {
       "io": "devierei",
@@ -4833,7 +4833,7 @@
       "tu": "disidereresti",
       "lui/lei": "disidererebbe",
       "noi": "disidereremmo",
-      "voi": "disidereste",
+      "voi": "disiderereste",
       "loro": "disidererebbero"
     },
     "imperativo": {
@@ -5725,7 +5725,7 @@
       "loro": "disseminavano"
     },
     "futuro": {
-      "io": "dissemineró",
+      "io": "disseminerò",
       "tu": "disseminerai",
       "lui/lei": "disseminerà",
       "noi": "dissemineremo",
@@ -7458,7 +7458,13 @@
       "voi": "domereste",
       "loro": "domerebbero"
     },
-    "imperativo": {}
+    "imperativo": {
+      "tu": "doma",
+      "lui/lei": "domi",
+      "noi": "domiamo",
+      "voi": "domate",
+      "loro": "domino"
+    }
   },
   "dominare": {
     "presente": {
@@ -7680,7 +7686,13 @@
       "voi": "dormireste",
       "loro": "dormirebbero"
     },
-    "imperativo": {}
+    "imperativo": {
+      "tu": "dormi",
+      "lui/lei": "dorma",
+      "noi": "dormiamo",
+      "voi": "dormite",
+      "loro": "dormano"
+    }
   },
   "dotare": {
     "presente": {

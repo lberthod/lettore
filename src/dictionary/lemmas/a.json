@@ -5051,7 +5051,7 @@
         "it": "Gli alleati agivano con grande cautela durante la guerra."
       }
     ],
-    "fr": "agissaient",
+    "fr": "agir",
     "isVerb": true,
     "lemma": "agire",
     "pos": "verbo (intransitivo, irregolare)",
@@ -5559,7 +5559,7 @@
         "it": "Mi aiuteresti a portare le borse della spesa?"
       }
     ],
-    "fr": "aiderais",
+    "fr": "aider",
     "isVerb": true,
     "lemma": "aiutare",
     "pos": "verbo (transitivo, regolare)",
@@ -13178,7 +13178,7 @@
         "it": "Ho comprato una nuova casa e voglio arredarla con gusto."
       }
     ],
-    "fr": "la meubler",
+    "fr": "meubler, aménager",
     "isVerb": true,
     "lemma": "arredare",
     "pos": "verbo (transitivo, regolare) + pronome clitico",
@@ -18163,5 +18163,19 @@
       "celeste",
       "blu"
     ]
+  },
+  "attesa": {
+    "definition_it": "Il tempo che si passa aspettando qualcuno o qualcosa.",
+    "examples": [
+      {
+        "fr": "L'attente à la gare a été longue.",
+        "it": "L'attesa alla stazione è stata lunga."
+      }
+    ],
+    "fr": "attente",
+    "isVerb": false,
+    "lemma": "attesa",
+    "pos": "sostantivo (f.)",
+    "synonyms": []
   }
 }

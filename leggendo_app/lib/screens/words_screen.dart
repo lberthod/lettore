@@ -125,6 +125,7 @@ class WordsScreen extends StatelessWidget {
                       ),
                       leading: _BoxDots(box: w.box),
                       trailing: IconButton(
+                        tooltip: 'Écouter le mot',
                         icon: const Icon(Icons.volume_up_outlined),
                         onPressed: () => WordSpeaker.say(w.word),
                       ),

@@ -11616,7 +11616,7 @@
       "tu": "rimprovereresti",
       "lui/lei": "rimprovererebbe",
       "noi": "rimprovereremmo",
-      "voi": "rimprovereste",
+      "voi": "rimproverereste",
       "loro": "rimprovererebbero"
     },
     "imperativo": {
@@ -18928,8 +18928,8 @@
       "io": "roteo",
       "tu": "rotei",
       "lui/lei": "rotea",
-      "noi": "rotiamo",
-      "voi": "rotate",
+      "noi": "roteiamo",
+      "voi": "roteate",
       "loro": "roteano"
     },
     "passatoProssimo": {
@@ -18949,34 +18949,34 @@
       "loro": "roteavano"
     },
     "futuro": {
-      "io": "roterò",
-      "tu": "roterai",
-      "lui/lei": "roterà",
-      "noi": "roteremo",
-      "voi": "roterete",
-      "loro": "roteranno"
+      "io": "roteerò",
+      "tu": "roteerai",
+      "lui/lei": "roteerà",
+      "noi": "roteeremo",
+      "voi": "roteerete",
+      "loro": "roteeranno"
     },
     "congiuntivoPresente": {
       "io": "rotei",
       "tu": "rotei",
       "lui/lei": "rotei",
-      "noi": "rotiamo",
-      "voi": "rotiate",
+      "noi": "roteiamo",
+      "voi": "roteiate",
       "loro": "roteino"
     },
     "condizionale": {
-      "io": "roterei",
-      "tu": "roteresti",
-      "lui/lei": "roterebbe",
-      "noi": "roteremmo",
-      "voi": "rotereste",
-      "loro": "roterebbero"
+      "io": "roteerei",
+      "tu": "roteeresti",
+      "lui/lei": "roteerebbe",
+      "noi": "roteeremmo",
+      "voi": "roteereste",
+      "loro": "roteerebbero"
     },
     "imperativo": {
       "tu": "rotea",
       "lei": "rotei",
-      "noi": "rotiamo",
-      "voi": "rotate",
+      "noi": "roteiamo",
+      "voi": "roteate",
       "loro": "roteino"
     }
   },
@@ -19132,7 +19132,7 @@
       "tu": "rovini",
       "lui/lei": "rovini",
       "noi": "roviniamo",
-      "voi": "rovinate",
+      "voi": "roviniate",
       "loro": "rovinino"
     },
     "condizionale": {
@@ -19189,7 +19189,7 @@
       "tu": "rovisti",
       "lui/lei": "rovisti",
       "noi": "rovistiamo",
-      "voi": "rovistate",
+      "voi": "rovistiate",
       "loro": "rovistino"
     },
     "condizionale": {

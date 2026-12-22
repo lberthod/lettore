@@ -3,6 +3,8 @@ import 'package:provider/provider.dart';
 
 import '../audio/reader_audio.dart';
 import '../screens/conjugation_screen.dart';
+import '../premium/premium.dart';
+import '../screens/paywall_screen.dart';
 import '../store.dart';
 import '../ui/theme.dart';
 import 'dictionary_repo.dart';
@@ -217,13 +219,20 @@ class _EntryBody extends StatelessWidget {
               isSelected: saved,
               icon: const Icon(Icons.star_border),
               selectedIcon: const Icon(Icons.star),
-              onPressed: () => store.toggleWord(
-                entry.lemma,
-                entry.fr,
-                context: entry.examples.isEmpty
-                    ? null
-                    : entry.examples.first.it,
-              ),
+              onPressed: () {
+                final access = context.read<Access?>();
+                if (!saved && access?.canSaveMoreWords(store) == false) {
+                  showPaywall(context, PaywallReason.words);
+                  return;
+                }
+                store.toggleWord(
+                  entry.lemma,
+                  entry.fr,
+                  context: entry.examples.isEmpty
+                      ? null
+                      : entry.examples.first.it,
+                );
+              },
             ),
           ],
         ),
@@ -428,18 +437,17 @@ class _Tag extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final c = tinted(context, color, a: 0.13);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.13),
+        color: c.bg,
         borderRadius: BorderRadius.circular(6),
       ),
       child: Text(
         text,
         style: TextStyle(
-          color: Theme.of(context).brightness == Brightness.dark
-              ? Color.lerp(color, Colors.white, 0.4)
-              : color,
+          color: c.fg,
           fontSize: 12,
           fontWeight: FontWeight.w600,
         ),

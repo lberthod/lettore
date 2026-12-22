@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- L'audio se retélécharge : l'exclure garde la progression sous la limite de 25 Mo. -->
+<full-backup-content>
+    <exclude domain="file" path="audio/" />
+    <exclude domain="file" path="canzoni/" />
+</full-backup-content>

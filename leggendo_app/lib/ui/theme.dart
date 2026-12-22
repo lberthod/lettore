@@ -4,7 +4,11 @@ import 'package:flutter/material.dart';
 
 class Palette {
   static const terracotta = Color(0xFFC4553A);
+
+  /// Terracotta à peine foncé : lisible en texte sur le crème et le blanc.
+  static const terracottaText = Color(0xFFB84A30);
   static const olive = Color(0xFF5C6B3C);
+
   /// Olive éclairci : l'olive de base est illisible sur fond sombre.
   static const oliveLight = Color(0xFFA9BC7E);
   static const cream = Color(0xFFFBF7F0);
@@ -22,6 +26,39 @@ class Palette {
   };
 }
 
+/// Contraste WCAG entre deux couleurs opaques (1 à 21).
+double contrastRatio(Color a, Color b) {
+  final la = a.computeLuminance(), lb = b.computeLuminance();
+  return (la > lb ? la + 0.05 : lb + 0.05) / (la > lb ? lb + 0.05 : la + 0.05);
+}
+
+/// [c] éclaircie ou foncée juste assez pour se lire sur [background]
+/// (4,5:1, seuil WCAG AA du texte courant).
+Color readableOn(Color c, Color background, {double min = 4.6}) {
+  final target = background.computeLuminance() > 0.18
+      ? Colors.black
+      : Colors.white;
+  for (var k = 0.0; k < 1; k += 0.04) {
+    final x = Color.lerp(c, target, k)!;
+    if (contrastRatio(x, background) >= min) return x;
+  }
+  return target;
+}
+
+/// Texte et fond d'une pastille teintée de [c], posée sur une carte.
+({Color bg, Color fg}) tinted(
+  BuildContext context,
+  Color c, {
+  double a = 0.15,
+}) {
+  final t = Theme.of(context);
+  final bg = Color.alphaBlend(
+    c.withValues(alpha: a),
+    t.cardTheme.color ?? t.colorScheme.surface,
+  );
+  return (bg: bg, fg: readableOn(c, bg));
+}
+
 /// Police de lecture : sérif système (Georgia sur iOS, Noto Serif sur Android).
 String get readingFont => Platform.isIOS ? 'Georgia' : 'serif';
 
@@ -30,7 +67,7 @@ ThemeData buildTheme(Brightness b) {
   final scheme = ColorScheme.fromSeed(
     seedColor: Palette.terracotta,
     brightness: b,
-    primary: dark ? const Color(0xFFE88A6F) : Palette.terracotta,
+    primary: dark ? const Color(0xFFE88A6F) : Palette.terracottaText,
     secondary: dark ? Palette.oliveLight : Palette.olive,
     surface: dark ? Palette.night : Palette.cream,
   );
@@ -77,20 +114,21 @@ class LevelBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = Palette.levelColors[level] ?? Colors.grey;
+    final c = tinted(context, Palette.levelColors[level] ?? Colors.grey);
     return Container(
       padding: EdgeInsets.symmetric(
         horizontal: small ? 6 : 8,
         vertical: small ? 1 : 3,
       ),
       decoration: BoxDecoration(
-        color: c.withValues(alpha: 0.15),
+        color: c.bg,
         borderRadius: BorderRadius.circular(6),
       ),
       child: Text(
         level,
+        semanticsLabel: 'Niveau $level',
         style: TextStyle(
-          color: c,
+          color: c.fg,
           fontWeight: FontWeight.w700,
           fontSize: small ? 11 : 12,
         ),

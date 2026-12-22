@@ -649,7 +649,7 @@
         "it": "Prego, salga pure in macchina, la porto io."
       }
     ],
-    "fr": "qu'il/elle monte / montez (forme de politesse) / monter",
+    "fr": "monter, grimper",
     "isVerb": true,
     "lemma": "salire",
     "pos": "verbo (intransitivo, irregolare) - congiuntivo presente / imperativo di cortesia, 3a persona singolare",
@@ -1271,7 +1271,7 @@
         "it": "Non sapevi che oggi era il suo compleanno?"
       }
     ],
-    "fr": "tu savais / savoir",
+    "fr": "savoir, connaître",
     "isVerb": true,
     "lemma": "sapere",
     "pos": "verbo (transitivo, irregolare) - imperfetto indicativo, 2a persona singolare",
@@ -2721,7 +2721,7 @@
         "it": "Il suo comportamento scandalizzò tutto il paese."
       }
     ],
-    "fr": "il/elle scandalisa",
+    "fr": "scandaliser, choquer",
     "isVerb": true,
     "lemma": "scandalizzare",
     "pos": "verbo (transitivo, regolare) - passato remoto, 3a persona singolare",
@@ -8234,7 +8234,7 @@
         "it": "I risultati mi sono sembrati incoraggianti."
       }
     ],
-    "fr": "semblé / sembler",
+    "fr": "sembler, paraître, avoir l'air",
     "isVerb": true,
     "lemma": "sembrare",
     "pos": "verbo (intransitivo, regolare) - participio passato, maschile plurale",
@@ -10819,7 +10819,7 @@
         "it": "L'imprenditore sfruttò l'occasione per espandere il business."
       }
     ],
-    "fr": "il/elle exploita",
+    "fr": "exploiter, tirer parti de, profiter de",
     "isVerb": true,
     "lemma": "sfruttare",
     "pos": "verbo (transitivo, regolare) - passato remoto, 3a persona singolare",
@@ -14223,7 +14223,7 @@
         "it": "Abbiamo soggiornato una settimana in un piccolo hotel a Firenze."
       }
     ],
-    "fr": "séjourné / séjourner",
+    "fr": "séjourner",
     "isVerb": true,
     "lemma": "soggiornare",
     "pos": "verbo (intransitivo, regolare) - participio passato",
@@ -20720,7 +20720,7 @@
         "it": "La situazione era critica, bisognava stabilizzarla subito."
       }
     ],
-    "fr": "la stabiliser / stabiliser",
+    "fr": "stabiliser",
     "isVerb": true,
     "lemma": "stabilizzare",
     "pos": "verbo (transitivo, regolare) - infinito + pronome clitico 'la'",
@@ -24486,7 +24486,7 @@
         "it": "I suoi risultati scolastici stupivano tutti gli insegnanti."
       }
     ],
-    "fr": "ils/elles étonnaient / étonner",
+    "fr": "étonner, stupéfier, surprendre",
     "isVerb": true,
     "lemma": "stupire",
     "pos": "verbo (transitivo/intransitivo, regolare) - imperfetto indicativo, 3a persona plurale",
@@ -24620,7 +24620,7 @@
         "it": "L'azienda subì gravi perdite economiche quell'anno."
       }
     ],
-    "fr": "il/elle subit",
+    "fr": "subir, endurer",
     "isVerb": true,
     "lemma": "subire",
     "pos": "verbo (transitivo, irregolare) - passato remoto, 3a persona singolare",
@@ -26138,7 +26138,7 @@
         "it": "Il ricercatore sviluppò una nuova teoria rivoluzionaria."
       }
     ],
-    "fr": "il/elle développa",
+    "fr": "développer, mettre au point",
     "isVerb": true,
     "lemma": "sviluppare",
     "pos": "verbo (transitivo, regolare) - passato remoto, 3a persona singolare",
@@ -26293,7 +26293,7 @@
         "it": "Le trattative si svolgevano in un clima molto teso."
       }
     ],
-    "fr": "ils/elles accomplissaient, se déroulaient / se dérouler, accomplir",
+    "fr": "effectuer, exercer, dérouler",
     "isVerb": true,
     "lemma": "svolgere",
     "pos": "verbo (transitivo, irregolare) - imperfetto indicativo, 3a persona plurale",
@@ -26386,5 +26386,49 @@
       "certo",
       "esatto"
     ]
+  },
+  "scavo": {
+    "definition_it": "Lavoro con cui si toglie la terra, per costruire o per cercare resti antichi.",
+    "examples": [
+      {
+        "fr": "Les fouilles de Pompéi sont célèbres dans le monde entier.",
+        "it": "Gli scavi di Pompei sono famosi in tutto il mondo."
+      }
+    ],
+    "fr": "fouille, excavation",
+    "isVerb": false,
+    "lemma": "scavo",
+    "pos": "sostantivo (m.)",
+    "synonyms": []
+  },
+  "serva": {
+    "definition_it": "Donna che un tempo lavorava al servizio di una famiglia.",
+    "examples": [
+      {
+        "fr": "La servante ouvrit la porte aux invités.",
+        "it": "La serva aprì la porta agli ospiti."
+      }
+    ],
+    "fr": "servante, domestique",
+    "isVerb": false,
+    "lemma": "serva",
+    "pos": "sostantivo (f.)",
+    "synonyms": [
+      "domestica"
+    ]
+  },
+  "sinistra": {
+    "definition_it": "Il lato dalla parte del cuore, opposto alla destra.",
+    "examples": [
+      {
+        "fr": "Au bout de la rue, tournez à gauche.",
+        "it": "Alla fine della strada giri a sinistra."
+      }
+    ],
+    "fr": "gauche",
+    "isVerb": false,
+    "lemma": "sinistra",
+    "pos": "sostantivo (f.)",
+    "synonyms": []
   }
 }

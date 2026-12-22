@@ -4,7 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:provider/provider.dart';
 
+import '../audio/reader_audio.dart';
 import '../canzoni/canzoni.dart';
+import '../ui/art.dart';
 import '../ui/theme.dart';
 
 /// Lecteur CantaLingua : karaoké (ligne et mot surlignés, traduction,
@@ -55,7 +57,9 @@ class _CanzoneScreenState extends State<CanzoneScreen> {
         context.read<CanzoniRepo>().markListened(s.id);
         _player.pause();
         _player.seek(Duration.zero);
+        _pauseFrom = 0;
       }
+      if (st.playing != _playing) keepAwake(st.playing);
       setState(() => _playing = st.playing);
     });
     _load();
@@ -158,7 +162,8 @@ class _CanzoneScreenState extends State<CanzoneScreen> {
 
   bool _isRight(int i) =>
       _gaps[i] < 0 ||
-      normWord(_answers[i].text.trim()) == normWord(s.lines[i].words[_gaps[i]].w);
+      normWord(_answers[i].text.trim()) ==
+          normWord(s.lines[i].words[_gaps[i]].w);
 
   int get _gapCount => _gaps.where((g) => g >= 0).length;
   int get _score {
@@ -186,6 +191,7 @@ class _CanzoneScreenState extends State<CanzoneScreen> {
   void _check() {
     FocusScope.of(context).unfocus();
     setState(() => _checked = true);
+    if (_score >= 80) celebrate(context);
     context.read<CanzoniRepo>().recordScore(s.id, _score);
   }
 
@@ -194,6 +200,7 @@ class _CanzoneScreenState extends State<CanzoneScreen> {
     _posSub?.cancel();
     _stateSub?.cancel();
     _player.dispose();
+    if (_playing) keepAwake(false);
     for (final c in _answers) {
       c.dispose();
     }
@@ -215,8 +222,16 @@ class _CanzoneScreenState extends State<CanzoneScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 12),
             child: SegmentedButton<bool>(
               segments: const [
-                ButtonSegment(value: false, label: Text('Karaoké'), icon: Icon(Icons.mic_none)),
-                ButtonSegment(value: true, label: Text('À trous'), icon: Icon(Icons.edit_outlined)),
+                ButtonSegment(
+                  value: false,
+                  label: Text('Karaoké'),
+                  icon: Icon(Icons.mic_none),
+                ),
+                ButtonSegment(
+                  value: true,
+                  label: Text('À trous'),
+                  icon: Icon(Icons.edit_outlined),
+                ),
               ],
               selected: {_trous},
               onSelectionChanged: (v) => _setTrous(v.first),
@@ -266,22 +281,64 @@ class _CanzoneScreenState extends State<CanzoneScreen> {
       padding: const EdgeInsets.fromLTRB(12, 4, 12, 8),
       child: Row(
         children: [
+          Hero(
+            tag: 'song-${s.id}',
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                Art(ArtPath.song(s.id), width: 64, height: 64, radius: 14),
+                if (_playing)
+                  Container(
+                    padding: const EdgeInsets.all(7),
+                    decoration: BoxDecoration(
+                      color: Colors.black.withValues(alpha: 0.5),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: EqualizerBars(
+                      playing: _playing,
+                      color: Colors.white,
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
           if (_loading)
             const Padding(
               padding: EdgeInsets.all(12),
-              child: SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 3)),
+              child: SizedBox(
+                width: 24,
+                height: 24,
+                child: CircularProgressIndicator(strokeWidth: 3),
+              ),
             )
           else
             IconButton.filled(
+              tooltip: _error != null
+                  ? 'Réessayer'
+                  : _playing
+                  ? 'Pause'
+                  : 'Écouter la chanson',
               iconSize: 30,
-              onPressed: _error != null ? _load : () => _playing ? _player.pause() : _player.play(),
-              icon: Icon(_error != null ? Icons.refresh : _playing ? Icons.pause : Icons.play_arrow),
+              onPressed: _error != null
+                  ? _load
+                  : () => _playing ? _player.pause() : _player.play(),
+              icon: Icon(
+                _error != null
+                    ? Icons.refresh
+                    : _playing
+                    ? Icons.pause
+                    : Icons.play_arrow,
+              ),
             ),
           Expanded(
             child: _error != null
                 ? Padding(
                     padding: const EdgeInsets.only(left: 8),
-                    child: Text(_error!, style: TextStyle(color: t.colorScheme.error)),
+                    child: Text(
+                      _error!,
+                      style: TextStyle(color: t.colorScheme.error),
+                    ),
                   )
                 : Slider(
                     value: _t.clamp(0, s.duration),
@@ -332,19 +389,35 @@ class _CanzoneScreenState extends State<CanzoneScreen> {
               style: base.copyWith(fontSize: 17),
               decoration: InputDecoration(
                 isDense: true,
-                contentPadding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
-                hintText: '${w.w.replaceAll(RegExp(r"[^\p{L}']", unicode: true), '').characters.first}…',
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: 4,
+                  vertical: 4,
+                ),
+                hintText:
+                    '${w.w.replaceAll(RegExp(r"[^\p{L}']", unicode: true), '').characters.first}…',
                 filled: true,
                 fillColor: _checked
-                    ? (right ? Colors.green : t.colorScheme.error).withValues(alpha: 0.12)
+                    ? (right ? Colors.green : t.colorScheme.error).withValues(
+                        alpha: 0.12,
+                      )
                     : hl.withValues(alpha: 0.07),
               ),
-              onSubmitted: (_) => _playLine((i + 1).clamp(0, s.lines.length - 1)),
+              onSubmitted: (_) =>
+                  _playLine((i + 1).clamp(0, s.lines.length - 1)),
             ),
           ),
         );
         if (_checked && !right) {
-          words.add(Text(' ${w.w}', style: base.copyWith(color: Colors.green.shade700, fontWeight: FontWeight.w700, fontSize: 16)));
+          words.add(
+            Text(
+              ' ${w.w}',
+              style: base.copyWith(
+                color: Colors.green.shade700,
+                fontWeight: FontWeight.w700,
+                fontSize: 16,
+              ),
+            ),
+          );
         }
         words.add(Text(' ', style: base));
       } else {
@@ -368,7 +441,9 @@ class _CanzoneScreenState extends State<CanzoneScreen> {
       decoration: BoxDecoration(
         color: isActive ? hl.withValues(alpha: 0.09) : null,
         borderRadius: BorderRadius.circular(12),
-        border: _loop == i ? Border.all(color: hl.withValues(alpha: 0.6), width: 1.5) : null,
+        border: _loop == i
+            ? Border.all(color: hl.withValues(alpha: 0.6), width: 1.5)
+            : null,
       ),
       child: InkWell(
         borderRadius: BorderRadius.circular(12),
@@ -382,20 +457,29 @@ class _CanzoneScreenState extends State<CanzoneScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Wrap(crossAxisAlignment: WrapCrossAlignment.center, children: words),
+                    Wrap(
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: words,
+                    ),
                     if (_showFr)
                       Text(
                         line.fr,
-                        style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.secondary),
+                        style: t.textTheme.bodySmall?.copyWith(
+                          color: t.colorScheme.secondary,
+                        ),
                       ),
                   ],
                 ),
               ),
               IconButton(
-                tooltip: _loop == i ? 'Arrêter la boucle' : 'Répéter cette ligne',
+                tooltip: _loop == i
+                    ? 'Arrêter la boucle'
+                    : 'Répéter cette ligne',
                 visualDensity: VisualDensity.compact,
                 isSelected: _loop == i,
-                onPressed: _loading || _error != null ? null : () => _toggleLoop(i),
+                onPressed: _loading || _error != null
+                    ? null
+                    : () => _toggleLoop(i),
                 icon: const Icon(Icons.repeat, size: 20),
                 selectedIcon: Icon(Icons.repeat_on, size: 20, color: hl),
               ),
@@ -434,7 +518,10 @@ class _CanzoneScreenState extends State<CanzoneScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Vocabulaire', style: t.textTheme.titleMedium?.copyWith(fontFamily: readingFont)),
+          Text(
+            'Vocabulaire',
+            style: t.textTheme.titleMedium?.copyWith(fontFamily: readingFont),
+          ),
           const SizedBox(height: 6),
           for (final v in s.vocab)
             Padding(
@@ -442,14 +529,23 @@ class _CanzoneScreenState extends State<CanzoneScreen> {
               child: Text.rich(
                 TextSpan(
                   children: [
-                    TextSpan(text: v.$1, style: TextStyle(fontWeight: FontWeight.w700, color: t.colorScheme.primary)),
+                    TextSpan(
+                      text: v.$1,
+                      style: TextStyle(
+                        fontWeight: FontWeight.w700,
+                        color: t.colorScheme.primary,
+                      ),
+                    ),
                     TextSpan(text: '  ${v.$2}'),
                   ],
                 ),
               ),
             ),
           const SizedBox(height: 14),
-          Text('Grammaire', style: t.textTheme.titleMedium?.copyWith(fontFamily: readingFont)),
+          Text(
+            'Grammaire',
+            style: t.textTheme.titleMedium?.copyWith(fontFamily: readingFont),
+          ),
           const SizedBox(height: 6),
           Text(s.grammar),
         ],

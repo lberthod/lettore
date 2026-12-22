@@ -1,5 +1,5 @@
 name: leggendo
-description: "A new Flutter project."
+description: "Leggendo : apprendre l'italien en lisant et en chantant."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -30,6 +30,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
@@ -41,6 +43,8 @@ dependencies:
   path_provider: ^2.1.7
   http: ^1.7.0
   in_app_purchase: ^3.3.2
+  wakelock_plus: ^1.8.2
+  in_app_purchase_android: ^0.5.5
 
 dev_dependencies:
   flutter_test:
@@ -61,6 +65,10 @@ flutter:
   assets:
     - assets/learn/
     - assets/canzoni/
+    - assets/art/libri/
+    - assets/art/canzoni/
+    - assets/art/temi/
+    - assets/art/scene/
     - assets/content/texts/
     - assets/content/books/
     - assets/content/books/bella-bestia/

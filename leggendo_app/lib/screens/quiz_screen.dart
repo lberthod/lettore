@@ -1,14 +1,24 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../models.dart';
 import '../store.dart';
+import '../ui/art.dart';
 import '../ui/theme.dart';
 
 class QuizScreen extends StatefulWidget {
   final String docKey;
   final List<Question> questions;
-  const QuizScreen({super.key, required this.docKey, required this.questions});
+  final Random? random;
+  const QuizScreen({
+    super.key,
+    required this.docKey,
+    required this.questions,
+    this.random,
+  });
 
   @override
   State<QuizScreen> createState() => _QuizScreenState();
@@ -18,6 +28,13 @@ class _QuizScreenState extends State<QuizScreen> {
   int _i = 0;
   int? _picked;
   int _score = 0;
+
+  /// Ordre d'affichage : dans les données, la bonne réponse est presque
+  /// toujours la première.
+  late final List<List<int>> _orders = [
+    for (final q in widget.questions)
+      List.generate(q.options.length, (k) => k)..shuffle(widget.random),
+  ];
   bool _done = false;
 
   void _pick(int k) {
@@ -26,6 +43,9 @@ class _QuizScreenState extends State<QuizScreen> {
       _picked = k;
       if (k == widget.questions[_i].correct) _score++;
     });
+    k == widget.questions[_i].correct
+        ? HapticFeedback.lightImpact()
+        : HapticFeedback.heavyImpact();
   }
 
   void _next() {
@@ -58,19 +78,23 @@ class _QuizScreenState extends State<QuizScreen> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(
-                  perfect ? '🎉' : '👏',
-                  style: const TextStyle(fontSize: 64),
-                ),
-                const SizedBox(height: 12),
-                Text(
-                  '$_score / $n',
-                  style: TextStyle(
-                    fontFamily: readingFont,
-                    fontSize: 40,
-                    fontWeight: FontWeight.w700,
+                CelebrateOnce(
+                  when: _score >= n * 0.8,
+                  child: ProgressRing(
+                    value: _score / n,
+                    size: 150,
+                    stroke: 12,
+                    child: Text(
+                      '$_score / $n',
+                      style: TextStyle(
+                        fontFamily: readingFont,
+                        fontSize: 36,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
                   ),
                 ),
+                const SizedBox(height: 16),
                 const SizedBox(height: 8),
                 Text(
                   perfect
@@ -111,7 +135,7 @@ class _QuizScreenState extends State<QuizScreen> {
               ),
             ),
             const SizedBox(height: 20),
-            for (var k = 0; k < q.options.length; k++)
+            for (final k in _orders[_i])
               Padding(
                 padding: const EdgeInsets.only(bottom: 10),
                 child: _Option(

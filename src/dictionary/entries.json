@@ -4795,6 +4795,11 @@
     "isVerb": true
   },
   {
+    "lemma": "attesa",
+    "fr": "attente",
+    "isVerb": false
+  },
+  {
     "lemma": "attestare",
     "fr": "attester, certifier",
     "isVerb": true
@@ -6082,6 +6087,11 @@
   {
     "lemma": "battitura",
     "fr": "battage, action de battre",
+    "isVerb": false
+  },
+  {
+    "lemma": "battuta",
+    "fr": "plaisanterie, bon mot ; réplique",
     "isVerb": false
   },
   {
@@ -7655,6 +7665,11 @@
     "isVerb": true
   },
   {
+    "lemma": "caduta",
+    "fr": "chute",
+    "isVerb": false
+  },
+  {
     "lemma": "caffeina",
     "fr": "caféine",
     "isVerb": false
@@ -9012,6 +9027,11 @@
   {
     "lemma": "cascinale",
     "fr": "ferme, corps de ferme",
+    "isVerb": false
+  },
+  {
+    "lemma": "casco",
+    "fr": "casque",
     "isVerb": false
   },
   {
@@ -10965,6 +10985,11 @@
     "isVerb": true
   },
   {
+    "lemma": "comando",
+    "fr": "ordre, commandement ; commande",
+    "isVerb": false
+  },
+  {
     "lemma": "comare",
     "fr": "commère, marraine, voisine (registre vieilli/dialettale)",
     "isVerb": false
@@ -11286,7 +11311,7 @@
   },
   {
     "lemma": "compilare",
-    "fr": "remplir, compiler (un formulaire, un document)",
+    "fr": "remplir (un formulaire), compiler",
     "isVerb": true
   },
   {
@@ -12430,6 +12455,11 @@
     "isVerb": false
   },
   {
+    "lemma": "contenuto",
+    "fr": "contenu",
+    "isVerb": false
+  },
+  {
     "lemma": "contesa",
     "fr": "dispute, litige",
     "isVerb": false
@@ -13546,7 +13576,7 @@
   },
   {
     "lemma": "crescere",
-    "fr": "grandir, croître",
+    "fr": "grandir, croître, pousser",
     "isVerb": true
   },
   {
@@ -13627,6 +13657,11 @@
   {
     "lemma": "criterio",
     "fr": "critère",
+    "isVerb": false
+  },
+  {
+    "lemma": "critica",
+    "fr": "critique",
     "isVerb": false
   },
   {
@@ -13946,7 +13981,7 @@
   },
   {
     "lemma": "curare",
-    "fr": "soigner",
+    "fr": "soigner, prendre soin de",
     "isVerb": true
   },
   {
@@ -15368,6 +15403,11 @@
     "lemma": "dipingere",
     "fr": "peindre",
     "isVerb": true
+  },
+  {
+    "lemma": "dipinto",
+    "fr": "tableau, peinture",
+    "isVerb": false
   },
   {
     "lemma": "diploma",
@@ -17341,7 +17381,7 @@
   },
   {
     "lemma": "emergere",
-    "fr": "ils/elles émergent",
+    "fr": "émerger",
     "isVerb": true
   },
   {
@@ -19860,6 +19900,11 @@
     "isVerb": true
   },
   {
+    "lemma": "fischio",
+    "fr": "sifflement, coup de sifflet",
+    "isVerb": false
+  },
+  {
     "lemma": "fisicamente",
     "fr": "physiquement",
     "isVerb": false
@@ -20361,7 +20406,7 @@
   },
   {
     "lemma": "foro",
-    "fr": "trou / forum",
+    "fr": "trou ; forum (place antique)",
     "isVerb": false
   },
   {
@@ -22515,6 +22560,11 @@
     "isVerb": false
   },
   {
+    "lemma": "governo",
+    "fr": "gouvernement",
+    "isVerb": false
+  },
+  {
     "lemma": "gracchiare",
     "fr": "croasser, grailler",
     "isVerb": true
@@ -22906,7 +22956,7 @@
   },
   {
     "lemma": "grida",
-    "fr": "édit, proclamation publique (ancien)",
+    "fr": "cris (pluriel de « grido ») ; édit, proclamation publique (ancien)",
     "isVerb": false
   },
   {
@@ -24856,7 +24906,7 @@
   },
   {
     "lemma": "incoronare",
-    "fr": "couronné",
+    "fr": "couronner",
     "isVerb": true
   },
   {
@@ -26041,7 +26091,7 @@
   },
   {
     "lemma": "innovare",
-    "fr": "il/elle innova",
+    "fr": "innover",
     "isVerb": true
   },
   {
@@ -31721,7 +31771,7 @@
   },
   {
     "lemma": "mondo",
-    "fr": "monde ; (adjectif) pur, net, propre",
+    "fr": "monde",
     "isVerb": false
   },
   {
@@ -35201,7 +35251,7 @@
   },
   {
     "lemma": "parco",
-    "fr": "parc ; sobre, modéré",
+    "fr": "parc",
     "isVerb": false
   },
   {
@@ -36421,7 +36471,7 @@
   },
   {
     "lemma": "persistere",
-    "fr": "persiste",
+    "fr": "persister",
     "isVerb": true
   },
   {
@@ -36706,7 +36756,7 @@
   },
   {
     "lemma": "piano",
-    "fr": "plat, plan ; doucement, lentement ; étage, plan, projet",
+    "fr": "étage ; plan, projet ; (adverbe) doucement, lentement ; (adjectif) plat ; piano",
     "isVerb": false
   },
   {
@@ -38165,6 +38215,11 @@
     "isVerb": false
   },
   {
+    "lemma": "prego",
+    "fr": "je vous en prie, je t'en prie, de rien",
+    "isVerb": false
+  },
+  {
     "lemma": "preistorico",
     "fr": "préhistorique",
     "isVerb": false
@@ -38241,7 +38296,7 @@
   },
   {
     "lemma": "prendere",
-    "fr": "prendre, saisir ; attraper ; emmener, chercher ; recevoir",
+    "fr": "prendre, saisir ; attraper",
     "isVerb": true
   },
   {
@@ -40366,7 +40421,7 @@
   },
   {
     "lemma": "raffigurare",
-    "fr": "représenter, figurer ; reconnaître",
+    "fr": "représenter, figurer",
     "isVerb": true
   },
   {
@@ -42020,6 +42075,11 @@
     "isVerb": true
   },
   {
+    "lemma": "ricordo",
+    "fr": "souvenir",
+    "isVerb": false
+  },
+  {
     "lemma": "ricorrenza",
     "fr": "récurrence, anniversaire, commémoration",
     "isVerb": false
@@ -42165,6 +42225,11 @@
     "isVerb": true
   },
   {
+    "lemma": "rientro",
+    "fr": "retour, rentrée",
+    "isVerb": false
+  },
+  {
     "lemma": "riesaminare",
     "fr": "réexaminer, reconsidérer",
     "isVerb": true
@@ -42271,7 +42336,7 @@
   },
   {
     "lemma": "rifugiarsi",
-    "fr": "ils se réfugient / se réfugier",
+    "fr": "se réfugier",
     "isVerb": true
   },
   {
@@ -43231,7 +43296,7 @@
   },
   {
     "lemma": "risolvere",
-    "fr": "résoudre ; (risolversi) se décider, se résoudre à",
+    "fr": "résoudre ; (risolversi) se décider",
     "isVerb": true
   },
   {
@@ -44316,7 +44381,7 @@
   },
   {
     "lemma": "salire",
-    "fr": "monter, grimper, augmenter",
+    "fr": "monter, grimper",
     "isVerb": true
   },
   {
@@ -44496,7 +44561,7 @@
   },
   {
     "lemma": "sapere",
-    "fr": "savoir, connaître, apprendre",
+    "fr": "savoir, connaître",
     "isVerb": true
   },
   {
@@ -45102,6 +45167,11 @@
   {
     "lemma": "scavezzacollo",
     "fr": "casse-cou, tête brûlée",
+    "isVerb": false
+  },
+  {
+    "lemma": "scavo",
+    "fr": "fouille, excavation",
     "isVerb": false
   },
   {
@@ -46835,6 +46905,11 @@
     "isVerb": false
   },
   {
+    "lemma": "serva",
+    "fr": "servante, domestique",
+    "isVerb": false
+  },
+  {
     "lemma": "server",
     "fr": "serveur (informatique)",
     "isVerb": false
@@ -47720,6 +47795,11 @@
     "isVerb": false
   },
   {
+    "lemma": "sinistra",
+    "fr": "gauche",
+    "isVerb": false
+  },
+  {
     "lemma": "sinistro",
     "fr": "gauche, sinistre, inquiétant",
     "isVerb": false
@@ -48201,7 +48281,7 @@
   },
   {
     "lemma": "soggiornare",
-    "fr": "séjourné / séjourner",
+    "fr": "séjourner",
     "isVerb": true
   },
   {
@@ -50046,7 +50126,7 @@
   },
   {
     "lemma": "stabilizzare",
-    "fr": "la stabiliser / stabiliser",
+    "fr": "stabiliser",
     "isVerb": true
   },
   {
@@ -51826,7 +51906,7 @@
   },
   {
     "lemma": "tamponare",
-    "fr": "tamponné, heurté / tamponner",
+    "fr": "tamponner, heurter",
     "isVerb": true
   },
   {
@@ -52337,6 +52417,11 @@
   {
     "lemma": "tenacia",
     "fr": "ténacité, persévérance, opiniâtreté",
+    "isVerb": false
+  },
+  {
+    "lemma": "tenda",
+    "fr": "rideau ; tente",
     "isVerb": false
   },
   {
@@ -52943,6 +53028,11 @@
     "lemma": "toccare",
     "fr": "toucher, effleurer",
     "isVerb": true
+  },
+  {
+    "lemma": "tocco",
+    "fr": "touche, toucher",
+    "isVerb": false
   },
   {
     "lemma": "toga",
@@ -54956,7 +55046,7 @@
   },
   {
     "lemma": "valorizzare",
-    "fr": "il/elle valorisa, mit en valeur",
+    "fr": "valoriser, mettre en valeur",
     "isVerb": true
   },
   {
@@ -56186,7 +56276,7 @@
   },
   {
     "lemma": "visitare",
-    "fr": "visiter, rendre visite à",
+    "fr": "visiter",
     "isVerb": true
   },
   {
@@ -56241,7 +56331,7 @@
   },
   {
     "lemma": "vite",
-    "fr": "vigne, vis",
+    "fr": "vigne ; vis ; (pluriel de « vita ») vies",
     "isVerb": false
   },
   {

@@ -123,12 +123,12 @@
       "loro": "falliscono"
     },
     "passatoProssimo": {
-      "io": "sono fallito",
-      "tu": "sei fallito",
-      "lui/lei": "è fallito",
-      "noi": "siamo falliti",
-      "voi": "siete falliti",
-      "loro": "sono falliti"
+      "io": "ho fallito",
+      "tu": "hai fallito",
+      "lui/lei": "ha fallito",
+      "noi": "abbiamo fallito",
+      "voi": "avete fallito",
+      "loro": "hanno fallito"
     },
     "imperfetto": {
       "io": "fallivo",
@@ -168,7 +168,8 @@
       "noi": "falliamo",
       "voi": "fallite",
       "loro": "falliscano"
-    }
+    },
+    "note": "Avec « essere » pour une entreprise qui fait faillite : la ditta è fallita."
   },
   "falsificare": {
     "presente": {
@@ -2093,12 +2094,12 @@
       "loro": "foderavano"
     },
     "futuro": {
-      "io": "foderò",
-      "tu": "foderai",
-      "lui/lei": "foderà",
-      "noi": "foderemo",
-      "voi": "foderete",
-      "loro": "foderanno"
+      "io": "fodererò",
+      "tu": "fodererai",
+      "lui/lei": "fodererà",
+      "noi": "fodereremo",
+      "voi": "fodererete",
+      "loro": "fodereranno"
     },
     "congiuntivoPresente": {
       "io": "foderi",

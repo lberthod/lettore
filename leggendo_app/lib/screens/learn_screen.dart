@@ -6,6 +6,7 @@ import '../premium/premium.dart';
 import 'paywall_screen.dart';
 import '../learn/vocab.dart';
 import '../store.dart';
+import '../ui/art.dart';
 import '../ui/theme.dart';
 import 'dictionary_screen.dart';
 import 'flashcard_session_screen.dart';
@@ -116,20 +117,9 @@ class _LearnScreenState extends State<LearnScreen> {
             IconButton(
               tooltip: 'Dizionario',
               icon: const Icon(Icons.menu_book_outlined),
-              onPressed: () async {
-                final premium = context.read<Access>().premium;
-                final ok = await DailyQuota.consumeDictionaryLookup(
-                  premium: premium,
-                );
-                if (!context.mounted) return;
-                if (ok) {
-                  Navigator.of(context).push(
-                    MaterialPageRoute(builder: (_) => const DictionaryScreen()),
-                  );
-                } else {
-                  showPaywall(context, PaywallReason.dictionary);
-                }
-              },
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const DictionaryScreen()),
+              ),
             ),
           ],
         ),
@@ -148,13 +138,14 @@ class _LearnScreenState extends State<LearnScreen> {
     final (due, fresh) = learn.counts();
     final levelDecks = [
       for (final d in learn.library.decks)
-        if (d.kind == DeckKind.level) d,
+        if (d.kind == DeckKind.level && d.id != LearnStore.firstDeckId) d,
     ];
     final themeDecks = [
       for (final d in learn.library.decks)
         if (d.kind == DeckKind.theme) d,
     ];
     final mine = learn.mineDeck;
+    final first = learn.library.deck(LearnStore.firstDeckId);
 
     return Scaffold(
       appBar: AppBar(
@@ -173,20 +164,9 @@ class _LearnScreenState extends State<LearnScreen> {
           IconButton(
             tooltip: 'Dizionario',
             icon: const Icon(Icons.menu_book_outlined),
-            onPressed: () async {
-              final premium = context.read<Access>().premium;
-              final ok = await DailyQuota.consumeDictionaryLookup(
-                premium: premium,
-              );
-              if (!context.mounted) return;
-              if (ok) {
-                Navigator.of(context).push(
-                  MaterialPageRoute(builder: (_) => const DictionaryScreen()),
-                );
-              } else {
-                showPaywall(context, PaywallReason.dictionary);
-              }
-            },
+            onPressed: () => Navigator.of(
+              context,
+            ).push(MaterialPageRoute(builder: (_) => const DictionaryScreen())),
           ),
         ],
       ),
@@ -232,6 +212,10 @@ class _LearnScreenState extends State<LearnScreen> {
           if (mine != null) ...[
             const _Section('Le mie parole'),
             _DeckTile(deck: mine, onTap: () => _open(mine)),
+          ],
+          if (first != null) ...[
+            const _Section('Pour commencer'),
+            _DeckTile(deck: first, onTap: () => _open(first)),
           ],
           const _Section('Essenziali'),
           Padding(
@@ -437,7 +421,8 @@ class _Forecast extends StatelessWidget {
             Text('Prochains 7 jours', style: t.textTheme.titleSmall),
             const SizedBox(height: 10),
             SizedBox(
-              height: 92,
+              // les libellés grandissent avec la taille de texte du téléphone
+              height: 60 + MediaQuery.textScalerOf(context).scale(34),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
@@ -501,102 +486,124 @@ class _DeckTile extends StatelessWidget {
     final color = deck.level != null
         ? Palette.levelColors[deck.level] ?? t.colorScheme.primary
         : t.colorScheme.secondary;
+    final locked = !context.watch<Access>().canUseDeck(deck.id);
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
-      child: Card(
-        child: InkWell(
-          borderRadius: BorderRadius.circular(16),
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(14, 12, 4, 12),
-            child: Row(
-              children: [
-                SizedBox(
-                  width: 40,
-                  child: deck.level != null
-                      ? LevelBadge(deck.level!)
-                      : Text(deck.icon, style: const TextStyle(fontSize: 26)),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        deck.title,
-                        style: TextStyle(
-                          fontFamily: readingFont,
-                          fontSize: 17,
-                          fontWeight: FontWeight.w600,
+      child: Pressable(
+        child: Card(
+          child: InkWell(
+            borderRadius: BorderRadius.circular(16),
+            onTap: onTap,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(14, 12, 4, 12),
+              child: Row(
+                children: [
+                  if (deck.kind == DeckKind.theme)
+                    Art(
+                      ArtPath.theme(deck.id.replaceFirst('tema_', '')),
+                      width: 64,
+                      height: 64,
+                      radius: 12,
+                      fallback: Center(
+                        child: Text(
+                          deck.icon,
+                          style: const TextStyle(fontSize: 26),
                         ),
                       ),
-                      if (deck.subtitle.isNotEmpty)
+                    )
+                  else
+                    SizedBox(
+                      width: 40,
+                      child: deck.level != null
+                          ? LevelBadge(deck.level!)
+                          : Text(
+                              deck.icon,
+                              style: const TextStyle(fontSize: 26),
+                            ),
+                    ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
                         Text(
-                          deck.subtitle,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: t.textTheme.bodySmall?.copyWith(
-                            color: t.colorScheme.onSurfaceVariant,
+                          deck.title,
+                          style: TextStyle(
+                            fontFamily: readingFont,
+                            fontSize: 17,
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
-                      const SizedBox(height: 8),
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(4),
-                        child: Stack(
-                          children: [
-                            LinearProgressIndicator(
-                              value: p.ratio,
-                              minHeight: 5,
-                              color: color.withValues(alpha: 0.45),
-                              backgroundColor: t.colorScheme.outlineVariant
-                                  .withValues(alpha: 0.4),
+                        if (deck.subtitle.isNotEmpty)
+                          Text(
+                            deck.subtitle,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: t.textTheme.bodySmall?.copyWith(
+                              color: t.colorScheme.onSurfaceVariant,
                             ),
-                            LinearProgressIndicator(
-                              value: p.total == 0 ? 0 : p.mastered / p.total,
-                              minHeight: 5,
-                              color: color,
-                              backgroundColor: Colors.transparent,
-                            ),
-                          ],
+                          ),
+                        const SizedBox(height: 8),
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(4),
+                          child: Stack(
+                            children: [
+                              LinearProgressIndicator(
+                                value: p.ratio,
+                                minHeight: 5,
+                                color: color.withValues(alpha: 0.45),
+                                backgroundColor: t.colorScheme.outlineVariant
+                                    .withValues(alpha: 0.4),
+                              ),
+                              LinearProgressIndicator(
+                                value: p.total == 0 ? 0 : p.mastered / p.total,
+                                minHeight: 5,
+                                color: color,
+                                backgroundColor: Colors.transparent,
+                              ),
+                            ],
+                          ),
                         ),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        [
-                          '${p.seen}/${p.total} vus',
-                          if (p.mastered > 0) '${p.mastered} maîtrisés',
-                          if (p.due > 0) '${p.due} à revoir',
-                        ].join(' · '),
-                        style: t.textTheme.labelSmall,
-                      ),
-                    ],
-                  ),
-                ),
-                if (deck.kind == DeckKind.mine)
-                  const SizedBox(width: 12)
-                else
-                  IconButton(
-                    tooltip: active
-                        ? 'Retirer du ripasso del giorno'
-                        : 'Ajouter au ripasso del giorno',
-                    icon: Icon(
-                      !context.watch<Access>().canUseDeck(deck.id)
-                          ? Icons.lock_outline
-                          : active
-                          ? Icons.bookmark
-                          : Icons.bookmark_border,
-                      color: active ? t.colorScheme.primary : null,
+                        const SizedBox(height: 4),
+                        Text(
+                          [
+                            '${p.seen}/${p.total} vus',
+                            if (p.mastered > 0) '${p.mastered} maîtrisés',
+                            if (p.due > 0) '${p.due} à revoir',
+                          ].join(' · '),
+                          style: t.textTheme.labelSmall,
+                        ),
+                      ],
                     ),
-                    onPressed: () {
-                      if (!active &&
-                          !context.read<Access>().canUseDeck(deck.id)) {
-                        showPaywall(context, PaywallReason.learn);
-                        return;
-                      }
-                      learn.setActive(deck.id, !active);
-                    },
                   ),
-              ],
+                  if (deck.kind == DeckKind.mine)
+                    const SizedBox(width: 12)
+                  else
+                    IconButton(
+                      tooltip: locked && !active
+                          ? 'Deck Premium'
+                          : active
+                          ? 'Retirer du ripasso del giorno'
+                          : 'Ajouter au ripasso del giorno',
+                      icon: Icon(
+                        locked
+                            ? Icons.lock_outline
+                            : active
+                            ? Icons.bookmark
+                            : Icons.bookmark_border,
+                        color: active ? t.colorScheme.primary : null,
+                      ),
+                      onPressed: () {
+                        if (!active &&
+                            !context.read<Access>().canUseDeck(deck.id)) {
+                          showPaywall(context, PaywallReason.learn);
+                          return;
+                        }
+                        learn.setActive(deck.id, !active);
+                      },
+                    ),
+                ],
+              ),
             ),
           ),
         ),

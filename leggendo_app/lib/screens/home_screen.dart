@@ -1,20 +1,35 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../canzoni/canzoni.dart';
 import '../content_repo.dart';
 import '../models.dart';
 import '../premium/premium.dart';
 import 'canzoni_screen.dart';
 import 'paywall_screen.dart';
 import '../store.dart';
+import '../ui/art.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import '../learn/learn_store.dart';
 import 'flashcard_session_screen.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   final VoidCallback onOpenLibrary;
   const HomeScreen({super.key, required this.onOpenLibrary});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  final _scroll = ScrollController();
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
 
   String _greeting() {
     final h = DateTime.now().hour;
@@ -67,144 +82,198 @@ class HomeScreen extends StatelessWidget {
     final books = repo.books.where((b) => b.level == s.level).toList()
       ..addAll(repo.books.where((b) => b.level != s.level));
 
-    return SafeArea(
-      child: ListView(
-        padding: const EdgeInsets.only(bottom: 24),
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+    final songs = context.watch<CanzoniRepo>().songs;
+
+    final top = MediaQuery.paddingOf(context).top;
+    return Stack(
+      children: [
+        MediaQuery.removePadding(
+          context: context,
+          removeTop: true,
+          child: ListView(
+            controller: _scroll,
+            padding: const EdgeInsets.only(bottom: 24),
+            children: [
+              SceneHeader(
+                path: ArtPath.sceneOfHour(DateTime.now().hour),
+                height: 270,
+                scroll: _scroll,
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
-                      Text(
-                        _greeting(),
-                        style: TextStyle(
-                          fontFamily: readingFont,
-                          fontSize: 30,
-                          fontWeight: FontWeight.w700,
+                      Expanded(
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              _greeting(),
+                              style: TextStyle(
+                                fontFamily: readingFont,
+                                fontSize: 34,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              'Niveau ${s.level} · ${s.finishedCount} texte${s.finishedCount > 1 ? 's' : ''} lu${s.finishedCount > 1 ? 's' : ''}',
+                              style: t.textTheme.bodyMedium?.copyWith(
+                                color: t.colorScheme.onSurfaceVariant,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
-                      const SizedBox(height: 2),
-                      Text(
-                        'Niveau ${s.level} · ${s.finishedCount} texte${s.finishedCount > 1 ? 's' : ''} lu${s.finishedCount > 1 ? 's' : ''}',
-                        style: t.textTheme.bodyMedium?.copyWith(
-                          color: t.colorScheme.onSurfaceVariant,
-                        ),
-                      ),
+                      _StreakBadge(streak: s.streak),
                     ],
                   ),
                 ),
-                _StreakBadge(streak: s.streak),
-              ],
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
-            child: _GoalCard(minutes: s.todayMinutes, goal: s.dailyGoalMinutes),
-          ),
-          if (!access.premium)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
-              child: _PremiumBanner(),
-            ),
-          if (due > 0)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
-              child: Card(
-                color: t.colorScheme.secondary.withValues(alpha: 0.1),
-                child: ListTile(
-                  leading: Icon(Icons.style, color: t.colorScheme.secondary),
-                  title: Text(
-                    'Ripasso: $due carte${due > 1 ? 's' : ''} à revoir',
-                  ),
-                  subtitle: const Text('Quelques secondes chacun'),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (_) => const FlashcardSessionScreen(deck: null),
-                    ),
-                  ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
+                child: _GoalCard(
+                  minutes: s.todayMinutes,
+                  goal: s.dailyGoalMinutes,
                 ),
               ),
-            ),
-          if (cont.isNotEmpty) ...[
-            const SectionTitle('Riprendi'),
-            for (final e in cont)
-              if (describeKey(repo, e.key) case final d?)
+              if (!access.premium)
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+                  padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+                  child: _PremiumBanner(),
+                ),
+              if (due > 0)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
                   child: Card(
+                    color: t.colorScheme.secondary.withValues(alpha: 0.1),
                     child: ListTile(
-                      leading: SizedBox(
-                        width: 40,
-                        height: 40,
-                        child: CircularProgressIndicator(
-                          value: e.value.ratio,
-                          strokeWidth: 4,
-                          backgroundColor: t.colorScheme.outlineVariant
-                              .withValues(alpha: 0.4),
-                        ),
+                      leading: Icon(
+                        Icons.style,
+                        color: t.colorScheme.secondary,
                       ),
                       title: Text(
-                        d.$1,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontFamily: readingFont,
-                          fontWeight: FontWeight.w600,
+                        'Ripasso: $due carte${due > 1 ? 's' : ''} à revoir',
+                      ),
+                      subtitle: const Text('Quelques secondes chacun'),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) =>
+                              const FlashcardSessionScreen(deck: null),
                         ),
                       ),
-                      subtitle: Text(
-                        d.$2 ?? '${(e.value.ratio * 100).round()} % lu',
-                      ),
-                      trailing: const Icon(Icons.play_arrow_rounded),
-                      onTap: () => openKey(context, e.key),
                     ),
                   ),
                 ),
-          ],
-          SectionTitle(
-            'Per te oggi',
-            action: 'Tout voir',
-            onAction: onOpenLibrary,
+              if (cont.isNotEmpty) ...[
+                const SectionTitle('Riprendi'),
+                for (final e in cont)
+                  if (describeKey(repo, e.key) case final d?)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+                      child: Card(
+                        child: ListTile(
+                          contentPadding: const EdgeInsets.fromLTRB(
+                            10,
+                            4,
+                            14,
+                            4,
+                          ),
+                          leading: ProgressRing(
+                            value: e.value.ratio,
+                            size: 54,
+                            stroke: 3.5,
+                            child: Art(
+                              artOfKey(repo, e.key),
+                              width: 42,
+                              height: 42,
+                              radius: 21,
+                            ),
+                          ),
+                          title: Text(
+                            d.$1,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontFamily: readingFont,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          subtitle: Text(
+                            d.$2 ?? '${(e.value.ratio * 100).round()} % lu',
+                          ),
+                          trailing: const Icon(Icons.play_arrow_rounded),
+                          onTap: () => openKey(context, e.key),
+                        ),
+                      ),
+                    ),
+              ],
+              SectionTitle(
+                'Per te oggi',
+                action: 'Tout voir',
+                onAction: widget.onOpenLibrary,
+              ),
+              for (final m in picks)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
+                  child: TextTile(m),
+                ),
+              const SectionTitle('Classici'),
+              SizedBox(
+                height: 250,
+                child: ListView.separated(
+                  scrollDirection: Axis.horizontal,
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  itemCount: books.length,
+                  separatorBuilder: (_, _) => const SizedBox(width: 14),
+                  itemBuilder: (_, i) => BookCover(books[i]),
+                ),
+              ),
+              if (songs.isNotEmpty) ...[
+                SectionTitle(
+                  'Apprendre en chantant',
+                  action: 'Tout voir',
+                  onAction: () => Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => const CanzoniScreen()),
+                  ),
+                ),
+                SizedBox(
+                  height: 200,
+                  child: ListView.separated(
+                    scrollDirection: Axis.horizontal,
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    itemCount: songs.length,
+                    separatorBuilder: (_, _) => const SizedBox(width: 14),
+                    itemBuilder: (_, i) =>
+                        SizedBox(width: 144, child: SongCard(songs[i])),
+                  ),
+                ),
+              ],
+            ],
           ),
-          for (final m in picks)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
-              child: TextTile(m),
-            ),
-          const SectionTitle('Classici'),
-          SizedBox(
-            height: 250,
-            child: ListView.separated(
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              itemCount: books.length,
-              separatorBuilder: (_, _) => const SizedBox(width: 14),
-              itemBuilder: (_, i) => BookCover(books[i]),
-            ),
-          ),
-          const SectionTitle('CantaLingua'),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: Card(
-              color: t.colorScheme.primary.withValues(alpha: 0.08),
-              child: ListTile(
-                leading: Icon(Icons.music_note, color: t.colorScheme.primary),
-                title: const Text('Apprendre en chantant'),
-                subtitle: const Text('20 chansons simples, karaoké et paroles à trous'),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute(builder: (_) => const CanzoniScreen()),
+        ),
+        // au défilement, la barre d'état reste lisible
+        Positioned(
+          top: 0,
+          left: 0,
+          right: 0,
+          height: top,
+          child: IgnorePointer(
+            child: AnimatedBuilder(
+              animation: _scroll,
+              builder: (_, _) => ColoredBox(
+                color: t.colorScheme.surface.withValues(
+                  alpha: _scroll.hasClients
+                      ? ((_scroll.offset - 120) / 100).clamp(0.0, 0.95)
+                      : 0,
                 ),
               ),
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
@@ -215,32 +284,27 @@ class _StreakBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final on = streak > 0;
+    final t = Theme.of(context);
+    final color = streak > 0
+        ? readableOn(Palette.terracotta, t.cardTheme.color!)
+        : t.colorScheme.onSurfaceVariant;
     return Tooltip(
       message: 'Jours de lecture consécutifs',
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         decoration: BoxDecoration(
-          color: (on ? Palette.terracotta : Colors.grey).withValues(
-            alpha: 0.12,
-          ),
+          color: Theme.of(context).cardTheme.color,
           borderRadius: BorderRadius.circular(20),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
-              Icons.local_fire_department,
-              size: 20,
-              color: on ? Palette.terracotta : Colors.grey,
-            ),
+            Icon(Icons.local_fire_department, size: 20, color: color),
             const SizedBox(width: 4),
             Text(
               '$streak',
-              style: TextStyle(
-                fontWeight: FontWeight.w700,
-                color: on ? Palette.terracotta : Colors.grey,
-              ),
+              semanticsLabel: '$streak jours de lecture consécutifs',
+              style: TextStyle(fontWeight: FontWeight.w700, color: color),
             ),
           ],
         ),
@@ -264,30 +328,18 @@ class _GoalCard extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         child: Row(
           children: [
-            SizedBox(
-              width: 52,
-              height: 52,
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  CircularProgressIndicator(
-                    value: ratio,
-                    strokeWidth: 6,
-                    backgroundColor: t.colorScheme.outlineVariant.withValues(
-                      alpha: 0.4,
+            ProgressRing(
+              value: ratio,
+              color: done ? t.colorScheme.secondary : t.colorScheme.primary,
+              child: done
+                  ? Icon(Icons.check, color: t.colorScheme.secondary)
+                  : Text(
+                      '$minutes',
+                      style: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
-                    color: done
-                        ? t.colorScheme.secondary
-                        : t.colorScheme.primary,
-                  ),
-                  done
-                      ? Icon(Icons.check, color: t.colorScheme.secondary)
-                      : Text(
-                          '$minutes',
-                          style: const TextStyle(fontWeight: FontWeight.w700),
-                        ),
-                ],
-              ),
             ),
             const SizedBox(width: 16),
             Expanded(
@@ -326,7 +378,7 @@ class _PremiumBanner extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
           gradient: const LinearGradient(
-            colors: [Palette.terracotta, Color(0xFFD9824E)],
+            colors: [Palette.terracottaText, Color(0xFFAD5A22)],
           ),
         ),
         child: Row(
@@ -346,11 +398,8 @@ class _PremiumBanner extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    '466 textes, Classici, voix studio, flashcards, dictionnaire · $price une fois',
-                    style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.9),
-                      fontSize: 13,
-                    ),
+                    '466 textes, classiques, chansons, flashcards, dictionnaire · $price une fois',
+                    style: TextStyle(color: Colors.white, fontSize: 13),
                   ),
                 ],
               ),

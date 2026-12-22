@@ -64,7 +64,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
             builder: (context, prem, _) => ListTile(
               leading: Icon(
                 Icons.workspace_premium,
-                color: prem.isPremium ? Palette.olive : Palette.terracotta,
+                color: prem.isPremium
+                    ? Theme.of(context).colorScheme.secondary
+                    : Theme.of(context).colorScheme.primary,
               ),
               title: Text(
                 prem.isPremium ? 'Premium activé' : 'Leggendo Premium',
@@ -115,14 +117,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
               segments: const [
                 ButtonSegment(
                   value: ThemeMode.system,
+                  tooltip: 'Comme le téléphone',
                   icon: Icon(Icons.brightness_auto),
                 ),
                 ButtonSegment(
                   value: ThemeMode.light,
+                  tooltip: 'Clair',
                   icon: Icon(Icons.light_mode),
                 ),
                 ButtonSegment(
                   value: ThemeMode.dark,
+                  tooltip: 'Sombre',
                   icon: Icon(Icons.dark_mode),
                 ),
               ],
@@ -151,8 +156,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Text(
-              'Leggendo est gratuit, sans compte et sans publicité. Vos progrès et vos mots '
-              'restent sur cet appareil.\nleggendo.fr',
+              'Sans compte ni publicité. Les textes A1 sont gratuits ; Premium débloque tout le '
+              'reste en un seul achat. Vos progrès et vos mots restent sur cet appareil.\nleggendo.fr',
               style: t.textTheme.bodySmall,
             ),
           ),

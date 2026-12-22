@@ -5374,7 +5374,7 @@
         "it": "I colori si mescolavano sulla tela del pittore."
       }
     ],
-    "fr": "mélangeaient",
+    "fr": "mélanger, mêler",
     "isVerb": true,
     "lemma": "mescolare",
     "pos": "verbo (transitivo, regolare) - imperfetto indicativo, 3a persona plurale",
@@ -5748,7 +5748,7 @@
         "it": "Sto mettendo i libri sullo scaffale."
       }
     ],
-    "fr": "mettant",
+    "fr": "mettre, poser, placer",
     "isVerb": true,
     "lemma": "mettere",
     "pos": "verbo (transitivo, irregolare) - gerundio presente",
@@ -6210,7 +6210,7 @@
         "it": "Il tempo migliora di giorno in giorno."
       }
     ],
-    "fr": "améliore / s'améliore",
+    "fr": "améliorer, s'améliorer",
     "isVerb": true,
     "lemma": "migliorare",
     "pos": "verbo (intransitivo/transitivo, regolare) - presente indicativo, 3a persona singolare",
@@ -8599,7 +8599,7 @@
         "it": "Vorrei viaggiare in tutto il mondo."
       }
     ],
-    "fr": "monde ; (adjectif) pur, net, propre",
+    "fr": "monde",
     "isVerb": false,
     "lemma": "mondo",
     "pos": "sostantivo (maschile); anche aggettivo",

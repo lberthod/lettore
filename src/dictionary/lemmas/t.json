@@ -546,7 +546,7 @@
         "it": "Ha tamponato l'auto davanti al semaforo."
       }
     ],
-    "fr": "tamponné, heurté / tamponner",
+    "fr": "tamponner, heurter",
     "isVerb": true,
     "lemma": "tamponare",
     "pos": "verbo (transitivo, regolare) - participio passato",
@@ -2453,7 +2453,7 @@
         "it": "Tienimi la borsa un attimo, per favore."
       }
     ],
-    "fr": "tiens-moi / tenir",
+    "fr": "tenir, garder",
     "isVerb": true,
     "lemma": "tenere",
     "pos": "verbo (transitivo, irregolare) - imperativo, 2a persona singolare + pronome 'mi'",
@@ -4906,7 +4906,7 @@
         "it": "Ragazzi, tornate a casa prima di sera."
       }
     ],
-    "fr": "vous revenez / revenez / revenir",
+    "fr": "revenir, retourner, rentrer",
     "isVerb": true,
     "lemma": "tornare",
     "pos": "verbo (intransitivo, regolare) - presente indicativo/imperativo, 2a persona plurale",
@@ -9173,5 +9173,33 @@
     "synonyms": [
       "infuso"
     ]
+  },
+  "tocco": {
+    "definition_it": "Contatto leggero, oppure piccolo dettaglio che migliora qualcosa.",
+    "examples": [
+      {
+        "fr": "Les fleurs donnent une touche de couleur à la pièce.",
+        "it": "I fiori danno un tocco di colore alla stanza."
+      }
+    ],
+    "fr": "touche, toucher",
+    "isVerb": false,
+    "lemma": "tocco",
+    "pos": "sostantivo (m.)",
+    "synonyms": []
+  },
+  "tenda": {
+    "definition_it": "Telo appeso davanti a una finestra, oppure riparo usato in campeggio.",
+    "examples": [
+      {
+        "fr": "Ouvre les rideaux, il y a du soleil !",
+        "it": "Apri le tende, c'è il sole!"
+      }
+    ],
+    "fr": "rideau ; tente",
+    "isVerb": false,
+    "lemma": "tenda",
+    "pos": "sostantivo (f.)",
+    "synonyms": []
   }
 }
