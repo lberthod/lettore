@@ -1,5 +1,6 @@
 <script setup>
 import { computed, shallowRef } from 'vue'
+import { RouterLink } from 'vue-router'
 import SceneLayout from '../components/SceneLayout.vue'
 import AbbinaGame from '../components/games/AbbinaGame.vue'
 import ImpiccatoGame from '../components/games/ImpiccatoGame.vue'
@@ -150,6 +151,13 @@ function backToMenu() {
   >
     <template v-if="!activeGame">
       <div class="game-grid">
+        <!-- CantaLingua vit sur sa propre page (/canzoni) : carte-lien ici
+             pour l'app native, où SiteHeader est masqué. -->
+        <RouterLink class="game-card" :to="{ name: 'canzoni' }">
+          <span class="game-icon" aria-hidden="true">🎵</span>
+          <span class="game-title">CantaLingua</span>
+          <span class="game-description">Vingt chansons simples en karaoké, avec traduction et paroles à trous.</span>
+        </RouterLink>
         <button
           v-for="game in GAMES"
           :key="game.key"
@@ -184,6 +192,8 @@ function backToMenu() {
 }
 
 .game-card {
+  color: inherit;
+  text-decoration: none;
   display: flex;
   flex-direction: column;
   align-items: flex-start;

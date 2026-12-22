@@ -8,3 +8,9 @@ const audioBaseUrl = String.fromEnvironment(
   'AUDIO_BASE_URL',
   defaultValue: 'https://leggendo.fr/audio-v2',
 );
+
+/// Site qui sert l'audio des chansons CantaLingua (`<base>/canzoni/<id>.mp3`).
+const songsBaseUrl = String.fromEnvironment(
+  'SONGS_BASE_URL',
+  defaultValue: 'https://leggendo.fr',
+);

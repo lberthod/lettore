@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../content_repo.dart';
 import '../models.dart';
 import '../premium/premium.dart';
+import 'canzoni_screen.dart';
 import 'paywall_screen.dart';
 import '../store.dart';
 import '../ui/theme.dart';
@@ -184,6 +185,22 @@ class HomeScreen extends StatelessWidget {
               itemCount: books.length,
               separatorBuilder: (_, _) => const SizedBox(width: 14),
               itemBuilder: (_, i) => BookCover(books[i]),
+            ),
+          ),
+          const SectionTitle('CantaLingua'),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: Card(
+              color: t.colorScheme.primary.withValues(alpha: 0.08),
+              child: ListTile(
+                leading: Icon(Icons.music_note, color: t.colorScheme.primary),
+                title: const Text('Apprendre en chantant'),
+                subtitle: const Text('20 chansons simples, karaoké et paroles à trous'),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute(builder: (_) => const CanzoniScreen()),
+                ),
+              ),
             ),
           ),
         ],

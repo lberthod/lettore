@@ -1,0 +1,241 @@
+[
+ {"id": "ciao-come-stai", "title": "Ciao, come stai?", "title_fr": "Salut, comment ça va ?", "level": "A1", "theme": "Se saluer, se présenter",
+  "grammar": "Chiamarsi : io mi chiamo, tu ti chiami. Essere di + ville.",
+  "style": "happy acoustic pop, ukulele and acoustic guitar, light handclaps, bright female vocal, very clear slow diction, sunny italian summer",
+  "bpm": 96, "voice": "female",
+  "sections": [
+   {"tag": "verse", "lines": [["Ciao, ciao, come stai?", "Salut, salut, comment ça va ?"], ["Bene, grazie, e tu?", "Bien, merci, et toi ?"], ["Io mi chiamo Anna", "Je m'appelle Anna"], ["E tu come ti chiami?", "Et toi, comment tu t'appelles ?"]]},
+   {"tag": "chorus", "lines": [["Ciao, ciao, piacere!", "Salut, salut, enchantée !"], ["Buongiorno e buonasera", "Bonjour et bonsoir"], ["Ciao, ciao, piacere!", "Salut, salut, enchantée !"], ["Arrivederci, a domani!", "Au revoir, à demain !"]]},
+   {"tag": "verse", "lines": [["Io sono di Parigi", "Je suis de Paris"], ["E tu di dove sei?", "Et toi, d'où es-tu ?"], ["Sono di Milano", "Je suis de Milan"], ["Che bello, piacere mio!", "Super, enchantée moi aussi !"]]},
+   {"tag": "chorus", "lines": [["Ciao, ciao, piacere!", "Salut, salut, enchantée !"], ["Buongiorno e buonasera", "Bonjour et bonsoir"], ["Ciao, ciao, piacere!", "Salut, salut, enchantée !"], ["Arrivederci, a domani!", "Au revoir, à demain !"]]}
+  ],
+  "vocab": [["ciao", "salut"], ["come stai?", "comment vas-tu ?"], ["bene", "bien"], ["grazie", "merci"], ["piacere", "enchanté(e)"], ["buonasera", "bonsoir"], ["arrivederci", "au revoir"], ["a domani", "à demain"]]},
+
+ {"id": "uno-due-tre", "title": "Uno, due, tre", "title_fr": "Un, deux, trois", "level": "A1", "theme": "Les nombres de 1 à 10",
+  "grammar": "Les nombres : uno, due, tre… dieci.",
+  "style": "cheerful children's pop, xylophone, ukulele, bouncy bass, clapping, warm male vocal, slow clear diction, playful",
+  "bpm": 100, "voice": "male",
+  "sections": [
+   {"tag": "verse", "lines": [["Uno, due, tre, vieni con me", "Un, deux, trois, viens avec moi"], ["Quattro, cinque, sei, balla se vuoi", "Quatre, cinq, six, danse si tu veux"], ["Sette, otto, nove, il sole si muove", "Sept, huit, neuf, le soleil bouge"], ["Dieci, dieci, dieci, siamo amici!", "Dix, dix, dix, nous sommes amis !"]]},
+   {"tag": "chorus", "lines": [["Contiamo insieme, piano piano", "Comptons ensemble, doucement"], ["Da uno a dieci, mano nella mano", "De un à dix, main dans la main"], ["Contiamo insieme, piano piano", "Comptons ensemble, doucement"], ["Da uno a dieci, mano nella mano", "De un à dix, main dans la main"]]},
+   {"tag": "verse", "lines": [["Ho due mani e dieci dita", "J'ai deux mains et dix doigts"], ["Ho tre amici e un gatto", "J'ai trois amis et un chat"], ["Cinque mele sul tavolo", "Cinq pommes sur la table"], ["Una per te e quattro per me!", "Une pour toi et quatre pour moi !"]]},
+   {"tag": "chorus", "lines": [["Contiamo insieme, piano piano", "Comptons ensemble, doucement"], ["Da uno a dieci, mano nella mano", "De un à dix, main dans la main"], ["Contiamo insieme, piano piano", "Comptons ensemble, doucement"], ["Da uno a dieci, mano nella mano", "De un à dix, main dans la main"]]}
+  ],
+  "vocab": [["uno, due, tre", "un, deux, trois"], ["dieci", "dix"], ["vieni con me", "viens avec moi"], ["insieme", "ensemble"], ["piano piano", "doucement, petit à petit"], ["la mano", "la main"], ["le dita", "les doigts"], ["la mela", "la pomme"]]},
+
+ {"id": "i-colori", "title": "I colori", "title_fr": "Les couleurs", "level": "A1", "theme": "Les couleurs",
+  "grammar": "Accord de l'adjectif : rosso / rossa, bianco / bianca.",
+  "style": "gentle folk pop, fingerpicked acoustic guitar, soft piano, light shaker, sweet female vocal, slow clear diction",
+  "bpm": 92, "voice": "female",
+  "sections": [
+   {"tag": "verse", "lines": [["Il cielo è blu, il mare è blu", "Le ciel est bleu, la mer est bleue"], ["Il sole è giallo, guarda su", "Le soleil est jaune, regarde en haut"], ["L'erba è verde nel giardino", "L'herbe est verte dans le jardin"], ["La rosa è rossa, rossa e bella", "La rose est rouge, rouge et belle"]]},
+   {"tag": "chorus", "lines": [["Rosso, giallo, verde e blu", "Rouge, jaune, vert et bleu"], ["Bianco, nero e tanti di più", "Blanc, noir et bien d'autres"], ["Il mondo è pieno di colori", "Le monde est plein de couleurs"], ["Colori dentro i nostri cuori", "Des couleurs dans nos cœurs"]]},
+   {"tag": "verse", "lines": [["La neve è bianca d'inverno", "La neige est blanche en hiver"], ["La notte è nera, senza luna", "La nuit est noire, sans lune"], ["La banana è gialla, la mela è rossa", "La banane est jaune, la pomme est rouge"], ["Il mio gatto è grigio e bianco", "Mon chat est gris et blanc"]]},
+   {"tag": "chorus", "lines": [["Rosso, giallo, verde e blu", "Rouge, jaune, vert et bleu"], ["Bianco, nero e tanti di più", "Blanc, noir et bien d'autres"], ["Il mondo è pieno di colori", "Le monde est plein de couleurs"], ["Colori dentro i nostri cuori", "Des couleurs dans nos cœurs"]]}
+  ],
+  "vocab": [["rosso", "rouge"], ["giallo", "jaune"], ["verde", "vert"], ["blu", "bleu"], ["bianco", "blanc"], ["nero", "noir"], ["grigio", "gris"], ["il cielo", "le ciel"]]},
+
+ {"id": "sette-giorni", "title": "Sette giorni", "title_fr": "Sept jours", "level": "A1", "theme": "Les jours de la semaine",
+  "grammar": "Présent des verbes réguliers : studio, cucino, dormo.",
+  "style": "upbeat light pop rock, clean electric guitar, steady drums, friendly male vocal, slow clear diction, feel-good",
+  "bpm": 104, "voice": "male",
+  "sections": [
+   {"tag": "verse", "lines": [["Lunedì vado al lavoro", "Lundi je vais au travail"], ["Martedì studio l'italiano", "Mardi j'étudie l'italien"], ["Mercoledì vado in piscina", "Mercredi je vais à la piscine"], ["Giovedì cucino la pasta", "Jeudi je cuisine des pâtes"]]},
+   {"tag": "chorus", "lines": [["Lunedì, martedì, mercoledì", "Lundi, mardi, mercredi"], ["Giovedì, venerdì", "Jeudi, vendredi"], ["Sabato e domenica", "Samedi et dimanche"], ["Sette giorni, sette giorni!", "Sept jours, sept jours !"]]},
+   {"tag": "verse", "lines": [["Venerdì esco con gli amici", "Vendredi je sors avec les amis"], ["Sabato dormo fino a tardi", "Samedi je dors tard"], ["Domenica pranzo con la nonna", "Dimanche je déjeune avec grand-mère"], ["E poi ricomincia la settimana!", "Et puis la semaine recommence !"]]},
+   {"tag": "chorus", "lines": [["Lunedì, martedì, mercoledì", "Lundi, mardi, mercredi"], ["Giovedì, venerdì", "Jeudi, vendredi"], ["Sabato e domenica", "Samedi et dimanche"], ["Sette giorni, sette giorni!", "Sept jours, sept jours !"]]}
+  ],
+  "vocab": [["lunedì", "lundi"], ["venerdì", "vendredi"], ["domenica", "dimanche"], ["la settimana", "la semaine"], ["il lavoro", "le travail"], ["uscire", "sortir"], ["fino a tardi", "jusque tard"], ["pranzare", "déjeuner"]]},
+
+ {"id": "la-mia-famiglia", "title": "La mia famiglia", "title_fr": "Ma famille", "level": "A1", "theme": "La famille",
+  "grammar": "Possessifs : mia madre, mio padre (sans article devant un nom de famille au singulier).",
+  "style": "warm acoustic ballad, acoustic guitar, soft strings, gentle cajon, tender female vocal, slow clear diction",
+  "bpm": 84, "voice": "female",
+  "sections": [
+   {"tag": "verse", "lines": [["Questa è mia madre, si chiama Maria", "Voici ma mère, elle s'appelle Maria"], ["Questo è mio padre, lavora in città", "Voici mon père, il travaille en ville"], ["Ho un fratello piccolo, ha sei anni", "J'ai un petit frère, il a six ans"], ["E una sorella grande, studia a Roma", "Et une grande sœur, elle étudie à Rome"]]},
+   {"tag": "chorus", "lines": [["La mia famiglia, la mia casa", "Ma famille, ma maison"], ["Tutti insieme a tavola", "Tous ensemble à table"], ["La mia famiglia, il mio cuore", "Ma famille, mon cœur"], ["Una famiglia piena d'amore", "Une famille pleine d'amour"]]},
+   {"tag": "verse", "lines": [["Il nonno racconta le storie", "Grand-père raconte des histoires"], ["La nonna fa la torta", "Grand-mère fait le gâteau"], ["Il mio cane si chiama Leo", "Mon chien s'appelle Leo"], ["E dorme sempre vicino alla porta", "Et il dort toujours près de la porte"]]},
+   {"tag": "chorus", "lines": [["La mia famiglia, la mia casa", "Ma famille, ma maison"], ["Tutti insieme a tavola", "Tous ensemble à table"], ["La mia famiglia, il mio cuore", "Ma famille, mon cœur"], ["Una famiglia piena d'amore", "Une famille pleine d'amour"]]}
+  ],
+  "vocab": [["la madre", "la mère"], ["il padre", "le père"], ["il fratello", "le frère"], ["la sorella", "la sœur"], ["il nonno", "le grand-père"], ["la nonna", "la grand-mère"], ["la torta", "le gâteau"], ["a tavola", "à table"]]},
+
+ {"id": "al-bar", "title": "Al bar", "title_fr": "Au café", "level": "A1", "theme": "Commander au bar",
+  "grammar": "Politesse : per favore, vorrei, il conto. Le « lei » de politesse.",
+  "style": "light swing jazz, upright bass, brushed drums, muted trumpet, piano, charming male vocal, slow clear diction, italian cafe",
+  "bpm": 100, "voice": "male",
+  "sections": [
+   {"tag": "verse", "lines": [["Buongiorno, un caffè, per favore", "Bonjour, un café, s'il vous plaît"], ["Un cappuccino e un cornetto", "Un cappuccino et un croissant"], ["Quanto costa? Due euro", "Combien ça coûte ? Deux euros"], ["Ecco a lei, grazie mille!", "Voici pour vous, merci beaucoup !"]]},
+   {"tag": "chorus", "lines": [["Al bar, al bar, la mattina al bar", "Au café, au café, le matin au café"], ["Un caffè al banco e poi si va", "Un café au comptoir et puis on y va"], ["Al bar, al bar, che bella l'Italia", "Au café, au café, que l'Italie est belle"], ["Un caffè, un sorriso e via!", "Un café, un sourire et c'est parti !"]]},
+   {"tag": "verse", "lines": [["Vorrei un'acqua, per favore", "Je voudrais une eau, s'il vous plaît"], ["Frizzante o naturale?", "Pétillante ou plate ?"], ["Naturale, grazie, e un panino", "Plate, merci, et un sandwich"], ["Il conto, per favore!", "L'addition, s'il vous plaît !"]]},
+   {"tag": "chorus", "lines": [["Al bar, al bar, la mattina al bar", "Au café, au café, le matin au café"], ["Un caffè al banco e poi si va", "Un café au comptoir et puis on y va"], ["Al bar, al bar, che bella l'Italia", "Au café, au café, que l'Italie est belle"], ["Un caffè, un sorriso e via!", "Un café, un sourire et c'est parti !"]]}
+  ],
+  "vocab": [["per favore", "s'il vous plaît"], ["il cornetto", "le croissant"], ["quanto costa?", "combien ça coûte ?"], ["ecco a lei", "voici (pour vous)"], ["vorrei", "je voudrais"], ["frizzante", "pétillant(e)"], ["il panino", "le sandwich"], ["il conto", "l'addition"]]},
+
+ {"id": "mi-piace-la-pasta", "title": "Mi piace la pasta", "title_fr": "J'aime les pâtes", "level": "A1", "theme": "La nourriture",
+  "grammar": "Piacere : mi piace + singulier, mi piacciono + pluriel.",
+  "style": "festive italian folk, mandolin, accordion, tambourine, acoustic guitar, joyful male vocal, slow clear diction, dinner party",
+  "bpm": 108, "voice": "male",
+  "sections": [
+   {"tag": "verse", "lines": [["Mi piace la pasta, mi piace la pizza", "J'aime les pâtes, j'aime la pizza"], ["Mi piace il gelato al cioccolato", "J'aime la glace au chocolat"], ["Mi piacciono le mele e le fragole", "J'aime les pommes et les fraises"], ["Ma non mi piace il pesce!", "Mais je n'aime pas le poisson !"]]},
+   {"tag": "chorus", "lines": [["Mangiamo insieme, buon appetito", "Mangeons ensemble, bon appétit"], ["Tutto è buono, tutto è squisito", "Tout est bon, tout est délicieux"], ["Alziamo i bicchieri, alla salute!", "Levons nos verres, à la santé !"], ["A tavola insieme, che bella la vita!", "À table ensemble, que la vie est belle !"]]},
+   {"tag": "verse", "lines": [["Ti piace il formaggio?", "Tu aimes le fromage ?"], ["Sì, mi piace tanto!", "Oui, j'aime beaucoup !"], ["Ti piacciono i pomodori?", "Tu aimes les tomates ?"], ["Sì, con il pane e l'olio!", "Oui, avec du pain et de l'huile !"]]},
+   {"tag": "chorus", "lines": [["Mangiamo insieme, buon appetito", "Mangeons ensemble, bon appétit"], ["Tutto è buono, tutto è squisito", "Tout est bon, tout est délicieux"], ["Alziamo i bicchieri, alla salute!", "Levons nos verres, à la santé !"], ["A tavola insieme, che bella la vita!", "À table ensemble, que la vie est belle !"]]}
+  ],
+  "vocab": [["mi piace", "j'aime (+ sing.)"], ["mi piacciono", "j'aime (+ plur.)"], ["il gelato", "la glace"], ["la fragola", "la fraise"], ["il pesce", "le poisson"], ["il formaggio", "le fromage"], ["buon appetito", "bon appétit"], ["squisito", "délicieux"]]},
+
+ {"id": "che-tempo-fa", "title": "Che tempo fa?", "title_fr": "Quel temps fait-il ?", "level": "A1", "theme": "La météo",
+  "grammar": "Fa caldo / fa freddo, c'è il sole, piove.",
+  "style": "laid-back reggae, offbeat guitar skank, warm bass, light organ, relaxed female vocal, slow clear diction, sunny",
+  "bpm": 88, "voice": "female",
+  "sections": [
+   {"tag": "verse", "lines": [["Che tempo fa oggi?", "Quel temps fait-il aujourd'hui ?"], ["Oggi fa bel tempo, c'è il sole", "Aujourd'hui il fait beau, il y a du soleil"], ["Fa caldo, andiamo al mare", "Il fait chaud, allons à la mer"], ["Prendo il cappello e gli occhiali", "Je prends le chapeau et les lunettes"]]},
+   {"tag": "chorus", "lines": [["Sole, pioggia, vento e neve", "Soleil, pluie, vent et neige"], ["Ogni giorno un tempo nuovo", "Chaque jour un temps nouveau"], ["Che tempo fa? Che tempo fa?", "Quel temps fait-il ? Quel temps fait-il ?"], ["Guarda il cielo e lo saprai", "Regarde le ciel et tu le sauras"]]},
+   {"tag": "verse", "lines": [["Che tempo fa domani?", "Quel temps fera-t-il demain ?"], ["Domani piove e c'è vento", "Demain il pleut et il y a du vent"], ["Fa freddo, resto a casa", "Il fait froid, je reste à la maison"], ["Con un libro e un tè caldo", "Avec un livre et un thé chaud"]]},
+   {"tag": "chorus", "lines": [["Sole, pioggia, vento e neve", "Soleil, pluie, vent et neige"], ["Ogni giorno un tempo nuovo", "Chaque jour un temps nouveau"], ["Che tempo fa? Che tempo fa?", "Quel temps fait-il ? Quel temps fait-il ?"], ["Guarda il cielo e lo saprai", "Regarde le ciel et tu le sauras"]]}
+  ],
+  "vocab": [["che tempo fa?", "quel temps fait-il ?"], ["fa caldo", "il fait chaud"], ["fa freddo", "il fait froid"], ["piove", "il pleut"], ["il sole", "le soleil"], ["il vento", "le vent"], ["la neve", "la neige"], ["gli occhiali", "les lunettes"]]},
+
+ {"id": "il-mio-corpo", "title": "Il mio corpo", "title_fr": "Mon corps", "level": "A1", "theme": "Le corps humain",
+  "grammar": "Verbes d'action à la 1re personne : tocco, apro, chiudo, alzo.",
+  "style": "energetic children's dance pop, synth bass, claps, marimba, cheerful female vocal, slow clear diction, fun",
+  "bpm": 110, "voice": "female",
+  "sections": [
+   {"tag": "verse", "lines": [["Tocco la testa, tocco il naso", "Je touche la tête, je touche le nez"], ["Apro la bocca, chiudo gli occhi", "J'ouvre la bouche, je ferme les yeux"], ["Alzo le braccia verso il cielo", "Je lève les bras vers le ciel"], ["Muovo le mani, uno, due, tre!", "Je bouge les mains, un, deux, trois !"]]},
+   {"tag": "chorus", "lines": [["Balla, balla, muovi il corpo", "Danse, danse, bouge ton corps"], ["Batti le mani, batti i piedi", "Tape des mains, tape des pieds"], ["Balla, balla, gira, gira", "Danse, danse, tourne, tourne"], ["E adesso salta, salta in alto!", "Et maintenant saute, saute en l'air !"]]},
+   {"tag": "verse", "lines": [["Ho due orecchie per ascoltare", "J'ai deux oreilles pour écouter"], ["Ho due gambe per camminare", "J'ai deux jambes pour marcher"], ["Ho un cuore che fa bum bum", "J'ai un cœur qui fait boum boum"], ["Ho una voce per cantare!", "J'ai une voix pour chanter !"]]},
+   {"tag": "chorus", "lines": [["Balla, balla, muovi il corpo", "Danse, danse, bouge ton corps"], ["Batti le mani, batti i piedi", "Tape des mains, tape des pieds"], ["Balla, balla, gira, gira", "Danse, danse, tourne, tourne"], ["E adesso salta, salta in alto!", "Et maintenant saute, saute en l'air !"]]}
+  ],
+  "vocab": [["la testa", "la tête"], ["il naso", "le nez"], ["la bocca", "la bouche"], ["gli occhi", "les yeux"], ["le braccia", "les bras"], ["i piedi", "les pieds"], ["le orecchie", "les oreilles"], ["le gambe", "les jambes"]]},
+
+ {"id": "casa-mia", "title": "Casa mia", "title_fr": "Ma maison", "level": "A1", "theme": "La maison",
+  "grammar": "C'è / ci sono ; prépositions sul, sotto, accanto a, sopra.",
+  "style": "cozy indie folk, acoustic guitar, glockenspiel, soft brushed drums, warm male vocal, slow clear diction, homely",
+  "bpm": 90, "voice": "male",
+  "sections": [
+   {"tag": "verse", "lines": [["Entra, entra, questa è casa mia", "Entre, entre, voici ma maison"], ["Qui c'è la cucina, lì c'è il salotto", "Ici il y a la cuisine, là il y a le salon"], ["Il bagno è piccolo, la camera è grande", "La salle de bain est petite, la chambre est grande"], ["E dalla finestra vedo il mare", "Et par la fenêtre je vois la mer"]]},
+   {"tag": "chorus", "lines": [["Casa mia, casa mia", "Ma maison, ma maison"], ["Piccola ma piena di allegria", "Petite mais pleine de joie"], ["Casa mia, casa mia", "Ma maison, ma maison"], ["Non c'è posto come casa mia", "Rien ne vaut ma maison"]]},
+   {"tag": "verse", "lines": [["Sul tavolo ci sono i fiori", "Sur la table il y a des fleurs"], ["Sotto il letto dorme il gatto", "Sous le lit dort le chat"], ["Accanto al divano c'è la lampada", "À côté du canapé il y a la lampe"], ["E sopra il tetto ci sono le stelle", "Et au-dessus du toit il y a les étoiles"]]},
+   {"tag": "chorus", "lines": [["Casa mia, casa mia", "Ma maison, ma maison"], ["Piccola ma piena di allegria", "Petite mais pleine de joie"], ["Casa mia, casa mia", "Ma maison, ma maison"], ["Non c'è posto come casa mia", "Rien ne vaut ma maison"]]}
+  ],
+  "vocab": [["la cucina", "la cuisine"], ["il salotto", "le salon"], ["il bagno", "la salle de bain"], ["la camera", "la chambre"], ["la finestra", "la fenêtre"], ["il letto", "le lit"], ["il divano", "le canapé"], ["c'è / ci sono", "il y a"]]},
+
+ {"id": "quattro-stagioni", "title": "Quattro stagioni", "title_fr": "Quatre saisons", "level": "A1", "theme": "Les saisons et les mois",
+  "grammar": "In primavera, in estate… ; les douze mois.",
+  "style": "romantic waltz ballad, piano, soft strings, light accordion, gentle female vocal, slow clear diction, nostalgic",
+  "bpm": 80, "voice": "female",
+  "sections": [
+   {"tag": "verse", "lines": [["In primavera i fiori nei prati", "Au printemps les fleurs dans les prés"], ["In estate il sole e le vacanze", "En été le soleil et les vacances"], ["In autunno cadono le foglie", "En automne les feuilles tombent"], ["In inverno la neve e il camino", "En hiver la neige et la cheminée"]]},
+   {"tag": "chorus", "lines": [["Primavera, estate, autunno, inverno", "Printemps, été, automne, hiver"], ["Il tempo passa e gira la ruota", "Le temps passe et la roue tourne"], ["Quattro stagioni, un anno intero", "Quatre saisons, une année entière"], ["E io ti aspetto in ogni stagione", "Et je t'attends à chaque saison"]]},
+   {"tag": "verse", "lines": [["Gennaio, febbraio, marzo e aprile", "Janvier, février, mars et avril"], ["Maggio, giugno, luglio e agosto", "Mai, juin, juillet et août"], ["Settembre, ottobre, novembre, dicembre", "Septembre, octobre, novembre, décembre"], ["Dodici mesi per volerti bene", "Douze mois pour t'aimer"]]},
+   {"tag": "chorus", "lines": [["Primavera, estate, autunno, inverno", "Printemps, été, automne, hiver"], ["Il tempo passa e gira la ruota", "Le temps passe et la roue tourne"], ["Quattro stagioni, un anno intero", "Quatre saisons, une année entière"], ["E io ti aspetto in ogni stagione", "Et je t'attends à chaque saison"]]}
+  ],
+  "vocab": [["la primavera", "le printemps"], ["l'estate", "l'été"], ["l'autunno", "l'automne"], ["l'inverno", "l'hiver"], ["le foglie", "les feuilles"], ["il mese", "le mois"], ["l'anno", "l'année"], ["aspettare", "attendre"]]},
+
+ {"id": "il-giardino-della-nonna", "title": "Il giardino della nonna", "title_fr": "Le jardin de grand-mère", "level": "A1", "theme": "Les animaux",
+  "grammar": "C'è + nom ; les cris des animaux en italien.",
+  "style": "playful country folk, banjo, fiddle, acoustic guitar, stomps and claps, cheerful male vocal, slow clear diction",
+  "bpm": 106, "voice": "male",
+  "sections": [
+   {"tag": "verse", "lines": [["Nel giardino della nonna c'è un cane", "Dans le jardin de grand-mère il y a un chien"], ["Il cane fa bau bau", "Le chien fait ouaf ouaf"], ["C'è un gatto sopra il muro", "Il y a un chat sur le mur"], ["Il gatto fa miao miao", "Le chat fait miaou miaou"]]},
+   {"tag": "chorus", "lines": [["Cane, gatto, mucca e gallo", "Chien, chat, vache et coq"], ["Tutti insieme fanno un ballo", "Tous ensemble font une danse"], ["Nel giardino della nonna", "Dans le jardin de grand-mère"], ["Che concerto, che allegria!", "Quel concert, quelle joie !"]]},
+   {"tag": "verse", "lines": [["C'è una mucca nel prato", "Il y a une vache dans le pré"], ["La mucca fa muu muu", "La vache fait meuh meuh"], ["C'è un gallo la mattina", "Il y a un coq le matin"], ["Il gallo fa chicchirichì", "Le coq fait cocorico"]]},
+   {"tag": "chorus", "lines": [["Cane, gatto, mucca e gallo", "Chien, chat, vache et coq"], ["Tutti insieme fanno un ballo", "Tous ensemble font une danse"], ["Nel giardino della nonna", "Dans le jardin de grand-mère"], ["Che concerto, che allegria!", "Quel concert, quelle joie !"]]}
+  ],
+  "vocab": [["il cane", "le chien"], ["il gatto", "le chat"], ["la mucca", "la vache"], ["il gallo", "le coq"], ["il prato", "le pré"], ["il muro", "le mur"], ["il ballo", "la danse"], ["l'allegria", "la joie"]]},
+
+ {"id": "io-sono", "title": "Io sono", "title_fr": "Je suis", "level": "A1", "theme": "Le verbe essere",
+  "grammar": "Essere au présent : sono, sei, è, siamo, siete, sono.",
+  "style": "bright synth pop, soft electronic drums, plucky synths, catchy, friendly female vocal, slow clear diction",
+  "bpm": 100, "voice": "female",
+  "sections": [
+   {"tag": "verse", "lines": [["Io sono felice", "Je suis heureuse"], ["Tu sei simpatico", "Tu es sympathique"], ["Lui è alto, lei è bella", "Il est grand, elle est belle"], ["Noi siamo amici", "Nous sommes amis"]]},
+   {"tag": "chorus", "lines": [["Io sono, tu sei, lui è, lei è", "Je suis, tu es, il est, elle est"], ["Noi siamo, voi siete, loro sono", "Nous sommes, vous êtes, ils sont"], ["Essere, essere, che bel verbo", "Être, être, quel beau verbe"], ["Essere felici insieme!", "Être heureux ensemble !"]]},
+   {"tag": "verse", "lines": [["Voi siete stanchi?", "Vous êtes fatigués ?"], ["Loro sono in vacanza", "Ils sont en vacances"], ["Io sono qui con te", "Je suis ici avec toi"], ["E tu sei qui con me", "Et tu es ici avec moi"]]},
+   {"tag": "chorus", "lines": [["Io sono, tu sei, lui è, lei è", "Je suis, tu es, il est, elle est"], ["Noi siamo, voi siete, loro sono", "Nous sommes, vous êtes, ils sont"], ["Essere, essere, che bel verbo", "Être, être, quel beau verbe"], ["Essere felici insieme!", "Être heureux ensemble !"]]}
+  ],
+  "vocab": [["essere", "être"], ["felice", "heureux, heureuse"], ["simpatico", "sympathique"], ["alto", "grand"], ["bella", "belle"], ["stanco", "fatigué"], ["in vacanza", "en vacances"], ["qui", "ici"]]},
+
+ {"id": "ho-fame", "title": "Ho fame, ho sete", "title_fr": "J'ai faim, j'ai soif", "level": "A1", "theme": "Le verbe avere",
+  "grammar": "Avere au présent : ho, hai, ha, abbiamo, avete, hanno. Avere fame, sete, sonno, freddo.",
+  "style": "groovy light funk, slap bass, wah guitar, tight drums, playful male vocal, slow clear diction",
+  "bpm": 98, "voice": "male",
+  "sections": [
+   {"tag": "verse", "lines": [["Ho fame, ho fame, voglio mangiare", "J'ai faim, j'ai faim, je veux manger"], ["Ho sete, ho sete, voglio bere", "J'ai soif, j'ai soif, je veux boire"], ["Ho sonno, ho sonno, voglio dormire", "J'ai sommeil, j'ai sommeil, je veux dormir"], ["Ho freddo, ho freddo, chiudi la porta!", "J'ai froid, j'ai froid, ferme la porte !"]]},
+   {"tag": "chorus", "lines": [["Io ho, tu hai, lui ha", "J'ai, tu as, il a"], ["Noi abbiamo, voi avete, loro hanno", "Nous avons, vous avez, ils ont"], ["Avere, avere, ho quello che voglio", "Avoir, avoir, j'ai ce que je veux"], ["Ho te, ho la musica, ho il sole!", "Je t'ai, j'ai la musique, j'ai le soleil !"]]},
+   {"tag": "verse", "lines": [["Hai fretta? No, ho tempo", "Tu es pressé ? Non, j'ai le temps"], ["Avete paura? No, abbiamo coraggio", "Vous avez peur ? Non, nous avons du courage"], ["Quanti anni hai? Ho vent'anni", "Quel âge as-tu ? J'ai vingt ans"], ["E ho tanta voglia di cantare", "Et j'ai très envie de chanter"]]},
+   {"tag": "chorus", "lines": [["Io ho, tu hai, lui ha", "J'ai, tu as, il a"], ["Noi abbiamo, voi avete, loro hanno", "Nous avons, vous avez, ils ont"], ["Avere, avere, ho quello che voglio", "Avoir, avoir, j'ai ce que je veux"], ["Ho te, ho la musica, ho il sole!", "Je t'ai, j'ai la musique, j'ai le soleil !"]]}
+  ],
+  "vocab": [["avere fame", "avoir faim"], ["avere sete", "avoir soif"], ["avere sonno", "avoir sommeil"], ["avere freddo", "avoir froid"], ["avere fretta", "être pressé"], ["avere paura", "avoir peur"], ["quanti anni hai?", "quel âge as-tu ?"], ["avere voglia di", "avoir envie de"]]},
+
+ {"id": "dove-la-stazione", "title": "Dov'è la stazione?", "title_fr": "Où est la gare ?", "level": "A2", "theme": "S'orienter en ville",
+  "grammar": "Demander son chemin : scusi, dov'è…? ; impératif de politesse vada, giri.",
+  "style": "breezy city pop, electric piano, clean guitar, groovy bass, light drums, smooth female vocal, slow clear diction",
+  "bpm": 96, "voice": "female",
+  "sections": [
+   {"tag": "verse", "lines": [["Scusi, dov'è la stazione?", "Excusez-moi, où est la gare ?"], ["Vada dritto, poi giri a destra", "Allez tout droit, puis tournez à droite"], ["È lontano? No, è vicino", "C'est loin ? Non, c'est près"], ["Cinque minuti a piedi", "Cinq minutes à pied"]]},
+   {"tag": "chorus", "lines": [["A destra, a sinistra, sempre dritto", "À droite, à gauche, tout droit"], ["Mi perdo in città, ma non ho fretta", "Je me perds en ville, mais je ne suis pas pressée"], ["A destra, a sinistra, sempre dritto", "À droite, à gauche, tout droit"], ["Che bella città, che bella giornata!", "Quelle belle ville, quelle belle journée !"]]},
+   {"tag": "verse", "lines": [["Scusi, c'è una farmacia?", "Excusez-moi, il y a une pharmacie ?"], ["Sì, è accanto alla banca", "Oui, elle est à côté de la banque"], ["Di fronte al parco, dietro la chiesa", "En face du parc, derrière l'église"], ["Grazie mille, buona giornata!", "Merci beaucoup, bonne journée !"]]},
+   {"tag": "chorus", "lines": [["A destra, a sinistra, sempre dritto", "À droite, à gauche, tout droit"], ["Mi perdo in città, ma non ho fretta", "Je me perds en ville, mais je ne suis pas pressée"], ["A destra, a sinistra, sempre dritto", "À droite, à gauche, tout droit"], ["Che bella città, che bella giornata!", "Quelle belle ville, quelle belle journée !"]]}
+  ],
+  "vocab": [["scusi", "excusez-moi"], ["la stazione", "la gare"], ["a destra", "à droite"], ["a sinistra", "à gauche"], ["sempre dritto", "tout droit"], ["vicino / lontano", "près / loin"], ["accanto a", "à côté de"], ["di fronte a", "en face de"]]},
+
+ {"id": "cosa-mi-metto", "title": "Cosa mi metto?", "title_fr": "Qu'est-ce que je mets ?", "level": "A1", "theme": "Les vêtements",
+  "grammar": "Mettersi : mi metto ; o pour choisir entre deux options.",
+  "style": "sparkling disco pop, four on the floor beat, funky guitar, strings, fun female vocal, slow clear diction",
+  "bpm": 112, "voice": "female",
+  "sections": [
+   {"tag": "verse", "lines": [["Cosa mi metto stasera?", "Qu'est-ce que je mets ce soir ?"], ["La gonna rossa o i pantaloni neri?", "La jupe rouge ou le pantalon noir ?"], ["La camicia bianca o la maglietta blu?", "La chemise blanche ou le t-shirt bleu ?"], ["Le scarpe nuove o gli stivali?", "Les chaussures neuves ou les bottes ?"]]},
+   {"tag": "chorus", "lines": [["Cosa mi metto, cosa mi metto?", "Qu'est-ce que je mets, qu'est-ce que je mets ?"], ["Davanti allo specchio un'ora intera", "Devant le miroir une heure entière"], ["Cosa mi metto, cosa mi metto?", "Qu'est-ce que je mets, qu'est-ce que je mets ?"], ["Va bene così, andiamo, è sera!", "C'est bien comme ça, allons-y, c'est le soir !"]]},
+   {"tag": "verse", "lines": [["Fuori fa freddo, metto il cappotto", "Dehors il fait froid, je mets le manteau"], ["La sciarpa di lana e il cappello", "L'écharpe en laine et le chapeau"], ["Fuori fa caldo, metto il vestito", "Dehors il fait chaud, je mets la robe"], ["Gli occhiali da sole e i sandali", "Les lunettes de soleil et les sandales"]]},
+   {"tag": "chorus", "lines": [["Cosa mi metto, cosa mi metto?", "Qu'est-ce que je mets, qu'est-ce que je mets ?"], ["Davanti allo specchio un'ora intera", "Devant le miroir une heure entière"], ["Cosa mi metto, cosa mi metto?", "Qu'est-ce que je mets, qu'est-ce que je mets ?"], ["Va bene così, andiamo, è sera!", "C'est bien comme ça, allons-y, c'est le soir !"]]}
+  ],
+  "vocab": [["la gonna", "la jupe"], ["i pantaloni", "le pantalon"], ["la camicia", "la chemise"], ["la maglietta", "le t-shirt"], ["le scarpe", "les chaussures"], ["il cappotto", "le manteau"], ["la sciarpa", "l'écharpe"], ["il vestito", "la robe"]]},
+
+ {"id": "che-ore-sono", "title": "Che ore sono?", "title_fr": "Quelle heure est-il ?", "level": "A1", "theme": "L'heure et la journée",
+  "grammar": "Sono le sette, è mezzogiorno ; alle tre, alle cinque.",
+  "style": "quirky indie pop, ticking percussion, pizzicato strings, piano, upbeat male vocal, slow clear diction",
+  "bpm": 102, "voice": "male",
+  "sections": [
+   {"tag": "verse", "lines": [["Che ore sono? Sono le sette", "Quelle heure est-il ? Il est sept heures"], ["Mi sveglio e faccio colazione", "Je me réveille et je prends le petit-déjeuner"], ["Sono le otto, prendo l'autobus", "Il est huit heures, je prends le bus"], ["A mezzogiorno pranzo con te", "À midi je déjeune avec toi"]]},
+   {"tag": "chorus", "lines": [["Tic tac, tic tac, l'orologio va", "Tic tac, tic tac, l'horloge avance"], ["Tic tac, tic tac, il tempo non si ferma", "Tic tac, tic tac, le temps ne s'arrête pas"], ["Che ore sono? Che ore sono?", "Quelle heure est-il ? Quelle heure est-il ?"], ["È l'ora giusta per cantare!", "C'est la bonne heure pour chanter !"]]},
+   {"tag": "verse", "lines": [["Alle tre finisco la scuola", "À trois heures je finis l'école"], ["Alle cinque gioco a calcio", "À cinq heures je joue au foot"], ["Alle otto ceniamo insieme", "À huit heures nous dînons ensemble"], ["A mezzanotte, buonanotte!", "À minuit, bonne nuit !"]]},
+   {"tag": "chorus", "lines": [["Tic tac, tic tac, l'orologio va", "Tic tac, tic tac, l'horloge avance"], ["Tic tac, tic tac, il tempo non si ferma", "Tic tac, tic tac, le temps ne s'arrête pas"], ["Che ore sono? Che ore sono?", "Quelle heure est-il ? Quelle heure est-il ?"], ["È l'ora giusta per cantare!", "C'est la bonne heure pour chanter !"]]}
+  ],
+  "vocab": [["che ore sono?", "quelle heure est-il ?"], ["svegliarsi", "se réveiller"], ["la colazione", "le petit-déjeuner"], ["mezzogiorno", "midi"], ["mezzanotte", "minuit"], ["cenare", "dîner"], ["l'orologio", "l'horloge, la montre"], ["giocare a calcio", "jouer au foot"]]},
+
+ {"id": "in-viaggio", "title": "In viaggio", "title_fr": "En voyage", "level": "A2", "theme": "Le voyage (passé composé)",
+  "grammar": "Passato prossimo : sono partito, ho comprato, ho visto (essere ou avere).",
+  "style": "road trip folk rock, strummed acoustic guitar, harmonica, steady drums, warm male vocal, slow clear diction, open and free",
+  "bpm": 98, "voice": "male",
+  "sections": [
+   {"tag": "verse", "lines": [["Ieri sono partito in treno", "Hier je suis parti en train"], ["Ho comprato il biglietto alla stazione", "J'ai acheté le billet à la gare"], ["Ho guardato il mare dal finestrino", "J'ai regardé la mer par la fenêtre du train"], ["Sono arrivato a Napoli la sera", "Je suis arrivé à Naples le soir"]]},
+   {"tag": "chorus", "lines": [["In viaggio, in viaggio, sono partito", "En voyage, en voyage, je suis parti"], ["Con la valigia e il cuore aperto", "Avec la valise et le cœur ouvert"], ["In viaggio, in viaggio, ho visto il mondo", "En voyage, en voyage, j'ai vu le monde"], ["E sono tornato più contento", "Et je suis revenu plus heureux"]]},
+   {"tag": "verse", "lines": [["Ho mangiato una pizza vera", "J'ai mangé une vraie pizza"], ["Ho visto il Vesuvio sotto la luna", "J'ai vu le Vésuve sous la lune"], ["Ho conosciuto gente simpatica", "J'ai rencontré des gens sympathiques"], ["E ho dormito in un piccolo albergo", "Et j'ai dormi dans un petit hôtel"]]},
+   {"tag": "chorus", "lines": [["In viaggio, in viaggio, sono partito", "En voyage, en voyage, je suis parti"], ["Con la valigia e il cuore aperto", "Avec la valise et le cœur ouvert"], ["In viaggio, in viaggio, ho visto il mondo", "En voyage, en voyage, j'ai vu le monde"], ["E sono tornato più contento", "Et je suis revenu plus heureux"]]}
+  ],
+  "vocab": [["ieri", "hier"], ["partire", "partir"], ["il biglietto", "le billet"], ["il finestrino", "la vitre (du train)"], ["la valigia", "la valise"], ["conoscere", "rencontrer, connaître"], ["l'albergo", "l'hôtel"], ["tornare", "revenir"]]},
+
+ {"id": "ti-voglio-bene", "title": "Ti voglio bene", "title_fr": "Je t'aime fort", "level": "A2", "theme": "Les sentiments",
+  "grammar": "Ti voglio bene (affection) ; quando + présent.",
+  "style": "romantic italian pop ballad, piano, warm strings, soft drums, heartfelt female vocal, slow clear diction",
+  "bpm": 78, "voice": "female",
+  "sections": [
+   {"tag": "verse", "lines": [["Quando ti vedo sono felice", "Quand je te vois je suis heureuse"], ["Quando parli ascolto il tuo cuore", "Quand tu parles j'écoute ton cœur"], ["Sei la mia luce, sei il mio sole", "Tu es ma lumière, tu es mon soleil"], ["Sei la canzone che canto ogni giorno", "Tu es la chanson que je chante chaque jour"]]},
+   {"tag": "chorus", "lines": [["Ti voglio bene, ti voglio bene", "Je t'aime fort, je t'aime fort"], ["Più del mare, più del cielo", "Plus que la mer, plus que le ciel"], ["Ti voglio bene, resta con me", "Je t'aime fort, reste avec moi"], ["Oggi, domani e per sempre", "Aujourd'hui, demain et pour toujours"]]},
+   {"tag": "verse", "lines": [["Facciamo una passeggiata", "Faisons une promenade"], ["Mano nella mano sotto le stelle", "Main dans la main sous les étoiles"], ["Non ho bisogno di niente", "Je n'ai besoin de rien"], ["Se tu sei qui accanto a me", "Si tu es ici à côté de moi"]]},
+   {"tag": "chorus", "lines": [["Ti voglio bene, ti voglio bene", "Je t'aime fort, je t'aime fort"], ["Più del mare, più del cielo", "Plus que la mer, plus que le ciel"], ["Ti voglio bene, resta con me", "Je t'aime fort, reste avec moi"], ["Oggi, domani e per sempre", "Aujourd'hui, demain et pour toujours"]]}
+  ],
+  "vocab": [["ti voglio bene", "je t'aime (affection)"], ["quando", "quand"], ["la luce", "la lumière"], ["ogni giorno", "chaque jour"], ["restare", "rester"], ["per sempre", "pour toujours"], ["la passeggiata", "la promenade"], ["avere bisogno di", "avoir besoin de"]]},
+
+ {"id": "buonanotte", "title": "Buonanotte", "title_fr": "Bonne nuit", "level": "A1", "theme": "Le soir, berceuse",
+  "grammar": "Impératif : chiudi gli occhi, dormi bene.",
+  "style": "soft lullaby, music box, gentle acoustic guitar, warm pads, soothing female vocal, slow clear diction, calm and dreamy",
+  "bpm": 72, "voice": "female",
+  "sections": [
+   {"tag": "verse", "lines": [["È tardi, la luna è nel cielo", "Il est tard, la lune est dans le ciel"], ["Le stelle brillano piano piano", "Les étoiles brillent doucement"], ["Chiudi gli occhi, piccolo mio", "Ferme les yeux, mon petit"], ["Domani è un altro giorno", "Demain est un autre jour"]]},
+   {"tag": "chorus", "lines": [["Buonanotte, buonanotte", "Bonne nuit, bonne nuit"], ["Sogni d'oro, dormi bene", "Fais de beaux rêves, dors bien"], ["Buonanotte, buonanotte", "Bonne nuit, bonne nuit"], ["A domani, amore mio", "À demain, mon amour"]]},
+   {"tag": "verse", "lines": [["Il gatto dorme sul divano", "Le chat dort sur le canapé"], ["Il mare canta la sua canzone", "La mer chante sa chanson"], ["La città spegne le luci", "La ville éteint les lumières"], ["E il mondo dice buonanotte", "Et le monde dit bonne nuit"]]},
+   {"tag": "chorus", "lines": [["Buonanotte, buonanotte", "Bonne nuit, bonne nuit"], ["Sogni d'oro, dormi bene", "Fais de beaux rêves, dors bien"], ["Buonanotte, buonanotte", "Bonne nuit, bonne nuit"], ["A domani, amore mio", "À demain, mon amour"]]}
+  ],
+  "vocab": [["è tardi", "il est tard"], ["la luna", "la lune"], ["le stelle", "les étoiles"], ["chiudere", "fermer"], ["sogni d'oro", "fais de beaux rêves"], ["dormire", "dormir"], ["spegnere", "éteindre"], ["amore mio", "mon amour"]]}
+]

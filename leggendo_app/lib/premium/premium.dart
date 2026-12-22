@@ -176,6 +176,10 @@ class Access {
 
   bool canUseDeck(String deckId) => premium || freeDeckIds.contains(deckId);
 
+  /// CantaLingua : les premières chansons sont offertes.
+  static const freeSongs = 5;
+  bool canPlaySong(int n) => premium || n <= freeSongs;
+
   /// Voix studio : partout en Premium, sur les textes gratuits sinon.
   bool studioVoiceFor(String docKey) {
     if (premium) return true;

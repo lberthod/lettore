@@ -14,6 +14,7 @@ enum PaywallReason {
   studioVoice,
   learn,
   dictionary,
+  song,
 }
 
 Future<void> showPaywall(
@@ -40,6 +41,7 @@ class PaywallScreen extends StatelessWidget {
     PaywallReason.studioVoice: 'Écoutez chaque texte avec la voix studio',
     PaywallReason.learn: 'Débloquez tous les parcours de vocabulaire',
     PaywallReason.dictionary: 'Dictionnaire illimité',
+    PaywallReason.song: 'Toutes les chansons CantaLingua',
   };
 
   @override

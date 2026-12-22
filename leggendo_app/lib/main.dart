@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import 'canzoni/canzoni.dart';
 import 'content_repo.dart';
 import 'learn/learn_store.dart';
 import 'premium/premium.dart';
@@ -18,7 +19,14 @@ Future<void> main() async {
   final repo = ContentRepo();
   final premium = PremiumService();
   final learn = LearnStore();
-  await Future.wait([store.load(), repo.load(), premium.load(), learn.load()]);
+  final canzoni = CanzoniRepo();
+  await Future.wait([
+    store.load(),
+    repo.load(),
+    premium.load(),
+    learn.load(),
+    canzoni.load(),
+  ]);
   // chaque mot gardé en lisant rejoint le deck « Le mie parole »
   learn.syncFromAppStore(store);
   store.addListener(() => learn.syncFromAppStore(store));
@@ -29,6 +37,7 @@ Future<void> main() async {
         Provider.value(value: repo),
         ChangeNotifierProvider.value(value: premium),
         ChangeNotifierProvider.value(value: learn),
+        ChangeNotifierProvider.value(value: canzoni),
         ProxyProvider<PremiumService, Access>(
           update: (_, p, _) => Access(p.isPremium, repo.texts),
         ),

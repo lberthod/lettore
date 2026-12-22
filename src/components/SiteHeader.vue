@@ -85,6 +85,7 @@ watch(writeMenuOpen, (open) => {
       <RouterLink :to="{ name: 'library' }" title="Textes"><span lang="it">Testi</span></RouterLink>
       <RouterLink :to="{ name: 'books' }" title="Classiques de la littérature"><span lang="it">Classici</span></RouterLink>
       <RouterLink :to="{ name: 'games' }" title="Jeux"><span lang="it">Giochi</span></RouterLink>
+      <RouterLink :to="{ name: 'canzoni' }" title="Apprendre en chansons"><span lang="it">Canzoni</span></RouterLink>
       <RouterLink :to="{ name: 'about' }">À propos</RouterLink>
       <RouterLink :to="{ name: 'method' }">Méthode</RouterLink>
       <div

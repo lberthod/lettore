@@ -303,6 +303,7 @@ export const NAV_LINKS = [
   ['/verbi', 'Verbi'],
   ['/grammatica', 'Grammatica'],
   ['/giochi', 'Giochi'],
+  ['/canzoni', 'Canzoni'],
   ['/test-de-niveau', 'Test de niveau'],
   ['/methode', 'Méthode'],
   ['/abonnement', 'Abonnement'],

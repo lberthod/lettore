@@ -1,0 +1,14 @@
+{
+ "ciao-come-stai": {
+  "takes": {
+   "2355.wav": {
+    "wer": 0.053,
+    "cover": 1.0,
+    "weak": []
+   }
+  },
+  "best": "2355.wav",
+  "wer": 0.053,
+  "weak": []
+ }
+}
