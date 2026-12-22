@@ -28,6 +28,7 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+from romani import expand_roman  # noqa: E402
 from tts_backends import make_backend, postprocess, qc_flags, synth_batch, write_mp3  # noqa: E402
 
 DEFAULT_MODEL = f"qwen:clone:{os.path.join(HERE, 'voices', 'giulia.wav')}"
@@ -38,7 +39,7 @@ def to_spoken(text):
     """Normalisation avant TTS : nombres en toutes lettres (les modèles lisent
     mal « 1861 »), tirets de dialogue et guillemets retirés."""
     from num2words import num2words
-    t = text.replace("’", "'")
+    t = expand_roman(text).replace("’", "'")
     t = re.sub(r"(?<=\d)[.](?=\d{3}\b)", "", t)  # 1.000 -> 1000
     t = re.sub(r"\d+", lambda m: num2words(int(m.group()), lang="it"), t)
     t = re.sub(r"^[\s—–-]+", "", t)

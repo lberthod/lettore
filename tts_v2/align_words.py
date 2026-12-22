@@ -22,6 +22,9 @@ import warnings
 import numpy as np
 warnings.filterwarnings("ignore", message=".*forced_align.*")
 
+sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
+from romani import expand_roman  # noqa: E402
+
 MODEL_ID = "jonatasgrosman/wav2vec2-large-xlsr-53-italian"
 SR = 16000
 
@@ -66,8 +69,8 @@ class Aligner:
             import torchaudio
             audio = torchaudio.functional.resample(torch.tensor(audio), sr, SR).numpy()
         words = []
-        for tok in text.split():
-            n = _norm_word(tok, self.vocab)
+        for tok, said in zip(text.split(), expand_roman(text).split()):
+            n = _norm_word(said, self.vocab)
             if n:
                 words.append((tok, n.replace(" ", "|")))
         if not words:
