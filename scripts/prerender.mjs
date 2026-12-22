@@ -95,6 +95,11 @@ const textsIndex = JSON.parse(
   readFileSync(path.join(srcDir, 'texts/index.json'), 'utf8')
 )
 
+// CantaLingua : catalogue des chansons (canzoni/align.py), une page par chanson.
+const canzoni = JSON.parse(
+  readFileSync(path.join(root, '../public/canzoni/canzoni.json'), 'utf8')
+).songs
+
 // Même frontière que le build (vente désactivée : tout le catalogue).
 const FREE_IDS = freeTextIds()
 const booksIndex = loadBooksIndex()
@@ -602,6 +607,21 @@ ${byLevel[lvl]
   <p>Les consonnes doubles se prononcent réellement plus longues et changent le sens (pala/palla, caro/carro, sono/sonno). L'accent écrit n'apparaît que sur la voyelle finale (città, però, caffè) et distingue des mots courts (è/e, là/la, sì/si, dà/da). L'élision se marque par l'apostrophe devant voyelle (l'amico, un'ora, c'è). Le h est toujours muet, sauf à l'écrit de avere (ho, hai, ha, hanno).</p>
   <p>Explorez les <a href="/textes">textes gradués</a>, la liste des <a href="/verbi">verbes avec conjugaison complète</a> et le <a href="/dizionario">dictionnaire</a>.</p>`
     )
+  } else if (route.path === '/canzoni') {
+    html = withBody(
+      html,
+      `<h1>CantaLingua — apprendre l'italien en chantant</h1>
+  <p>${canzoni.length} chansons originales, simples et lentes, pour fixer le vocabulaire italien de base. Les paroles défilent en karaoké avec la traduction française ; un clic sur une ligne la rejoue, et le mode « paroles à trous » permet de se tester.</p>
+  <h2>Les chansons</h2>
+  <ul>
+${canzoni
+  .map(
+    (s) =>
+      `    <li><a href="/canzoni/${s.id}">${escapeHtml(s.title)}</a> (${escapeHtml(s.title_fr)}) — niveau ${escapeHtml(s.level)}, ${escapeHtml(s.theme)}</li>`
+  )
+  .join('\n')}
+  </ul>`
+    )
   } else if (STATIC_PAGE_CONTENT[route.path]) {
     html = withBody(html, renderStaticContent(STATIC_PAGE_CONTENT[route.path], route.path))
   } else if (LEVEL_LANDING_PAGES.some((p) => p.path === route.path)) {
@@ -703,6 +723,52 @@ for (const b of booksIndex) {
     writeRoute(`/classici/${b.id}/${chapter.id}`, html)
     count++
   })
+}
+
+// --- Chansons : /canzoni/<id> ---
+// Indispensable aussi pour l'accès direct : sans fichier prérendu, le serveur
+// répond 404 (voir Caddyfile).
+for (const s of canzoni) {
+  const canonical = `${SITE_URL}/canzoni/${s.id}`
+  const title = `${s.title} — chanson pour apprendre l'italien (${s.level}) — Leggendo`
+  const description = `« ${s.title} » (${s.title_fr}) : chanson italienne de niveau ${s.level} avec paroles karaoké, traduction française et exercice à trous. Thème : ${s.theme}.`
+  const extraHead =
+    jsonLd({
+      '@context': 'https://schema.org',
+      '@type': 'LearningResource',
+      name: s.title,
+      description,
+      inLanguage: 'it',
+      learningResourceType: 'Chanson',
+      educationalLevel: s.level,
+      isAccessibleForFree: true,
+      url: canonical,
+      isPartOf: { '@type': 'WebSite', name: 'Leggendo', url: SITE_URL },
+    }) +
+    breadcrumbJsonLd([
+      { name: 'Leggendo', url: SITE_URL },
+      { name: 'Canzoni', url: `${SITE_URL}/canzoni` },
+      { name: s.title, url: canonical },
+    ])
+  const html = patchHead(template, { title, description, canonical, extraHead })
+  writeRoute(
+    `/canzoni/${s.id}`,
+    withBody(
+      html,
+      `<p><a href="/canzoni">← Toutes les chansons</a></p>
+  <h1>${escapeHtml(s.title)}</h1>
+  <p>${escapeHtml(s.title_fr)} · niveau ${escapeHtml(s.level)} · ${escapeHtml(s.theme)}</p>
+  <h2>Paroles et traduction</h2>
+  <ul>
+${s.lines.map((l) => `    <li><span lang="it">${escapeHtml(l.it)}</span> — <em>${escapeHtml(l.fr)}</em></li>`).join('\n')}
+  </ul>
+  <h2>Vocabulaire</h2>
+  <ul>${s.vocab.map((v) => `<li><span lang="it">${escapeHtml(v.it)}</span> : ${escapeHtml(v.fr)}</li>`).join('')}</ul>
+  <h2>Grammaire</h2>
+  <p>${escapeHtml(s.grammar)}</p>`
+    )
+  )
+  count++
 }
 
 // --- Dictionnaire : /dizionario/<lemma> (premier lot, voir dictionaryPages.js) ---

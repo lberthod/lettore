@@ -30,7 +30,9 @@ const slow = ref(false)
 
 const answers = ref({})
 const checked = ref(false)
-let pausedAfter = -1
+// Première ligne dont la fin doit encore déclencher une pause.
+let pauseFrom = 0
+let pauseBeforeTrous = false
 let raf = 0
 
 async function load() {
@@ -46,7 +48,7 @@ async function load() {
   }
   resetGaps()
   loopLine.value = -1
-  pausedAfter = -1
+  pauseFrom = 0
   t.value = 0
   playing.value = false
 }
@@ -78,18 +80,27 @@ const neighbours = computed(() => {
   return { prev: songs.value[i - 1], next: songs.value[i + 1] }
 })
 
+// Fin de ligne pour la pause : juste avant la ligne suivante quand les deux
+// s'enchaînent sans silence (plus de la moitié des cas).
+function pauseTime(i) {
+  const l = lines.value[i]
+  const next = lines.value[i + 1]
+  return next ? Math.max(l.s + 0.3, Math.min(l.e + 0.15, next.s - 0.08)) : l.e + 0.15
+}
+
 function tick() {
   const a = audio.value
   if (!a) return
+  const before = t.value
   t.value = a.currentTime
   const ls = lines.value
   if (loopLine.value >= 0) {
     const l = ls[loopLine.value]
     if (t.value > l.e + 0.35 || t.value < l.s - 1.5) a.currentTime = Math.max(0, l.s - 0.25)
   } else if (pauseEachLine.value) {
-    const i = activeLine.value
-    if (i >= 0 && i !== pausedAfter && t.value > ls[i].e + 0.15) {
-      pausedAfter = i
+    const i = ls.findIndex((_, k) => k >= pauseFrom && before < pauseTime(k) && t.value >= pauseTime(k))
+    if (i >= 0) {
+      pauseFrom = i + 1
       a.pause()
     }
   }
@@ -124,7 +135,7 @@ function toggle() {
 function seekLine(i) {
   const a = audio.value
   if (!a) return
-  pausedAfter = i - 1
+  pauseFrom = i
   a.currentTime = Math.max(0, lines.value[i].s - 0.25)
   t.value = a.currentTime
   if (a.paused) a.play()
@@ -140,7 +151,7 @@ function onSeek(e) {
   if (!a) return
   a.currentTime = Number(e.target.value)
   t.value = a.currentTime
-  pausedAfter = -1
+  pauseFrom = 0
 }
 
 watch(slow, (v) => {
@@ -181,11 +192,22 @@ function check() {
   if (song.value) recordScore(song.value.id, score.value)
 }
 
+function startKaraoke() {
+  if (mode.value === 'trous') pauseEachLine.value = pauseBeforeTrous
+  mode.value = 'karaoke'
+}
+
 function startTrous() {
+  if (mode.value !== 'trous') pauseBeforeTrous = pauseEachLine.value
   mode.value = 'trous'
   resetGaps()
   pauseEachLine.value = true
   showFr.value = true
+}
+
+// « quanto costa? » → « costa »
+function dictWord(it) {
+  return it.replace(/[?!.…]/g, '').split(/[\s,/]+/).filter(Boolean).pop()
 }
 
 function hint(w) {
@@ -241,7 +263,7 @@ onBeforeUnmount(() => cancelAnimationFrame(raf))
       </div>
 
       <div class="modes" role="tablist">
-        <button type="button" role="tab" :aria-selected="mode === 'karaoke'" :class="{ on: mode === 'karaoke' }" @click="mode = 'karaoke'">
+        <button type="button" role="tab" :aria-selected="mode === 'karaoke'" :class="{ on: mode === 'karaoke' }" @click="startKaraoke">
           🎤 Karaoké
         </button>
         <button type="button" role="tab" :aria-selected="mode === 'trous'" :class="{ on: mode === 'trous' }" @click="startTrous">
@@ -268,7 +290,14 @@ onBeforeUnmount(() => cancelAnimationFrame(raf))
           :class="{ active: i === activeLine, past: activeLine > i, looping: loopLine === i }"
         >
           <div class="row">
-            <button class="line-btn" type="button" :title="'Rejouer cette ligne'" @click="seekLine(i)">
+            <!-- Un champ de saisie dans un <button> est invalide et inutilisable sous Firefox. -->
+            <component
+              :is="mode === 'trous' ? 'div' : 'button'"
+              class="line-btn"
+              :type="mode === 'trous' ? undefined : 'button'"
+              title="Rejouer cette ligne"
+              @click="seekLine(i)"
+            >
               <template v-for="(w, j) in line.words" :key="j">
                 <template v-if="mode === 'trous' && j === gaps[i]">
                   <input
@@ -287,7 +316,7 @@ onBeforeUnmount(() => cancelAnimationFrame(raf))
                 </template>
                 <span v-else class="w" :class="wordState(line, w)">{{ w.w + ' ' }}</span>
               </template>
-            </button>
+            </component>
             <button class="loop" type="button" :class="{ on: loopLine === i }" :title="loopLine === i ? 'Arrêter la boucle' : 'Répéter cette ligne en boucle'" @click="setLoop(i)">↻</button>
           </div>
           <p v-if="showFr" class="tr" lang="fr">{{ line.fr }}</p>
@@ -306,7 +335,7 @@ onBeforeUnmount(() => cancelAnimationFrame(raf))
         <h2>Vocabulaire</h2>
         <ul class="vocab">
           <li v-for="v in song.vocab" :key="v.it">
-            <RouterLink :to="{ name: 'dictionary', params: { word: v.it.split(/[\s,/]+/).filter(Boolean).pop() } }" lang="it">{{ v.it }}</RouterLink>
+            <RouterLink :to="{ name: 'dictionary', params: { word: dictWord(v.it) } }" lang="it">{{ v.it }}</RouterLink>
             <span>{{ v.fr }}</span>
           </li>
         </ul>

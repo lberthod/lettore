@@ -35,7 +35,9 @@ class _CanzoneScreenState extends State<CanzoneScreen> {
   bool _pauseEachLine = false;
   bool _checked = false;
   int _loop = -1;
-  int _pausedAfter = -1;
+  // Première ligne dont la fin doit encore déclencher une pause.
+  int _pauseFrom = 0;
+  bool _pauseBeforeTrous = false;
   int _lastActive = -1;
 
   Song get s => widget.song;
@@ -95,17 +97,33 @@ class _CanzoneScreenState extends State<CanzoneScreen> {
     return idx;
   }
 
+  // Fin de ligne pour la pause : juste avant la ligne suivante quand les deux
+  // s'enchaînent sans silence. La position n'arrive que toutes les ~125 ms.
+  double _pauseTime(int i) {
+    final l = s.lines[i];
+    final end = l.end + 0.15;
+    if (i + 1 >= s.lines.length) return end;
+    final beforeNext = s.lines[i + 1].start - 0.15;
+    final t = end < beforeNext ? end : beforeNext;
+    return t > l.start + 0.3 ? t : l.start + 0.3;
+  }
+
   void _onPosition(Duration d) {
     if (!mounted) return;
+    final before = _t;
     _t = d.inMilliseconds / 1000;
     if (_loop >= 0) {
       final l = s.lines[_loop];
       if (_t > l.end + 0.35 || _t < l.start - 1.5) _seekTo(l.start - 0.25);
     } else if (_pauseEachLine) {
-      final i = _active;
-      if (i >= 0 && i != _pausedAfter && _t > s.lines[i].end + 0.15) {
-        _pausedAfter = i;
-        _player.pause();
+      // Un écart de plus d'une seconde est un déplacement, pas une lecture.
+      for (var i = _pauseFrom; i < s.lines.length && _t - before < 1; i++) {
+        final p = _pauseTime(i);
+        if (before < p && _t >= p) {
+          _pauseFrom = i + 1;
+          _player.pause();
+          break;
+        }
       }
     }
     if (_t > s.duration * 0.85) context.read<CanzoniRepo>().markListened(s.id);
@@ -128,7 +146,7 @@ class _CanzoneScreenState extends State<CanzoneScreen> {
       _player.seek(Duration(milliseconds: (sec < 0 ? 0 : sec * 1000).round()));
 
   void _playLine(int i) {
-    _pausedAfter = i - 1;
+    _pauseFrom = i;
     _seekTo(s.lines[i].start - 0.25);
     if (!_player.playing) _player.play();
   }
@@ -154,6 +172,8 @@ class _CanzoneScreenState extends State<CanzoneScreen> {
 
   void _setTrous(bool v) {
     setState(() {
+      if (v && !_trous) _pauseBeforeTrous = _pauseEachLine;
+      if (!v && _trous) _pauseEachLine = _pauseBeforeTrous;
       _trous = v;
       _checked = false;
       for (final c in _answers) {
@@ -269,7 +289,7 @@ class _CanzoneScreenState extends State<CanzoneScreen> {
                     onChanged: _loading
                         ? null
                         : (v) {
-                            _pausedAfter = -1;
+                            _pauseFrom = 0;
                             _seekTo(v);
                           },
                   ),
