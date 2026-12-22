@@ -12,6 +12,11 @@ import '../store.dart';
 /// Play Console, au palier 9,90 EUR / 9,90 CHF / 9,99 USD selon les pays.
 const premiumProductId = 'fr.leggendo.premium';
 
+/// Build personnel ou de test, installé hors store : tout est débloqué.
+/// `flutter build apk --dart-define=PREMIUM_UNLOCKED=true`
+/// À ne jamais passer pour un build destiné aux stores.
+const premiumUnlockedBuild = bool.fromEnvironment('PREMIUM_UNLOCKED');
+
 /// État Premium et achat intégré (StoreKit / Google Play Billing).
 ///
 /// Pas de compte ni de serveur : l'achat est mémorisé localement et
@@ -34,7 +39,7 @@ class PremiumService extends ChangeNotifier {
 
   Future<void> load() async {
     _p = await SharedPreferences.getInstance();
-    isPremium = _p.getBool(_key) ?? false;
+    isPremium = premiumUnlockedBuild || (_p.getBool(_key) ?? false);
     // le store peut être lent ou absent (simulateur) : sans bloquer le démarrage
     unawaited(_initStore());
   }

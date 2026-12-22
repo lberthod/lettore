@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 class Palette {
   static const terracotta = Color(0xFFC4553A);
   static const olive = Color(0xFF5C6B3C);
+  /// Olive éclairci : l'olive de base est illisible sur fond sombre.
+  static const oliveLight = Color(0xFFA9BC7E);
   static const cream = Color(0xFFFBF7F0);
   static const ink = Color(0xFF2B2420);
   static const night = Color(0xFF17140F);
@@ -29,7 +31,7 @@ ThemeData buildTheme(Brightness b) {
     seedColor: Palette.terracotta,
     brightness: b,
     primary: dark ? const Color(0xFFE88A6F) : Palette.terracotta,
-    secondary: Palette.olive,
+    secondary: dark ? Palette.oliveLight : Palette.olive,
     surface: dark ? Palette.night : Palette.cream,
   );
   return ThemeData(

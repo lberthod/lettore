@@ -84,7 +84,7 @@ class _ShellState extends State<Shell> {
           HomeScreen(onOpenLibrary: () => setState(() => _tab = 1)),
           const LibraryScreen(),
           const LearnScreen(),
-          const SettingsScreen(),
+          SettingsScreen(visible: _tab == 3),
         ],
       ),
       bottomNavigationBar: NavigationBar(

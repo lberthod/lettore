@@ -10,7 +10,11 @@ import '../ui/theme.dart';
 import 'onboarding_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
-  const SettingsScreen({super.key});
+  const SettingsScreen({super.key, this.visible = true});
+
+  /// L'onglet reste monté en arrière-plan : on recalcule la taille de l'audio
+  /// à chaque fois qu'il s'affiche.
+  final bool visible;
 
   @override
   State<SettingsScreen> createState() => _SettingsScreenState();
@@ -23,6 +27,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
   void initState() {
     super.initState();
     _refreshCache();
+  }
+
+  @override
+  void didUpdateWidget(SettingsScreen old) {
+    super.didUpdateWidget(old);
+    if (widget.visible && !old.visible) _refreshCache();
   }
 
   Future<void> _refreshCache() async {
