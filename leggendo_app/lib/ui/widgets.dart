@@ -8,6 +8,7 @@ import '../screens/paywall_screen.dart';
 import '../screens/book_screen.dart';
 import '../screens/reader_screen.dart';
 import '../store.dart';
+import 'art.dart';
 import 'theme.dart';
 
 void openText(BuildContext context, String id) {
@@ -79,6 +80,11 @@ void openKey(BuildContext context, String key) {
   return (m.title, null, m.level);
 }
 
+/// Illustration d'une clé de progression : couverture du livre ou thème du texte.
+String artOfKey(ContentRepo repo, String key) => key.startsWith('book:')
+    ? ArtPath.book(key.substring(5).split('/').first)
+    : ArtPath.theme(repo.meta(key)?.theme ?? '');
+
 class TextTile extends StatelessWidget {
   final TextMeta meta;
   const TextTile(this.meta, {super.key});
@@ -95,95 +101,122 @@ class TextTile extends StatelessWidget {
     final access = context.watch<Access>();
     final locked = !access.canReadText(meta.id);
     final sample = access.isSample(meta.id) && meta.level != 'A1';
-    return Card(
-      child: InkWell(
-        borderRadius: BorderRadius.circular(16),
-        onTap: () => openText(context, meta.id),
-        child: Padding(
-          padding: const EdgeInsets.all(14),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  LevelBadge(meta.level, small: true),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      [
-                        if (genre != null) '${genre.icon} ${genre.name}',
-                        if (theme != null) theme.name,
-                      ].join(' · '),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: t.textTheme.labelSmall?.copyWith(
-                        color: t.colorScheme.onSurfaceVariant,
-                      ),
-                    ),
+    return Pressable(
+      child: Card(
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: () => openText(context, meta.id),
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (meta.theme != null) ...[
+                  Art(
+                    ArtPath.theme(meta.theme!),
+                    width: 78,
+                    height: 96,
+                    radius: 12,
                   ),
-                  if (locked)
-                    Icon(
-                      Icons.lock_outline,
-                      size: 16,
-                      color: t.colorScheme.onSurfaceVariant,
-                    )
-                  else if (sample)
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 6,
-                        vertical: 1,
+                  const SizedBox(width: 12),
+                ],
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          LevelBadge(meta.level, small: true),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              [
+                                if (genre != null)
+                                  '${genre.icon} ${genre.name}',
+                                if (theme != null) theme.name,
+                              ].join(' · '),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: t.textTheme.labelSmall?.copyWith(
+                                color: t.colorScheme.onSurfaceVariant,
+                              ),
+                            ),
+                          ),
+                          if (locked)
+                            Icon(
+                              Icons.lock_outline,
+                              size: 16,
+                              color: t.colorScheme.onSurfaceVariant,
+                            )
+                          else if (sample)
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 6,
+                                vertical: 1,
+                              ),
+                              decoration: BoxDecoration(
+                                color: t.colorScheme.primary.withValues(
+                                  alpha: 0.12,
+                                ),
+                                borderRadius: BorderRadius.circular(6),
+                              ),
+                              child: Text(
+                                'Offert',
+                                style: TextStyle(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w700,
+                                  color: t.colorScheme.primary,
+                                ),
+                              ),
+                            )
+                          else if (p?.finished == true)
+                            Icon(
+                              Icons.check_circle,
+                              size: 18,
+                              color: t.colorScheme.secondary,
+                            )
+                          else
+                            Text(
+                              '${meta.minutes} min',
+                              style: t.textTheme.labelSmall,
+                            ),
+                        ],
                       ),
-                      decoration: BoxDecoration(
-                        color: t.colorScheme.primary.withValues(alpha: 0.12),
-                        borderRadius: BorderRadius.circular(6),
-                      ),
-                      child: Text(
-                        'Offert',
+                      const SizedBox(height: 8),
+                      Text(
+                        meta.title,
                         style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w700,
-                          color: t.colorScheme.primary,
+                          fontFamily: readingFont,
+                          fontSize: 18,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
-                    )
-                  else if (p?.finished == true)
-                    Icon(
-                      Icons.check_circle,
-                      size: 18,
-                      color: t.colorScheme.secondary,
-                    )
-                  else
-                    Text('${meta.minutes} min', style: t.textTheme.labelSmall),
-                ],
-              ),
-              const SizedBox(height: 8),
-              Text(
-                meta.title,
-                style: TextStyle(
-                  fontFamily: readingFont,
-                  fontSize: 18,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              if (meta.excerpt.isNotEmpty) ...[
-                const SizedBox(height: 4),
-                Text(
-                  meta.excerpt,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: t.textTheme.bodySmall?.copyWith(
-                    color: t.colorScheme.onSurfaceVariant,
+                      if (meta.excerpt.isNotEmpty) ...[
+                        const SizedBox(height: 4),
+                        Text(
+                          meta.excerpt,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: t.textTheme.bodySmall?.copyWith(
+                            color: t.colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
+                      if (p != null && !p.finished && p.sentence > 0) ...[
+                        const SizedBox(height: 10),
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(4),
+                          child: LinearProgressIndicator(
+                            value: p.ratio,
+                            minHeight: 4,
+                          ),
+                        ),
+                      ],
+                    ],
                   ),
                 ),
               ],
-              if (p != null && !p.finished && p.sentence > 0) ...[
-                const SizedBox(height: 10),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(4),
-                  child: LinearProgressIndicator(value: p.ratio, minHeight: 4),
-                ),
-              ],
-            ],
+            ),
           ),
         ),
       ),
@@ -194,7 +227,8 @@ class TextTile extends StatelessWidget {
 class BookCover extends StatelessWidget {
   final Book book;
   final double width;
-  const BookCover(this.book, {super.key, this.width = 130});
+  final VoidCallback? onTap;
+  const BookCover(this.book, {super.key, this.width = 130, this.onTap});
 
   static const _colors = [
     Color(0xFF8C3B2E),
@@ -208,8 +242,8 @@ class BookCover extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = _colors[book.id.hashCode.abs() % _colors.length];
-    return GestureDetector(
-      onTap: () => openBook(context, book),
+    return Pressable(
+      onTap: onTap ?? () => openBook(context, book),
       child: SizedBox(
         width: width,
         child: Column(
@@ -222,7 +256,7 @@ class BookCover extends StatelessWidget {
                   // police proportionnelle à la largeur : pas de mot coupé en deux
                   final fs = (box.maxWidth / 8.5).clamp(10.0, 17.0);
                   return Container(
-                    padding: const EdgeInsets.all(12),
+                    clipBehavior: Clip.antiAlias,
                     decoration: BoxDecoration(
                       color: c,
                       borderRadius: BorderRadius.circular(10),
@@ -234,35 +268,62 @@ class BookCover extends StatelessWidget {
                         ),
                       ],
                     ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                    child: Stack(
+                      fit: StackFit.expand,
                       children: [
-                        Container(
-                          height: 2,
-                          width: 24,
-                          color: Palette.highlight,
+                        Art(
+                          ArtPath.book(book.id),
+                          width: box.maxWidth,
+                          fallback: const SizedBox.expand(),
                         ),
-                        const SizedBox(height: 10),
-                        Expanded(
-                          child: Text(
-                            book.title,
-                            overflow: TextOverflow.fade,
-                            style: TextStyle(
-                              fontFamily: readingFont,
-                              color: Colors.white,
-                              fontSize: fs,
-                              height: 1.15,
-                              fontWeight: FontWeight.w600,
+                        // voile teinté : le titre reste lisible sur l'image
+                        DecoratedBox(
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              begin: Alignment.topCenter,
+                              end: Alignment.bottomCenter,
+                              colors: [
+                                c.withValues(alpha: 0),
+                                Color.lerp(
+                                  c,
+                                  Colors.black,
+                                  0.35,
+                                )!.withValues(alpha: 0.93),
+                              ],
+                              stops: const [0.4, 0.78],
                             ),
                           ),
                         ),
-                        Text(
-                          book.author,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            color: Colors.white.withValues(alpha: 0.8),
-                            fontSize: fs * 0.65,
+                        Padding(
+                          padding: const EdgeInsets.all(10),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisAlignment: MainAxisAlignment.end,
+                            children: [
+                              Flexible(
+                                child: Text(
+                                  book.title,
+                                  maxLines: 3,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontFamily: readingFont,
+                                    color: Colors.white,
+                                    fontSize: fs,
+                                    height: 1.15,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ),
+                              Text(
+                                book.author,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  color: Colors.white.withValues(alpha: 0.85),
+                                  fontSize: fs * 0.7,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                       ],
@@ -276,9 +337,13 @@ class BookCover extends StatelessWidget {
               children: [
                 LevelBadge(book.level, small: true),
                 const SizedBox(width: 6),
-                Text(
-                  '${book.chapters.length} ch.',
-                  style: Theme.of(context).textTheme.labelSmall,
+                Flexible(
+                  child: Text(
+                    '${book.chapters.length} ch.',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(context).textTheme.labelSmall,
+                  ),
                 ),
               ],
             ),

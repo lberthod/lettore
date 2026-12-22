@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -11,6 +12,7 @@ import '../models.dart';
 import '../premium/premium.dart';
 import 'paywall_screen.dart';
 import '../store.dart';
+import '../ui/art.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import 'quiz_screen.dart';
@@ -106,12 +108,13 @@ class _ReaderScreenState extends State<ReaderScreen>
       final p = store.progressOf(doc.key);
       if (p != null && !p.finished && p.sentence > 0) {
         _maxSeenSentence = p.sentence;
+        audio.startAt = p.sentence;
         WidgetsBinding.instance.addPostFrameCallback(
           (_) => _scrollToSentence(p.sentence),
         );
       }
     } catch (e) {
-      setState(() => _error = e);
+      if (mounted) setState(() => _error = e);
     }
   }
 
@@ -195,7 +198,7 @@ class _ReaderScreenState extends State<ReaderScreen>
 
   void _onScroll() {
     final doc = _doc;
-    if (doc == null || !_scroll.hasClients) return;
+    if (doc == null || _autoMoving || !_scroll.hasClients) return;
     final max = _scroll.position.maxScrollExtent;
     if (max <= 0) return;
     final ratio = (_scroll.offset / max).clamp(0.0, 1.0);
@@ -203,21 +206,70 @@ class _ReaderScreenState extends State<ReaderScreen>
     if (i > _maxSeenSentence + 2) _markSentence(i);
   }
 
-  void _scrollToSentence(int sentenceIndex) {
+  int _scrollRun = 0;
+
+  /// Défilement piloté par l'app : à ne pas compter comme de la lecture.
+  bool _autoMoving = false;
+
+  /// Amène la phrase à l'écran. La liste ne construit que les paragraphes
+  /// proches : pour une cible lointaine, on saute à la position estimée et on
+  /// corrige jusqu'à la trouver.
+  Future<void> _scrollToSentence(int sentenceIndex) async {
     final doc = _doc;
     if (doc == null) return;
-    final s = doc.sentences.firstWhere(
-      (s) => s.index == sentenceIndex,
-      orElse: () => doc.sentences.first,
-    );
-    final ctx = _paragraphKeys[s.paragraph]?.currentContext;
-    if (ctx != null) {
-      Scrollable.ensureVisible(
-        ctx,
-        alignment: 0.25,
-        duration: const Duration(milliseconds: 350),
-        curve: Curves.easeOut,
-      );
+    final target = doc.sentences
+        .firstWhere(
+          (s) => s.index == sentenceIndex,
+          orElse: () => doc.sentences.first,
+        )
+        .paragraph;
+    int weight(int k) =>
+        doc.paragraphs[k].fold(30, (n, s) => n + s.display.length);
+    final run = ++_scrollRun;
+    _autoMoving = true;
+    try {
+      for (var step = 0; step < 60; step++) {
+        final ctx = _paragraphKeys[target]?.currentContext;
+        if (ctx != null && ctx.mounted) {
+          await Scrollable.ensureVisible(
+            ctx,
+            alignment: 0.25,
+            duration: const Duration(milliseconds: 350),
+            curve: Curves.easeOut,
+          );
+          return;
+        }
+        if (!_scroll.hasClients) return;
+        final pos = _scroll.position;
+        // hauteur par caractère, mesurée sur les paragraphes construits
+        final built = [
+          for (final e in _paragraphKeys.entries)
+            if (e.value.currentContext != null) e.key,
+        ];
+        var perChar = 0.8;
+        if (built.isNotEmpty) {
+          final h = built.fold<double>(
+            0,
+            (n, k) =>
+                n + (_paragraphKeys[k]!.currentContext!.size?.height ?? 0),
+          );
+          if (h > 0) perChar = h / built.fold<int>(0, (n, k) => n + weight(k));
+        }
+        final from = built.isEmpty
+            ? 0
+            : (built.first < target ? built.last : built.first);
+        var gap = 0;
+        for (var k = min(from, target); k < max(from, target); k++) {
+          gap += weight(k);
+        }
+        final jump = max(gap * perChar, pos.viewportDimension * 0.5);
+        final to = pos.pixels + (from <= target ? jump : -jump);
+        _scroll.jumpTo(to.clamp(0.0, pos.maxScrollExtent));
+        await WidgetsBinding.instance.endOfFrame;
+        if (!mounted || run != _scrollRun) return;
+      }
+    } finally {
+      if (run == _scrollRun) _autoMoving = false;
     }
   }
 
@@ -321,6 +373,13 @@ class _ReaderScreenState extends State<ReaderScreen>
       controller: _scroll,
       padding: const EdgeInsets.fromLTRB(22, 8, 22, 40),
       children: [
+        Art(
+          artOfKey(context.read<ContentRepo>(), doc.key),
+          width: double.infinity,
+          height: 150,
+          radius: 18,
+        ),
+        const SizedBox(height: 16),
         Text(
           doc.title,
           style: TextStyle(
@@ -612,7 +671,7 @@ class _AudioBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = Theme.of(context);
     final label = switch (audio.source) {
-      VoiceSource.studio => 'Voix studio',
+      VoiceSource.studio => 'Voix italienne',
       VoiceSource.system => 'Voix de l\'appareil',
       VoiceSource.none => 'Lecture audio',
     };
@@ -745,7 +804,10 @@ class _EndCard extends StatelessWidget {
               OutlinedButton.icon(
                 icon: const Icon(Icons.check),
                 label: const Text('Marquer comme lu'),
-                onPressed: onFinish,
+                onPressed: () {
+                  onFinish();
+                  celebrate(context);
+                },
               ),
             ],
             if (next != null) ...[

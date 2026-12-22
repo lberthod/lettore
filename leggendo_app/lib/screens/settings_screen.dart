@@ -151,8 +151,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Text(
-              'Leggendo est gratuit, sans compte et sans publicité. Vos progrès et vos mots '
-              'restent sur cet appareil.\nleggendo.fr',
+              'Sans compte ni publicité. Les textes A1 sont gratuits ; Premium débloque tout le '
+              'reste en un seul achat. Vos progrès et vos mots restent sur cet appareil.\nleggendo.fr',
               style: t.textTheme.bodySmall,
             ),
           ),

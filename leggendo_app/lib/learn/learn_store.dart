@@ -40,6 +40,7 @@ class LearnStore extends ChangeNotifier {
   static const _kNewDays = 'learn.newDays';
   static const _kNewPerDay = 'learn.newPerDay';
   static const _kActive = 'learn.active';
+  static const _kMuted = 'learn.muted';
 
   final DateTime Function() clock;
   final Scheduler scheduler;
@@ -60,6 +61,10 @@ class LearnStore extends ChangeNotifier {
 
   /// Ordre du deck « Le mie parole » (ids de cartes, du plus ancien au plus récent).
   final List<String> _mineIds = [];
+
+  /// Mots retirés de « Le mie parole » : plus révisés, mais leur progression
+  /// est gardée au cas où on les rajoute.
+  final Set<String> _muted = {};
 
   /// Révisions par jour (yyyy-mm-dd) et nouvelles cartes introduites par jour.
   final Map<String, int> reviewsByDay = {};
@@ -84,6 +89,9 @@ class LearnStore extends ChangeNotifier {
     _mineIds
       ..clear()
       ..addAll(p.getStringList(_kMineIds) ?? const []);
+    _muted
+      ..clear()
+      ..addAll(p.getStringList(_kMuted) ?? const []);
     activeDecks
       ..clear()
       ..addAll(p.getStringList(_kActive) ?? const []);
@@ -126,6 +134,7 @@ class LearnStore extends ChangeNotifier {
     p.setString(_kNewDays, jsonEncode(newByDay));
     p.setInt(_kNewPerDay, newPerDay);
     p.setStringList(_kActive, activeDecks);
+    p.setStringList(_kMuted, _muted.toList());
   }
 
   void _changed() {
@@ -185,6 +194,7 @@ class LearnStore extends ChangeNotifier {
         );
       }
       _mineIds.add(id);
+      _muted.remove(id);
       added++;
       if (!states.containsKey(id) && w.box >= 2) {
         final i =
@@ -202,8 +212,29 @@ class LearnStore extends ChangeNotifier {
     return added;
   }
 
-  /// Raccourci : importe les mots de l'AppStore.
-  int syncFromAppStore(AppStore app) => importSavedWords(app.words.values);
+  /// Aligne « Le mie parole » sur les mots de l'AppStore : ajoute les nouveaux
+  /// et retire ceux dont l'étoile a été enlevée. Retourne le nombre d'ajouts.
+  int syncFromAppStore(AppStore app) {
+    final added = importSavedWords(app.words.values);
+    final words = {for (final w in app.words.keys) w.toLowerCase().trim()};
+    final gone = [
+      for (final id in _mineIds)
+        if (!words.contains(card(id)?.it.toLowerCase())) id,
+    ];
+    if (gone.isNotEmpty) {
+      _mineIds.removeWhere(gone.contains);
+      _muted.addAll(gone);
+      _changed();
+    }
+    return added;
+  }
+
+  /// Une carte retirée reste révisée si un deck actif la contient.
+  Set<String> _silenced() => _muted.isEmpty
+      ? const {}
+      : _muted.difference({
+          for (final id in activeDecks) ...?library.deck(id)?.cardIds,
+        });
 
   // --- Réglages / decks actifs -----------------------------------------
 
@@ -245,9 +276,10 @@ class LearnStore extends ChangeNotifier {
       if (_mineIds.isNotEmpty) _mineIds,
       for (final id in activeDecks) ?library.deck(id)?.cardIds,
     ];
+    final silenced = _silenced();
     final out = <String>[
       for (final e in states.entries)
-        if (!e.value.isNew) e.key,
+        if (!e.value.isNew && !silenced.contains(e.key)) e.key,
     ];
     final its = [for (final s in sources) s.iterator];
     var any = true;
@@ -344,8 +376,9 @@ class LearnStore extends ChangeNotifier {
   List<int> forecast([int days = 7]) {
     final today = Scheduler.dayStart(clock());
     final out = List<int>.filled(days, 0);
-    for (final s in states.values) {
-      if (s.isNew) continue;
+    final silenced = _silenced();
+    for (final MapEntry(key: id, value: s) in states.entries) {
+      if (s.isNew || silenced.contains(id)) continue;
       final d = Scheduler.dayStart(s.due).difference(today).inHours;
       final i = d <= 0 ? 0 : (d / 24).round();
       if (i < days) out[i]++;

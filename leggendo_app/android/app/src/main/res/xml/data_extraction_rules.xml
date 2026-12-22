@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- L'audio se retélécharge : l'exclure garde la progression sous la limite de 25 Mo. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="file" path="audio/" />
+        <exclude domain="file" path="canzoni/" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="file" path="audio/" />
+        <exclude domain="file" path="canzoni/" />
+    </device-transfer>
+</data-extraction-rules>

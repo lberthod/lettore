@@ -5,8 +5,16 @@ import '../content_repo.dart';
 import '../models.dart';
 import '../premium/premium.dart';
 import '../store.dart';
+import '../ui/art.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
+
+/// Ce que contient vraiment l'édition proposée, quand elle n'est pas intégrale.
+const _excerpts = {
+  'inferno': 'Extraits : 6 chants sur 34',
+  'il-principe': 'Extraits : 5 chapitres sur 26',
+  'novelle-della-nonna': 'Sélection de 5 nouvelles',
+};
 
 class BookScreen extends StatelessWidget {
   final Book book;
@@ -23,16 +31,32 @@ class BookScreen extends StatelessWidget {
     final nextIdx = keys.indexWhere((k) => s.progressOf(k)?.finished != true);
 
     return Scaffold(
-      appBar: AppBar(),
+      extendBodyBehindAppBar: true,
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        leading: Padding(
+          padding: const EdgeInsets.all(6),
+          child: IconButton.filledTonal(
+            tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+            icon: const BackButtonIcon(),
+            onPressed: () => Navigator.maybePop(context),
+          ),
+        ),
+      ),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 32),
         children: [
+          SceneHeader(
+            path: ArtPath.book(book.id),
+            height: 230,
+            child: const SizedBox.shrink(),
+          ),
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                BookCover(book, width: 110),
+                BookCover(book, width: 110, onTap: () {}),
                 const SizedBox(width: 18),
                 Expanded(
                   child: Column(
@@ -49,6 +73,13 @@ class BookScreen extends StatelessWidget {
                       const SizedBox(height: 4),
                       Text(book.author, style: t.textTheme.titleSmall),
                       const SizedBox(height: 10),
+                      if (_excerpts[book.id] case final note?)
+                        Text(
+                          note,
+                          style: t.textTheme.bodySmall?.copyWith(
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
                       if (book.levelNote != null)
                         Text(book.levelNote!, style: t.textTheme.bodySmall),
                       const SizedBox(height: 10),

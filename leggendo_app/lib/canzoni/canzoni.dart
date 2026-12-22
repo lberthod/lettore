@@ -55,7 +55,8 @@ class Song {
       audio = j['audio'],
       duration = (j['duration'] as num).toDouble(),
       vocab = [
-        for (final v in j['vocab'] as List) (v['it'] as String, v['fr'] as String),
+        for (final v in j['vocab'] as List)
+          (v['it'] as String, v['fr'] as String),
       ],
       lines = [
         for (final l in j['lines'] as List)
@@ -152,11 +153,60 @@ class CanzoniRepo extends ChangeNotifier {
 }
 
 const _stop = {
-  'il', 'lo', 'la', 'i', 'gli', 'le', 'un', 'una', 'uno', 'di', 'a', 'da',
-  'in', 'con', 'su', 'per', 'tra', 'fra', 'e', 'o', 'ma', 'che', 'non', 'mi',
-  'ti', 'si', 'ci', 'vi', 'è', 'sono', 'sei', 'ho', 'hai', 'ha', 'io', 'tu',
-  'lui', 'lei', 'noi', 'voi', 'loro', 'del', 'della', 'al', 'alla', 'nel',
-  'nella', 'sul', 'sulla', 'poi', 'se', 'come', 'mio', 'mia',
+  'il',
+  'lo',
+  'la',
+  'i',
+  'gli',
+  'le',
+  'un',
+  'una',
+  'uno',
+  'di',
+  'a',
+  'da',
+  'in',
+  'con',
+  'su',
+  'per',
+  'tra',
+  'fra',
+  'e',
+  'o',
+  'ma',
+  'che',
+  'non',
+  'mi',
+  'ti',
+  'si',
+  'ci',
+  'vi',
+  'è',
+  'sono',
+  'sei',
+  'ho',
+  'hai',
+  'ha',
+  'io',
+  'tu',
+  'lui',
+  'lei',
+  'noi',
+  'voi',
+  'loro',
+  'del',
+  'della',
+  'al',
+  'alla',
+  'nel',
+  'nella',
+  'sul',
+  'sulla',
+  'poi',
+  'se',
+  'come',
+  'mio',
+  'mia',
 };
 
 String normWord(String w) => w
@@ -177,7 +227,8 @@ int pickGap(SongLine line, List<(String, String)> vocab) {
   for (var i = 0; i < line.words.length; i++) {
     final n = normWord(line.words[i].w).replaceFirst(RegExp(r"^[a-z]+'"), '');
     if (n.length < 3 || _stop.contains(n)) continue;
-    final score = n.length + (vocabWords.contains(normWord(line.words[i].w)) ? 6 : 0);
+    final score =
+        n.length + (vocabWords.contains(normWord(line.words[i].w)) ? 6 : 0);
     if (score > bestScore) {
       bestScore = score;
       best = i;

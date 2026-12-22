@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 class Palette {
   static const terracotta = Color(0xFFC4553A);
   static const olive = Color(0xFF5C6B3C);
+
   /// Olive éclairci : l'olive de base est illisible sur fond sombre.
   static const oliveLight = Color(0xFFA9BC7E);
   static const cream = Color(0xFFFBF7F0);

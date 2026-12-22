@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
+import 'package:in_app_purchase_android/billing_client_wrappers.dart';
+import 'package:in_app_purchase_android/in_app_purchase_android.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models.dart';
@@ -24,110 +26,195 @@ const premiumUnlockedBuild = bool.fromEnvironment('PREMIUM_UNLOCKED');
 class PremiumService extends ChangeNotifier {
   static const _key = 'premium.unlocked';
 
+  /// [store] : remplaçable dans les tests.
+  PremiumService({this.store});
+
+  final InAppPurchase? store;
+  late final InAppPurchase _iap = store ?? InAppPurchase.instance;
   late SharedPreferences _p;
   StreamSubscription<List<PurchaseDetails>>? _sub;
-  final InAppPurchase _iap = InAppPurchase.instance;
+  Timer? _restoreTimer;
+  Future<void>? _connecting;
+  bool _restoring = false;
+  bool _disposed = false;
 
   bool isPremium = false;
   bool storeAvailable = false;
   bool busy = false;
   String? error;
+
+  /// Information sans gravité (paiement en attente de validation…).
+  String? notice;
   ProductDetails? product;
 
   /// Prix localisé fourni par le store (« 9,90 € », « CHF 9.90 »…).
   String get price => product?.price ?? '9,90';
 
+  static const _unavailable =
+      'Le store est injoignable. Vérifiez votre connexion, puis réessayez.';
+  static const _waiting =
+      'Paiement en attente de validation. Premium se débloquera tout seul '
+      'dès qu\'il sera confirmé.';
+
   Future<void> load() async {
     _p = await SharedPreferences.getInstance();
     isPremium = premiumUnlockedBuild || (_p.getBool(_key) ?? false);
     // le store peut être lent ou absent (simulateur) : sans bloquer le démarrage
-    unawaited(_initStore());
+    unawaited(_start());
   }
 
-  Future<void> _initStore() async {
+  Future<void> _start() async {
+    await connect();
+    // Android : un achat validé app fermée (paiement différé) n'est livré que
+    // si on le redemande. Sur iOS, StoreKit le livre seul dans le flux, et une
+    // restauration pourrait demander le mot de passe.
+    if (storeAvailable &&
+        !isPremium &&
+        defaultTargetPlatform == TargetPlatform.android) {
+      try {
+        await _iap.restorePurchases();
+      } catch (_) {}
+    }
+  }
+
+  /// Relie l'app au store et charge le prix. Peut être rappelé sans risque :
+  /// ne refait que ce qui manque (lancement hors ligne, réseau revenu).
+  Future<void> connect() =>
+      _connecting ??= _connect().whenComplete(() => _connecting = null);
+
+  Future<void> _connect() async {
+    await null; // jamais de notification pendant la construction d'un écran
     try {
-      storeAvailable = await _iap.isAvailable();
-      if (!storeAvailable) return;
-      _sub = _iap.purchaseStream.listen(
+      _sub ??= _iap.purchaseStream.listen(
         _onPurchases,
-        onError: (e) {
-          error = '$e';
-          busy = false;
-          notifyListeners();
-        },
+        onError: (Object e) => _fail('Le paiement n\'a pas abouti.'),
       );
-      final r = await _iap.queryProductDetails({premiumProductId});
-      if (r.productDetails.isNotEmpty) product = r.productDetails.first;
-      notifyListeners();
-    } catch (e) {
+      if (storeAvailable && product != null) return;
+      const limit = Duration(seconds: 10);
+      storeAvailable = await _iap.isAvailable().timeout(limit);
+      if (storeAvailable) {
+        final r = await _iap
+            .queryProductDetails({premiumProductId})
+            .timeout(limit);
+        if (r.productDetails.isNotEmpty) product = r.productDetails.first;
+      }
+    } catch (_) {
       storeAvailable = false;
     }
+    _notify();
+  }
+
+  void _notify() {
+    if (!_disposed) notifyListeners();
+  }
+
+  void _begin() {
+    error = null;
+    notice = null;
+    busy = true;
+    _notify();
+  }
+
+  void _fail(String message) {
+    error = message;
+    _idle();
+  }
+
+  void _idle() {
+    busy = false;
+    _restoring = false;
+    _restoreTimer?.cancel();
+    _notify();
   }
 
   Future<void> buy() async {
-    error = null;
-    if (product == null) {
-      error = 'Achat indisponible pour le moment. Réessayez plus tard.';
-      notifyListeners();
-      return;
-    }
-    busy = true;
-    notifyListeners();
+    if (busy) return;
+    _begin();
+    await connect();
+    final p = product;
+    if (p == null) return _fail(_unavailable);
     try {
-      await _iap.buyNonConsumable(
-        purchaseParam: PurchaseParam(productDetails: product!),
+      final started = await _iap.buyNonConsumable(
+        purchaseParam: PurchaseParam(productDetails: p),
       );
-    } catch (e) {
-      busy = false;
-      error = '$e';
-      notifyListeners();
+      if (!started) _fail('Le paiement n\'a pas pu démarrer. Réessayez.');
+    } catch (_) {
+      _fail('Le paiement n\'a pas pu démarrer. Réessayez.');
     }
   }
 
   Future<void> restore() async {
-    error = null;
-    busy = true;
-    notifyListeners();
+    if (busy) return;
+    _begin();
+    await connect();
+    if (!storeAvailable) return _fail(_unavailable);
+    _restoring = true;
+    // si rien n'est restauré, le flux peut ne rien renvoyer
+    _restoreTimer?.cancel();
+    _restoreTimer = Timer(const Duration(seconds: 8), _nothingRestored);
     try {
       await _iap.restorePurchases();
-    } catch (e) {
-      error = '$e';
+    } catch (_) {
+      _fail('La restauration n\'a pas abouti. Réessayez.');
     }
-    // si rien n'est restauré, le flux ne renvoie rien : on libère l'interface
-    Future.delayed(const Duration(seconds: 4), () {
-      if (busy) {
-        busy = false;
-        if (!isPremium) error ??= 'Aucun achat à restaurer pour ce compte.';
-        notifyListeners();
-      }
-    });
   }
 
+  void _nothingRestored() {
+    if (!_restoring) return;
+    if (isPremium || notice != null) return _idle();
+    _fail('Aucun achat à restaurer pour ce compte.');
+  }
+
+  /// Android marque « restauré » tout achat retrouvé, même non encore payé.
+  bool _awaitsPayment(PurchaseDetails p) =>
+      p is GooglePlayPurchaseDetails &&
+      p.billingClientPurchase.purchaseState != PurchaseStateWrapper.purchased;
+
   Future<void> _onPurchases(List<PurchaseDetails> list) async {
-    for (final p in list) {
-      if (p.productID != premiumProductId) continue;
-      switch (p.status) {
-        case PurchaseStatus.purchased:
-        case PurchaseStatus.restored:
-          _unlock(true);
-          busy = false;
-        case PurchaseStatus.error:
-          error = p.error?.message ?? 'Le paiement n\'a pas abouti.';
-          busy = false;
-        case PurchaseStatus.canceled:
-          busy = false;
-        case PurchaseStatus.pending:
-          busy = true;
-      }
-      if (p.pendingCompletePurchase) await _iap.completePurchase(p);
+    if (list.isEmpty) {
+      _nothingRestored();
+      return;
     }
-    notifyListeners();
+    for (final p in list) {
+      // Annulation ou échec : Google Play ne donne pas l'identifiant du
+      // produit, donc à traiter avant de filtrer.
+      if (p.status == PurchaseStatus.canceled) {
+        _idle();
+      } else if (p.status == PurchaseStatus.error) {
+        if ('${p.error?.message}'.contains('itemAlreadyOwned')) {
+          busy = false;
+          unawaited(restore());
+        } else {
+          _fail('Le paiement n\'a pas abouti.');
+        }
+      } else if (p.productID != premiumProductId) {
+        if (p.productID.isEmpty) _idle();
+        continue;
+      } else if (_awaitsPayment(p)) {
+        notice = _waiting;
+        _idle();
+        continue; // surtout ne pas valider un achat non payé
+      } else if (p.status == PurchaseStatus.pending) {
+        busy = true;
+        _notify();
+      } else {
+        notice = null;
+        error = null;
+        _unlock(true);
+        _idle();
+      }
+      if (p.pendingCompletePurchase) {
+        try {
+          await _iap.completePurchase(p);
+        } catch (_) {} // le store le représentera au prochain lancement
+      }
+    }
   }
 
   void _unlock(bool v) {
     isPremium = v;
     _p.setBool(_key, v);
-    notifyListeners();
+    _notify();
   }
 
   /// Bascule de test, visible seulement dans les builds de debug.
@@ -137,6 +224,8 @@ class PremiumService extends ChangeNotifier {
 
   @override
   void dispose() {
+    _disposed = true;
+    _restoreTimer?.cancel();
     _sub?.cancel();
     super.dispose();
   }

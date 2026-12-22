@@ -80,7 +80,8 @@ class Question {
   const Question(this.q, this.options, this.correct, this.explanation);
 
   factory Question.fromJson(Map<String, dynamic> j) => Question(
-    j['q'] as String,
+    // quatre livres nomment ce champ « question »
+    (j['q'] ?? j['question']) as String,
     [for (final o in j['options'] as List) o as String],
     j['correct'] as int,
     j['explanation'] as String?,

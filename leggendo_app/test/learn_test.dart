@@ -430,6 +430,40 @@ void main() {
     });
   });
 
+  test(
+    'étoile retirée : le mot quitte les révisions, sans rien perdre',
+    () async {
+      SharedPreferences.setMockInitialValues({});
+      final app = AppStore();
+      await app.load();
+      final s = LearnStore(clock: () => t0);
+      await s.load(library: smallLibrary(6));
+      app.toggleWord('zibaldone', 'recueil');
+      app.toggleWord('gatto', 'chat');
+      expect(s.syncFromAppStore(app), 2);
+      s.grade('mine:zibaldone', Rating.easy);
+      final reps = s.stateOf('mine:zibaldone').reps;
+      expect(s.forecast(60).reduce((a, b) => a + b), 1);
+
+      app.toggleWord('zibaldone', 'recueil');
+      s.syncFromAppStore(app);
+      expect(s.mineDeck!.cardIds, ['mine:gatto']);
+      expect(s.queue().map((e) => e.id), isNot(contains('mine:zibaldone')));
+      expect(s.forecast(60).reduce((a, b) => a + b), 0);
+
+      // toujours retiré après redémarrage
+      final again = LearnStore(clock: () => t0);
+      await again.load(library: smallLibrary(6));
+      expect(again.forecast(60).reduce((a, b) => a + b), 0);
+
+      // rajouté : la progression est intacte
+      app.toggleWord('zibaldone', 'recueil');
+      s.syncFromAppStore(app);
+      expect(s.stateOf('mine:zibaldone').reps, reps);
+      expect(s.forecast(60).reduce((a, b) => a + b), 1);
+    },
+  );
+
   group('écrans', () {
     setUp(() => SharedPreferences.setMockInitialValues({}));
 
