@@ -1,0 +1,82 @@
+{
+ "spec": "qwen:clone:/Users/loicberthod/Desktop/Coding/lettore-italiano/tts_v2/voices/giulia.wav",
+ "load_s": 64.4,
+ "mean_gen_s": 4.12,
+ "rtf": 0.603,
+ "est_hours_12000": 13.8,
+ "est_hours_catalog": 21.2,
+ "rows": [
+  {
+   "n": 1,
+   "gen_s": 3.18,
+   "raw_dur_s": 4.72,
+   "dur_s": 4.22,
+   "rtf": 0.673,
+   "cps": 13.0,
+   "flags": [],
+   "lead_s": 0.5,
+   "tail_s": 0.24,
+   "max_gap_s": 0.64
+  },
+  {
+   "n": 2,
+   "gen_s": 2.25,
+   "raw_dur_s": 3.84,
+   "dur_s": 3.02,
+   "rtf": 0.585,
+   "cps": 15.6,
+   "flags": [],
+   "lead_s": 0.84,
+   "tail_s": 0.22,
+   "max_gap_s": 0.12
+  },
+  {
+   "n": 3,
+   "gen_s": 4.74,
+   "raw_dur_s": 8.0,
+   "dur_s": 7.24,
+   "rtf": 0.592,
+   "cps": 15.1,
+   "flags": [],
+   "lead_s": 0.64,
+   "tail_s": 0.36,
+   "max_gap_s": 0.5
+  },
+  {
+   "n": 4,
+   "gen_s": 4.57,
+   "raw_dur_s": 7.76,
+   "dur_s": 6.88,
+   "rtf": 0.589,
+   "cps": 15.8,
+   "flags": [],
+   "lead_s": 1.0,
+   "tail_s": 0.1,
+   "max_gap_s": 0.5
+  },
+  {
+   "n": 5,
+   "gen_s": 5.42,
+   "raw_dur_s": 8.96,
+   "dur_s": 8.18,
+   "rtf": 0.605,
+   "cps": 15.0,
+   "flags": [],
+   "lead_s": 0.78,
+   "tail_s": 0.24,
+   "max_gap_s": 0.38
+  },
+  {
+   "n": 6,
+   "gen_s": 4.59,
+   "raw_dur_s": 7.76,
+   "dur_s": 7.1,
+   "rtf": 0.592,
+   "cps": 12.4,
+   "flags": [],
+   "lead_s": 0.56,
+   "tail_s": 0.34,
+   "max_gap_s": 0.2
+  }
+ ]
+}

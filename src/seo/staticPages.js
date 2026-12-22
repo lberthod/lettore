@@ -107,6 +107,12 @@ const ALL_ROUTES = [
       "Testez votre niveau d'italien en quelques questions : test adaptatif qui s'ajuste à vos réponses pour estimer votre niveau CECR, de A1 à C2.",
   },
   {
+    path: '/canzoni',
+    title: 'CantaLingua — apprendre l’italien en chansons — Leggendo',
+    description:
+      "Vingt chansons italiennes simples (A1-A2) avec paroles karaoké, traduction française et exercice de paroles à trous : salutations, nombres, couleurs, verbes essere et avere…",
+  },
+  {
     path: '/giochi',
     title: 'Giochi — jeux pour apprendre l’italien — Leggendo',
     description:

@@ -93,6 +93,16 @@ const chapterUrls = loadBooksIndex().flatMap((book) =>
   }))
 )
 
+// CantaLingua : une URL par chanson (voir prerender.mjs).
+const songUrls = JSON.parse(
+  readFileSync(path.join(publicDir, 'canzoni/canzoni.json'), 'utf8')
+).songs.map((s) => ({
+  loc: `${SITE_URL}/canzoni/${s.id}`,
+  changefreq: 'yearly',
+  priority: '0.6',
+  lastmod: lastmodOf(`canzoni/timings/${s.id}.json`),
+}))
+
 // Dictionnaire/conjugaison : premier lot seulement (voir dictionaryPages.js,
 // conjugationPages.js) — pas les ~11 275 lemmes du dictionnaire complet.
 const dictionaryUrls = getSeoDictionaryEntries().map((e) => ({
@@ -112,6 +122,7 @@ const urls = [
   ...staticUrls,
   ...textUrls,
   ...chapterUrls,
+  ...songUrls,
   ...dictionaryUrls,
   ...conjugationUrls,
 ]

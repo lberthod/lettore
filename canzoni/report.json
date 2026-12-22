@@ -1,0 +1,499 @@
+{
+ "ciao-come-stai": {
+  "takes": {
+   "2355.wav": {
+    "wer": 0.053,
+    "cover": 1.0,
+    "weak": []
+   },
+   "2356.wav": {
+    "wer": 0.018,
+    "cover": 0.982,
+    "weak": []
+   }
+  },
+  "best": "2356.wav",
+  "wer": 0.018,
+  "weak": []
+ },
+ "uno-due-tre": {
+  "takes": {
+   "2077.wav": {
+    "wer": 0.516,
+    "cover": 0.824,
+    "weak": [
+     10,
+     11
+    ]
+   },
+   "2078.wav": {
+    "wer": 0.033,
+    "cover": 1.0,
+    "weak": []
+   }
+  },
+  "best": "2078.wav",
+  "wer": 0.033,
+  "weak": []
+ },
+ "i-colori": {
+  "takes": {
+   "1798.wav": {
+    "wer": 0.25,
+    "cover": 0.792,
+    "weak": [
+     8,
+     9,
+     10
+    ]
+   },
+   "1799.wav": {
+    "wer": 0.229,
+    "cover": 0.854,
+    "weak": [
+     10
+    ]
+   },
+   "1800.wav": {
+    "wer": 0.073,
+    "cover": 0.979,
+    "weak": []
+   },
+   "1801.wav": {
+    "wer": 0.104,
+    "cover": 0.948,
+    "weak": []
+   },
+   "1802.wav": {
+    "wer": 0.062,
+    "cover": 0.969,
+    "weak": []
+   }
+  },
+  "best": "1802.wav",
+  "wer": 0.062,
+  "weak": []
+ },
+ "sette-giorni": {
+  "takes": {
+   "2242.wav": {
+    "wer": 0.153,
+    "cover": 0.983,
+    "weak": []
+   },
+   "2243.wav": {
+    "wer": 0.254,
+    "cover": 0.983,
+    "weak": []
+   }
+  },
+  "best": "2242.wav",
+  "wer": 0.153,
+  "weak": []
+ },
+ "la-mia-famiglia": {
+  "takes": {
+   "2432.wav": {
+    "wer": 0.156,
+    "cover": 0.911,
+    "weak": [
+     2
+    ]
+   },
+   "2433.wav": {
+    "wer": 0.122,
+    "cover": 0.978,
+    "weak": []
+   }
+  },
+  "best": "2433.wav",
+  "wer": 0.122,
+  "weak": []
+ },
+ "al-bar": {
+  "takes": {
+   "1559.wav": {
+    "wer": 0.398,
+    "cover": 0.968,
+    "weak": []
+   },
+   "1560.wav": {
+    "wer": 0.312,
+    "cover": 0.871,
+    "weak": []
+   },
+   "1561.wav": {
+    "wer": 0.215,
+    "cover": 0.914,
+    "weak": [
+     3
+    ]
+   },
+   "1562.wav": {
+    "wer": 0.398,
+    "cover": 0.624,
+    "weak": [
+     4,
+     6,
+     12,
+     13,
+     14
+    ]
+   },
+   "1563.wav": {
+    "wer": 0.172,
+    "cover": 0.892,
+    "weak": [
+     10
+    ]
+   }
+  },
+  "best": "1563.wav",
+  "wer": 0.172,
+  "weak": [
+   10
+  ]
+ },
+ "mi-piace-la-pasta": {
+  "takes": {
+   "2605.wav": {
+    "wer": 0.022,
+    "cover": 0.989,
+    "weak": []
+   },
+   "2606.wav": {
+    "wer": 0.056,
+    "cover": 0.955,
+    "weak": []
+   }
+  },
+  "best": "2605.wav",
+  "wer": 0.022,
+  "weak": []
+ },
+ "che-tempo-fa": {
+  "takes": {
+   "2142.wav": {
+    "wer": 0.103,
+    "cover": 0.954,
+    "weak": []
+   },
+   "2143.wav": {
+    "wer": 0.126,
+    "cover": 0.977,
+    "weak": []
+   }
+  },
+  "best": "2142.wav",
+  "wer": 0.103,
+  "weak": []
+ },
+ "il-mio-corpo": {
+  "takes": {
+   "2175.wav": {
+    "wer": 1.057,
+    "cover": 0.261,
+    "weak": [
+     0,
+     1,
+     2,
+     3,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   },
+   "2176.wav": {
+    "wer": 0.239,
+    "cover": 1.0,
+    "weak": []
+   },
+   "2177.wav": {
+    "wer": 0.034,
+    "cover": 1.0,
+    "weak": []
+   },
+   "2178.wav": {
+    "wer": 0.034,
+    "cover": 0.966,
+    "weak": []
+   },
+   "2179.wav": {
+    "wer": 0.011,
+    "cover": 1.0,
+    "weak": []
+   }
+  },
+  "best": "2179.wav",
+  "wer": 0.011,
+  "weak": []
+ },
+ "casa-mia": {
+  "takes": {
+   "1764.wav": {
+    "wer": 0.163,
+    "cover": 0.935,
+    "weak": []
+   },
+   "1765.wav": {
+    "wer": 0.12,
+    "cover": 0.946,
+    "weak": []
+   }
+  },
+  "best": "1765.wav",
+  "wer": 0.12,
+  "weak": []
+ },
+ "quattro-stagioni": {
+  "takes": {
+   "2691.wav": {
+    "wer": 0.044,
+    "cover": 0.989,
+    "weak": []
+   },
+   "2692.wav": {
+    "wer": 0.089,
+    "cover": 0.944,
+    "weak": [
+     10
+    ]
+   }
+  },
+  "best": "2691.wav",
+  "wer": 0.044,
+  "weak": []
+ },
+ "il-giardino-della-nonna": {
+  "takes": {
+   "3245.wav": {
+    "wer": 0.385,
+    "cover": 0.769,
+    "weak": [
+     8,
+     10,
+     11
+    ]
+   },
+   "3246.wav": {
+    "wer": 0.654,
+    "cover": 0.846,
+    "weak": [
+     10,
+     11
+    ]
+   },
+   "3247.wav": {
+    "wer": 0.397,
+    "cover": 0.91,
+    "weak": []
+   },
+   "3248.wav": {
+    "wer": 0.231,
+    "cover": 0.859,
+    "weak": []
+   },
+   "3249.wav": {
+    "wer": 0.423,
+    "cover": 0.936,
+    "weak": []
+   }
+  },
+  "best": "3248.wav",
+  "wer": 0.231,
+  "weak": []
+ },
+ "io-sono": {
+  "takes": {
+   "1708.wav": {
+    "wer": 0.078,
+    "cover": 0.961,
+    "weak": [
+     0
+    ]
+   },
+   "1709.wav": {
+    "wer": 0.143,
+    "cover": 0.896,
+    "weak": [
+     0,
+     1
+    ]
+   },
+   "1710.wav": {
+    "wer": 0.364,
+    "cover": 0.636,
+    "weak": [
+     5,
+     7,
+     10,
+     11,
+     13,
+     15
+    ]
+   },
+   "1711.wav": {
+    "wer": 0.013,
+    "cover": 1.0,
+    "weak": []
+   },
+   "1712.wav": {
+    "wer": 0.312,
+    "cover": 0.766,
+    "weak": [
+     8,
+     9,
+     10,
+     11
+    ]
+   }
+  },
+  "best": "1711.wav",
+  "wer": 0.013,
+  "weak": []
+ },
+ "ho-fame": {
+  "takes": {
+   "1669.wav": {
+    "wer": 0.224,
+    "cover": 0.837,
+    "weak": []
+   },
+   "1670.wav": {
+    "wer": 0.092,
+    "cover": 0.969,
+    "weak": []
+   }
+  },
+  "best": "1670.wav",
+  "wer": 0.092,
+  "weak": []
+ },
+ "dove-la-stazione": {
+  "takes": {
+   "2602.wav": {
+    "wer": 0.077,
+    "cover": 0.945,
+    "weak": []
+   },
+   "2603.wav": {
+    "wer": 0.077,
+    "cover": 0.978,
+    "weak": []
+   }
+  },
+  "best": "2602.wav",
+  "wer": 0.077,
+  "weak": []
+ },
+ "cosa-mi-metto": {
+  "takes": {
+   "2279.wav": {
+    "wer": 0.188,
+    "cover": 0.927,
+    "weak": []
+   },
+   "2280.wav": {
+    "wer": 0.094,
+    "cover": 0.948,
+    "weak": []
+   }
+  },
+  "best": "2280.wav",
+  "wer": 0.094,
+  "weak": []
+ },
+ "che-ore-sono": {
+  "takes": {
+   "2167.wav": {
+    "wer": 0.144,
+    "cover": 0.944,
+    "weak": []
+   },
+   "2168.wav": {
+    "wer": 0.233,
+    "cover": 0.811,
+    "weak": [
+     14
+    ]
+   }
+  },
+  "best": "2167.wav",
+  "wer": 0.144,
+  "weak": []
+ },
+ "in-viaggio": {
+  "takes": {
+   "2002.wav": {
+    "wer": 0.112,
+    "cover": 0.98,
+    "weak": []
+   },
+   "2003.wav": {
+    "wer": 0.337,
+    "cover": 0.878,
+    "weak": [
+     2,
+     8
+    ]
+   }
+  },
+  "best": "2002.wav",
+  "wer": 0.112,
+  "weak": []
+ },
+ "ti-voglio-bene": {
+  "takes": {
+   "2377.wav": {
+    "wer": 0.043,
+    "cover": 1.0,
+    "weak": []
+   },
+   "2378.wav": {
+    "wer": 0.022,
+    "cover": 0.989,
+    "weak": []
+   }
+  },
+  "best": "2378.wav",
+  "wer": 0.022,
+  "weak": []
+ },
+ "buonanotte": {
+  "takes": {
+   "2087.wav": {
+    "wer": 0.179,
+    "cover": 0.896,
+    "weak": []
+   },
+   "2088.wav": {
+    "wer": 0.194,
+    "cover": 0.91,
+    "weak": []
+   },
+   "2089.wav": {
+    "wer": 0.149,
+    "cover": 0.955,
+    "weak": []
+   },
+   "2090.wav": {
+    "wer": 0.149,
+    "cover": 0.896,
+    "weak": []
+   },
+   "2091.wav": {
+    "wer": 0.104,
+    "cover": 0.94,
+    "weak": []
+   }
+  },
+  "best": "2091.wav",
+  "wer": 0.104,
+  "weak": []
+ }
+}

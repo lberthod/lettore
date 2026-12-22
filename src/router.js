@@ -286,6 +286,19 @@ const router = createRouter({
       meta: findRoute('/test-de-niveau'),
     },
     {
+      path: '/canzoni',
+      name: 'canzoni',
+      component: () => import('./views/CanzoniView.vue'),
+      meta: { ...findRoute('/canzoni'), tab: 'giochi' },
+    },
+    {
+      path: '/canzoni/:id',
+      name: 'canzone',
+      component: () => import('./views/CanzoneView.vue'),
+      props: true,
+      meta: { tab: 'giochi' },
+    },
+    {
       path: '/giochi',
       name: 'games',
       component: () => import('./views/GameView.vue'),

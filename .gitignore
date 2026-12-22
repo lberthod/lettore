@@ -135,3 +135,7 @@ ios/App/App/GoogleService-Info.plist
 # Icône/splash source générés à la volée (voir apk doc.md / apkdoc.md) — pas
 # la source de vérité, régénérables depuis public/favicon.svg.
 resources/
+
+# CantaLingua : prises WAV brutes (~20 Mo chacune) et journaux
+canzoni/raw/
+canzoni/logs/
