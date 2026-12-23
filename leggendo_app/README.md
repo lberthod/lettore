@@ -45,16 +45,16 @@ flutter run --dart-define=AUDIO_BASE_URL=http://localhost:8000   # tester des MP
 
 Nécessite un JDK 17 (absent sur ce Mac au 18 déc. 2026) : `brew install --cask temurin@17`.
 
-## Gratuit et Premium
+## Démo et version complète
 
-Achat unique à vie (`fr.leggendo.premium`, non consommable, 9,90 EUR / CHF, 9,99 USD), via
+Achat unique à vie (`fr.leggendo.premium`, non consommable, 5 CHF ou palier le plus proche), via
 `in_app_purchase` (StoreKit / Play Billing), avec « Restaurer ». Règles dans `lib/premium/premium.dart` (`Access`) :
 
-| Gratuit | Premium |
+| Démo | Version complète |
 |---|---|
 | Tous les textes A1 + 3 « assaggi » par niveau A2–C2 | 466 textes |
 | 1er chapitre de chaque Classico | Classici complets |
-| 30 mots gardés, deck Essenziali A1, 5 recherches Dizionario / jour | Impara complet, Dizionario, conjugaisons, mots illimités |
+| 30 mots gardés, 5 chansons, decks Primi passi et Essenziali A1, 5 recherches Dizionario / jour | Impara complet, Dizionario, conjugaisons, mots illimités |
 
 Le produit doit être créé avec cet identifiant dans App Store Connect et la Play Console.
 L'achat est mémorisé localement (pas de serveur de vérification des reçus).

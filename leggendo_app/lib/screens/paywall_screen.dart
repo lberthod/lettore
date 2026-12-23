@@ -48,8 +48,8 @@ class _PaywallScreenState extends State<PaywallScreen> {
 
   static const _headline = {
     PaywallReason.general: 'Tutto Leggendo, per sempre',
-    PaywallReason.text: 'Ce texte fait partie de Premium',
-    PaywallReason.chapter: 'La suite de ce livre est dans Premium',
+    PaywallReason.text: 'Ce texte est dans la version complète',
+    PaywallReason.chapter: 'La suite de ce livre est dans la version complète',
     PaywallReason.words: 'Gardez tous vos mots',
     PaywallReason.studioVoice: 'Écoutez chaque texte avec la voix italienne',
     PaywallReason.learn: 'Débloquez tous les parcours de vocabulaire',
@@ -110,7 +110,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
             ),
             const SizedBox(height: 18),
             Text(
-              'Leggendo Premium',
+              'Leggendo · version complète',
               style: t.textTheme.labelLarge?.copyWith(
                 color: t.colorScheme.primary,
                 letterSpacing: 1.2,
@@ -184,6 +184,14 @@ class _PaywallScreenState extends State<PaywallScreen> {
                     ),
                   ),
                   const Text('une seule fois · à vie · sans abonnement'),
+                  const SizedBox(height: 10),
+                  Text(
+                    'La démo reste à vous : textes A1 et quelques textes de chaque '
+                    'niveau, premier chapitre des livres, ${Access.freeSongs} chansons, '
+                    'vocabulaire Primi passi et A1.',
+                    textAlign: TextAlign.center,
+                    style: t.textTheme.bodySmall,
+                  ),
                 ],
               ),
             ),

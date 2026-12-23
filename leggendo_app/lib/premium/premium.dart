@@ -11,7 +11,7 @@ import '../store.dart';
 
 /// Identifiant du produit non consommable « Leggendo Premium » (achat unique à
 /// vie). À créer avec ce même identifiant dans App Store Connect et la Google
-/// Play Console, au palier 9,90 EUR / 9,90 CHF / 9,99 USD selon les pays.
+/// Play Console, à 5 CHF (ou le palier le plus proche dans chaque pays).
 const premiumProductId = 'fr.leggendo.premium';
 
 /// Build personnel ou de test, installé hors store : tout est débloqué.
@@ -47,14 +47,15 @@ class PremiumService extends ChangeNotifier {
   String? notice;
   ProductDetails? product;
 
-  /// Prix localisé fourni par le store (« 9,90 € », « CHF 9.90 »…).
-  String get price => product?.price ?? '9,90';
+  /// Prix localisé fourni par le store (« 4,99 € », « CHF 5.00 »…) ;
+  /// indicatif tant que le store n'a pas répondu.
+  String get price => product?.price ?? 'env. 5 CHF';
 
   static const _unavailable =
       'Le store est injoignable. Vérifiez votre connexion, puis réessayez.';
   static const _waiting =
-      'Paiement en attente de validation. Premium se débloquera tout seul '
-      'dès qu\'il sera confirmé.';
+      'Paiement en attente de validation. La version complète se '
+      'débloquera toute seule dès qu\'il sera confirmé.';
 
   Future<void> load() async {
     _p = await SharedPreferences.getInstance();

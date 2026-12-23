@@ -147,8 +147,8 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 6),
               child: Text(
                 n == 0
-                    ? 'Plus de fiche gratuite aujourd\'hui'
-                    : '$n fiche${n > 1 ? 's' : ''} gratuite${n > 1 ? 's' : ''} aujourd\'hui',
+                    ? 'Démo : plus de fiche aujourd\'hui'
+                    : 'Démo : encore $n fiche${n > 1 ? 's' : ''} aujourd\'hui',
                 style: t.textTheme.labelMedium?.copyWith(
                   color: t.colorScheme.onSurfaceVariant,
                 ),
