@@ -101,8 +101,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    'Sans compte ni publicité. Les textes A1 sont gratuits ; le reste se débloque '
-                    'en un seul achat, si vous le souhaitez. Vos progrès restent sur cet appareil.',
+                    'Vous commencez avec la démo : tous les textes A1 et un aperçu du reste. '
+                    'La version complète se débloque en un seul achat, sans abonnement. '
+                    'Sans compte ni publicité. Vos progrès restent sur cet appareil.',
                     textAlign: TextAlign.center,
                     style: t.textTheme.bodySmall,
                   ),

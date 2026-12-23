@@ -69,12 +69,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     : Theme.of(context).colorScheme.primary,
               ),
               title: Text(
-                prem.isPremium ? 'Premium activé' : 'Leggendo Premium',
+                prem.isPremium ? 'Version complète activée' : 'Version démo',
               ),
               subtitle: Text(
                 prem.isPremium
                     ? 'Merci ! Tout est débloqué sur cet appareil.'
-                    : 'Tout débloquer pour ${prem.price}, une seule fois',
+                    : 'Version complète : ${prem.price}, une seule fois',
               ),
               trailing: prem.isPremium
                   ? null
@@ -156,8 +156,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Text(
-              'Sans compte ni publicité. Les textes A1 sont gratuits ; Premium débloque tout le '
-              'reste en un seul achat. Vos progrès et vos mots restent sur cet appareil.\nleggendo.fr',
+              'Sans compte ni publicité. La démo contient les textes A1 et un aperçu du reste ; '
+              'la version complète débloque tout en un seul achat. Vos progrès et vos mots restent sur cet appareil.\nleggendo.fr',
               style: t.textTheme.bodySmall,
             ),
           ),

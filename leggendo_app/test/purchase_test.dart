@@ -28,8 +28,8 @@ class FakeStore implements InAppPurchase {
             id: premiumProductId,
             title: '',
             description: '',
-            price: '9,90 €',
-            rawPrice: 9.9,
+            price: '4,99 €',
+            rawPrice: 4.99,
             currencyCode: 'EUR',
           ),
         ],
@@ -101,7 +101,7 @@ void main() {
   test('achat réussi : débloqué et validé auprès du store', () async {
     await prem.load();
     await settle();
-    expect(prem.price, '9,90 €');
+    expect(prem.price, '4,99 €');
     await prem.buy();
     expect(prem.busy, isTrue);
     store.flow.add([

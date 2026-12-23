@@ -581,7 +581,7 @@ class _DeckTile extends StatelessWidget {
                   else
                     IconButton(
                       tooltip: locked && !active
-                          ? 'Deck Premium'
+                          ? 'Version complète'
                           : active
                           ? 'Retirer du ripasso del giorno'
                           : 'Ajouter au ripasso del giorno',
