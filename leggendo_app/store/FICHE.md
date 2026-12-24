@@ -33,7 +33,7 @@ CHANTEZ
 • 20 chansons originales pour apprendre, avec paroles, traduction et mode à trous
 
 DÉCOUVREZ LES CLASSIQUES
-• 16 livres et contes, dont Pinocchio, en texte authentique (certains en extraits)
+• 16 livres et contes : Pinocchio en texte authentique, des contes adaptés et des extraits de grands classiques
 
 CONSULTEZ LE DICTIONNAIRE
 • Plus de 11 000 mots et 2 500 verbes conjugués aux temps essentiels
