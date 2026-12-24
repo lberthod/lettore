@@ -1,6 +1,6 @@
 # Fiche Google Play de Leggendo
 
-Textes à copier dans la Play Console. Images : `icone-512.png`, `banniere-1024x500.png`, `captures/` (8 images, 1080 × 1920).
+Textes à copier dans la Play Console. Images : `icone-512.png`, `banniere-1024x500.png`, `captures/` (8 images, 1080 × 1920). Bannière et icône : dessins SVG (`tool/icona/`). Captures signalées « IA » dans la Console, car elles montrent des illustrations générées : 1, 2, 4, 5 et 8.
 
 ## Nom (30 caractères au plus)
 
@@ -75,16 +75,16 @@ Première version de Leggendo : textes gradués, livres, chansons, cartes de voc
 
 ## Questionnaires (« Contenu de l'application »)
 
-Réponses proposées d'après le code de l'app. À relire avant de les envoyer : c'est l'éditeur qui en répond.
+Réponses saisies dans la Console le 24 décembre 2026. À revoir si le contenu de l'app change.
 
-| Question | Réponse proposée |
+| Question | Réponse |
 |---|---|
 | Publicités | Non |
-| Accès à l'app | Une partie est payante. Indiquer : « Sans compte. La version complète est un achat intégré. » |
+| Accès à l'app | Une partie est payante. Les examinateurs l'ouvrent avec un code : Réglages, « Code d'accès ». Le code est dans `~/.leggendo-cles/code-examinateurs-google.txt`, jamais dans le dépôt. |
 | Public cible | 13 ans et plus (pas d'enfants, sinon la politique Familles s'applique) |
 | Actualités, santé, finance, administration | Non |
 | Identifiant publicitaire | Non |
-| Classification du contenu | Répondre selon les textes : polars et classiques peuvent évoquer crimes, mort ou alcool, sans image violente ni contenu sexuel. À vérifier. |
+| Classification du contenu | Violence racontée (classiques, polars), sang rare, insultes rares (textes et dictionnaire), alcool, tabac et médicaments évoqués, une scène de roulette ; pas de contenu sexuel. Audio en ligne : oui. Note calculée : Adolescents / 12 ans et plus. |
 | Échanges entre utilisateurs, partage de position | Non |
 | Achats numériques | Oui |
 

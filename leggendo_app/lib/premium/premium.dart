@@ -1,5 +1,7 @@
 import 'dart:async';
+import 'dart:convert';
 
+import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:in_app_purchase_android/billing_client_wrappers.dart';
@@ -19,6 +21,12 @@ const premiumProductId = 'fr.leggendo.premium';
 /// À ne jamais passer pour un build destiné aux stores.
 const premiumUnlockedBuild = bool.fromEnvironment('PREMIUM_UNLOCKED');
 
+/// Empreinte SHA-256 du code remis aux examinateurs de Google Play, qui
+/// doivent voir la version complète sans acheter. Le code lui-même n'est pas
+/// dans le dépôt (public).
+const _reviewCodeHash =
+    'e11c73deb8d04ae95c44c32db0430df636ed86e25bc8a4a61dce97ff0f7f1630';
+
 /// État Premium et achat intégré (StoreKit / Google Play Billing).
 ///
 /// Pas de compte ni de serveur : l'achat est mémorisé localement et
@@ -27,9 +35,10 @@ class PremiumService extends ChangeNotifier {
   static const _key = 'premium.unlocked';
 
   /// [store] : remplaçable dans les tests.
-  PremiumService({this.store});
+  PremiumService({this.store, this.reviewCodeHash = _reviewCodeHash});
 
   final InAppPurchase? store;
+  final String reviewCodeHash;
   late final InAppPurchase _iap = store ?? InAppPurchase.instance;
   late SharedPreferences _p;
   StreamSubscription<List<PurchaseDetails>>? _sub;
@@ -216,6 +225,19 @@ class PremiumService extends ChangeNotifier {
     isPremium = v;
     _p.setBool(_key, v);
     _notify();
+  }
+
+  /// Débloque la version complète si [code] est le bon (casse, espaces et
+  /// tirets indifférents).
+  bool redeemCode(String code) {
+    final clean = code.toUpperCase().replaceAll(RegExp('[^A-Z0-9]'), '');
+    if (sha256.convert(utf8.encode(clean)).toString() != reviewCodeHash) {
+      return false;
+    }
+    error = null;
+    notice = null;
+    _unlock(true);
+    return true;
   }
 
   /// Bascule de test, visible seulement dans les builds de debug.

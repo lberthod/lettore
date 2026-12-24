@@ -46,6 +46,7 @@ dependencies:
   wakelock_plus: ^1.8.2
   in_app_purchase_android: ^0.5.5
   url_launcher: ^6.3.3
+  crypto: ^3.0.8
 
 dev_dependencies:
   flutter_test:
