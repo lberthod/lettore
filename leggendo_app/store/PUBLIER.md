@@ -2,8 +2,8 @@
 
 ## 1. Une seule fois
 
-1. Ouvrir le compte sur https://play.google.com/console (25 $), vérifier son identité, puis créer le profil de paiement.
-2. Mettre en ligne la page https://leggendo.fr/confidentialite à jour (section 5, « Application mobile »).
+1. Compte Play Console : déjà ouvert. Déclarer le statut de professionnel (demandé par Google d'ici février 2027) et vérifier le profil de paiement.
+2. Page https://leggendo.fr/confidentialite : en ligne depuis le 24 décembre 2026.
 3. Créer la clé de publication, depuis la racine du dépôt :
 
    ```bash
@@ -29,7 +29,6 @@ Ne pas ajouter `PREMIUM_UNLOCKED=true` : tout serait débloqué pour tout le mon
 2. Remplir la fiche et les questionnaires avec `FICHE.md`.
 3. Envoyer le `.aab` en **test interne**, puis créer le produit `fr.leggendo.premium`.
 4. Ajouter son adresse aux testeurs de licence et faire un achat test, puis « Restaurer un achat ».
-5. Lancer le **test fermé**. Un compte personnel créé après le 13 novembre 2023 doit réunir au moins 12 testeurs, inscrits 14 jours d'affilée ; en viser 15.
-6. Demander l'accès à la production, puis publier.
+5. Publier en production. Le compte a des applis depuis 2017 : le test fermé à 12 testeurs, imposé aux comptes personnels créés après le 13 novembre 2023, ne devrait pas s'appliquer. À confirmer dans la Console.
 
 L'app installée par câble a une autre signature : il faut la désinstaller avant d'installer celle de Google Play, et la progression du téléphone peut être perdue.
