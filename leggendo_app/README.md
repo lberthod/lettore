@@ -52,9 +52,9 @@ Achat unique à vie (`fr.leggendo.premium`, non consommable, 5 CHF ou palier le 
 
 | Démo | Version complète |
 |---|---|
-| Tous les textes A1 + 3 « assaggi » par niveau A2–C2 | 466 textes |
-| 1er chapitre de chaque Classico | Classici complets |
-| 30 mots gardés, 5 chansons, decks Primi passi et Essenziali A1, 5 recherches Dizionario / jour | Impara complet, Dizionario, conjugaisons, mots illimités |
+| Tous les textes A1 + 10 « assaggi » par niveau A2–C2 | 466 textes |
+| 2 premiers chapitres de chaque Classico | Classici complets |
+| 100 mots gardés, 8 chansons, decks Primi passi, Essenziali A1, voyages et cuisine, 15 recherches Dizionario / jour | Impara complet, Dizionario, conjugaisons, mots illimités |
 
 Le produit doit être créé avec cet identifiant dans App Store Connect et la Play Console.
 L'achat est mémorisé localement (pas de serveur de vérification des reçus).

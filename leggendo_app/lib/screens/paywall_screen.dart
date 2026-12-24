@@ -186,9 +186,9 @@ class _PaywallScreenState extends State<PaywallScreen> {
                   const Text('une seule fois · à vie · sans abonnement'),
                   const SizedBox(height: 10),
                   Text(
-                    'La démo reste à vous : textes A1 et quelques textes de chaque '
-                    'niveau, premier chapitre des livres, ${Access.freeSongs} chansons, '
-                    'vocabulaire Primi passi et A1.',
+                    'La démo reste à vous : textes A1, ${Access.samplesPerLevel} textes par niveau '
+                    'supérieur, ${Access.freeChapters} chapitres par livre, ${Access.freeSongs} chansons, '
+                    'vocabulaire de base, voyages et cuisine.',
                     textAlign: TextAlign.center,
                     style: t.textTheme.bodySmall,
                   ),

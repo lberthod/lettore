@@ -39,7 +39,7 @@ CONSULTEZ LE DICTIONNAIRE
 • Plus de 11 000 mots et 2 500 verbes conjugués aux temps essentiels
 
 LA DÉMO
-L'app s'installe comme une démo, sans limite de durée : tous les textes A1 et trois textes de chaque niveau supérieur, le premier chapitre de chaque livre, 5 chansons, deux paquets de cartes (« Primi passi » et A1), 30 mots gardés et 5 fiches de dictionnaire par jour.
+L'app s'installe comme une démo, sans limite de durée : tous les textes A1 et dix textes de chaque niveau supérieur, les deux premiers chapitres de chaque livre, 8 chansons, quatre paquets de cartes (« Primi passi », A1, voyages et cuisine), 100 mots gardés et 15 fiches de dictionnaire par jour.
 
 LA VERSION COMPLÈTE
 Un seul achat débloque tout, à vie. Pas d'abonnement.
