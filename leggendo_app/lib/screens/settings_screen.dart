@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../audio/reader_audio.dart';
 import '../models.dart';
@@ -152,6 +153,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
               child: const Text('Vider'),
             ),
           ),
+          ListTile(
+            leading: const Icon(Icons.privacy_tip_outlined),
+            title: const Text('Confidentialité'),
+            subtitle: const Text('leggendo.fr/confidentialite'),
+            trailing: const Icon(Icons.open_in_new, size: 18),
+            onTap: () => _openPrivacy(context),
+          ),
           const Divider(height: 32),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -162,6 +170,22 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+Future<void> _openPrivacy(BuildContext context) async {
+  final messenger = ScaffoldMessenger.of(context);
+  final uri = Uri.parse('https://leggendo.fr/confidentialite');
+  var ok = false;
+  try {
+    ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
+  } catch (_) {}
+  if (!ok) {
+    messenger.showSnackBar(
+      const SnackBar(
+        content: Text('Page à consulter : leggendo.fr/confidentialite'),
       ),
     );
   }

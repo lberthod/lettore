@@ -26,6 +26,12 @@ import { CONTACT_EMAIL, PUBLISHER, LEGAL_UPDATED, LEGAL_UPDATED_ISO } from '../l
       paiement, sans abonnement et sans publicité. Rien n'est vendu sur le
       site.
     </p>
+    <p>
+      L'application mobile s'installe comme une démo gratuite. Sa version
+      complète est un achat unique facultatif, sans abonnement, conclu dans
+      Google Play ou l'App Store ; le paiement et les remboursements suivent
+      les règles du store, sans limiter vos droits légaux.
+    </p>
 
     <h2>3. Compte facultatif</h2>
     <p>
