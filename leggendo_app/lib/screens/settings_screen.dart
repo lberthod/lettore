@@ -1,5 +1,7 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../audio/reader_audio.dart';
 import '../models.dart';
@@ -152,6 +154,24 @@ class _SettingsScreenState extends State<SettingsScreen> {
               child: const Text('Vider'),
             ),
           ),
+          ListTile(
+            leading: const Icon(Icons.privacy_tip_outlined),
+            title: const Text('Confidentialité'),
+            subtitle: const Text('leggendo.fr/confidentialite'),
+            trailing: const Icon(Icons.open_in_new, size: 18),
+            onTap: () => _openPrivacy(context),
+          ),
+          // Android seulement : Apple interdit les codes de déblocage.
+          if (defaultTargetPlatform == TargetPlatform.android &&
+              !context.watch<PremiumService>().isPremium)
+            ListTile(
+              leading: const Icon(Icons.key_outlined),
+              title: const Text('Code d\'accès'),
+              onTap: () => showDialog<void>(
+                context: context,
+                builder: (_) => const _CodeDialog(),
+              ),
+            ),
           const Divider(height: 32),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -165,4 +185,67 @@ class _SettingsScreenState extends State<SettingsScreen> {
       ),
     );
   }
+}
+
+Future<void> _openPrivacy(BuildContext context) async {
+  final messenger = ScaffoldMessenger.of(context);
+  final uri = Uri.parse('https://leggendo.fr/confidentialite');
+  var ok = false;
+  try {
+    ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
+  } catch (_) {}
+  if (!ok) {
+    messenger.showSnackBar(
+      const SnackBar(
+        content: Text('Page à consulter : leggendo.fr/confidentialite'),
+      ),
+    );
+  }
+}
+
+class _CodeDialog extends StatefulWidget {
+  const _CodeDialog();
+
+  @override
+  State<_CodeDialog> createState() => _CodeDialogState();
+}
+
+class _CodeDialogState extends State<_CodeDialog> {
+  final _code = TextEditingController();
+  String? _error;
+
+  @override
+  void dispose() {
+    _code.dispose();
+    super.dispose();
+  }
+
+  void _submit() {
+    if (context.read<PremiumService>().redeemCode(_code.text)) {
+      Navigator.pop(context);
+    } else {
+      setState(() => _error = 'Ce code n\'est pas valable.');
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+    title: const Text('Code d\'accès'),
+    content: TextField(
+      controller: _code,
+      autofocus: true,
+      autocorrect: false,
+      enableSuggestions: false,
+      textCapitalization: TextCapitalization.characters,
+      decoration: InputDecoration(labelText: 'Code', errorText: _error),
+      onSubmitted: (_) => _submit(),
+    ),
+    actions: [
+      TextButton(
+        onPressed: () => Navigator.pop(context),
+        child: const Text('Annuler'),
+      ),
+      FilledButton(onPressed: _submit, child: const Text('Valider')),
+    ],
+  );
 }

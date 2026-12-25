@@ -1,5 +1,7 @@
 import 'dart:async';
+import 'dart:convert';
 
+import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:in_app_purchase_android/billing_client_wrappers.dart';
@@ -19,6 +21,12 @@ const premiumProductId = 'fr.leggendo.premium';
 /// À ne jamais passer pour un build destiné aux stores.
 const premiumUnlockedBuild = bool.fromEnvironment('PREMIUM_UNLOCKED');
 
+/// Empreinte SHA-256 du code remis aux examinateurs de Google Play, qui
+/// doivent voir la version complète sans acheter. Le code lui-même n'est pas
+/// dans le dépôt (public).
+const _reviewCodeHash =
+    'e11c73deb8d04ae95c44c32db0430df636ed86e25bc8a4a61dce97ff0f7f1630';
+
 /// État Premium et achat intégré (StoreKit / Google Play Billing).
 ///
 /// Pas de compte ni de serveur : l'achat est mémorisé localement et
@@ -27,9 +35,10 @@ class PremiumService extends ChangeNotifier {
   static const _key = 'premium.unlocked';
 
   /// [store] : remplaçable dans les tests.
-  PremiumService({this.store});
+  PremiumService({this.store, this.reviewCodeHash = _reviewCodeHash});
 
   final InAppPurchase? store;
+  final String reviewCodeHash;
   late final InAppPurchase _iap = store ?? InAppPurchase.instance;
   late SharedPreferences _p;
   StreamSubscription<List<PurchaseDetails>>? _sub;
@@ -218,6 +227,19 @@ class PremiumService extends ChangeNotifier {
     _notify();
   }
 
+  /// Débloque la version complète si [code] est le bon (casse, espaces et
+  /// tirets indifférents).
+  bool redeemCode(String code) {
+    final clean = code.toUpperCase().replaceAll(RegExp('[^A-Z0-9]'), '');
+    if (sha256.convert(utf8.encode(clean)).toString() != reviewCodeHash) {
+      return false;
+    }
+    error = null;
+    notice = null;
+    _unlock(true);
+    return true;
+  }
+
   /// Bascule de test, visible seulement dans les builds de debug.
   void debugToggle() {
     if (kDebugMode) _unlock(!isPremium);
@@ -234,17 +256,24 @@ class PremiumService extends ChangeNotifier {
 
 /// Ce qui est accessible sans Premium : un aperçu utile, qui donne envie du reste.
 class Access {
-  static const freeSavedWords = 30;
-  static const freeDictionaryLookupsPerDay = 5;
-  static const samplesPerLevel = 3;
-  static const freeDeckIds = {'primi_passi', 'essenziali_A1', 'mine'};
+  static const freeSavedWords = 100;
+  static const freeDictionaryLookupsPerDay = 15;
+  static const samplesPerLevel = 10;
+  static const freeChapters = 2;
+  static const freeDeckIds = {
+    'primi_passi',
+    'essenziali_A1',
+    'tema_viaggi',
+    'tema_cucina',
+    'mine',
+  };
 
   final bool premium;
   final Set<String> _sampleIds;
 
   Access(this.premium, List<TextMeta> texts) : _sampleIds = _samples(texts);
 
-  /// Tous les textes A1, plus 3 « assaggi » par niveau supérieur (les premiers
+  /// Tous les textes A1, plus [samplesPerLevel] « assaggi » par niveau supérieur (les premiers
   /// de l'index, ordre stable).
   static Set<String> _samples(List<TextMeta> texts) {
     final out = <String>{};
@@ -263,8 +292,9 @@ class Access {
   bool canReadText(String id) => premium || _sampleIds.contains(id);
   bool isSample(String id) => !premium && _sampleIds.contains(id);
 
-  /// Premier chapitre de chaque Classico offert.
-  bool canReadChapter(int chapterIndex) => premium || chapterIndex == 0;
+  /// Les premiers chapitres de chaque Classico sont offerts.
+  bool canReadChapter(int chapterIndex) =>
+      premium || chapterIndex < freeChapters;
 
   bool canSaveMoreWords(AppStore s) =>
       premium || s.words.length < freeSavedWords;
@@ -272,13 +302,17 @@ class Access {
   bool canUseDeck(String deckId) => premium || freeDeckIds.contains(deckId);
 
   /// CantaLingua : les premières chansons sont offertes.
-  static const freeSongs = 5;
+  static const freeSongs = 8;
   bool canPlaySong(int n) => premium || n <= freeSongs;
 
   /// Voix studio : partout en Premium, sur les textes gratuits sinon.
   bool studioVoiceFor(String docKey) {
     if (premium) return true;
-    if (docKey.startsWith('book:')) return docKey.endsWith('/01');
+    if (docKey.startsWith('book:')) {
+      return [
+        for (var i = 1; i <= freeChapters; i++) '/${'$i'.padLeft(2, '0')}',
+      ].any(docKey.endsWith);
+    }
     return _sampleIds.contains(docKey);
   }
 }

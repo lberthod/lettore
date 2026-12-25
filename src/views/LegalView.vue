@@ -48,7 +48,8 @@ import { CONTACT_EMAIL, PUBLISHER, HOST, LEGAL_UPDATED, LEGAL_UPDATED_ISO } from
     <h2>Activité</h2>
     <p>
       Leggendo est un service gratuit d'apprentissage de l'italien par la
-      lecture. Il ne vend rien et n'affiche aucune publicité.
+      lecture. Le site ne vend rien et n'affiche aucune publicité ;
+      l'application mobile propose un achat unique facultatif, traité par le store.
     </p>
 
     <h2>Propriété intellectuelle</h2>

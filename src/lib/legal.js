@@ -28,5 +28,5 @@ export const HOST = {
 // Date de dernière mise à jour des pages légales, écrite en toutes lettres
 // (jamais via toLocaleDateString : un robot dont la locale est thaïe lisait
 // « 2569 E. B. », année du calendrier bouddhique).
-export const LEGAL_UPDATED = '22 octobre 2026'
-export const LEGAL_UPDATED_ISO = '2026-10-22'
+export const LEGAL_UPDATED = '24 décembre 2026'
+export const LEGAL_UPDATED_ISO = '2026-12-24'
