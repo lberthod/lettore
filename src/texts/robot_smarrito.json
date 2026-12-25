@@ -10,7 +10,7 @@
     "Bip guarda a destra e a sinistra. Non vede la casa. Bip è nella campagna, tra prati verdi e alberi alti.",
     "«Sono perso» pensa Bip. Le sue luci diventano gialle. Bip ha un po' di paura, ma decide di camminare.",
     "Vicino a un albero c'è una mucca. La mucca mangia l'erba tranquilla. Bip si avvicina piano piano.",
-    "«Scusa, mucca» dice Bip. «Sai dov'è la mia casa? Ho i muri bianchi e il tetto rosso.»",
+    "«Scusa, mucca» dice Bip. «Sai dov'è la mia casa? Ha i muri bianchi e il tetto rosso.»",
     "La mucca alza la testa e risponde: «Non conosco la tua casa. Ma se segui il fiume, trovi il cavallo. Lui conosce bene la campagna.»",
     "Bip ringrazia la mucca e cammina verso il fiume. L'acqua del fiume è chiara e fredda. Un cavallo beve vicino alla riva.",
     "«Buongiorno, cavallo» dice Bip. «Cerco la mia casa. Puoi aiutarmi?» Il cavallo guarda Bip con curiosità.",
@@ -28,7 +28,7 @@
     "Dietro la collina, Bip vede finalmente la sua casa. Ha i muri bianchi e il tetto rosso, proprio come Bip ricordava.",
     "La famiglia di Bip esce di corsa dal giardino. «Bip, sei tornato!» dicono tutti insieme. Bip è molto felice.",
     "Bip racconta tutto: la mucca gentile, il cavallo saggio, gli uccelli veloci, il coniglio simpatico e le anatre allegre.",
-    "La sera, Bip guarda le stelle dal giardino. Bip pensa che la campagna è piena di amici buoni. Domani Bip vuole tornare a salutarli tutti."
+    "La sera, Bip guarda le stelle dal giardino. Per Bip la campagna è piena di amici buoni. Domani Bip vuole tornare a salutarli tutti."
   ],
   "questions": [
     {
@@ -109,7 +109,6 @@
     "chiede": "demande",
     "chiedi": "demande (tu demandes)",
     "chiara": "claire",
-    "che": "que/qui",
     "ci": "y",
     "città": "ville",
     "collina": "colline",
@@ -161,7 +160,6 @@
     "guarda": "regarde",
     "guardano": "regardent",
     "ha": "a (il/elle a)",
-    "ho": "j'ai",
     "i": "les",
     "il": "le",
     "in": "dans",
@@ -303,7 +301,7 @@
     "Bip si avvicina piano piano.": "Bip s'approche tout doucement.",
     "«Scusa, mucca» dice Bip.": "« Excuse-moi, vache » dit Bip.",
     "«Sai dov'è la mia casa?": "« Sais-tu où est ma maison ?",
-    "Ho i muri bianchi e il tetto rosso.": "J'ai les murs blancs et le toit rouge.",
+    "Ha i muri bianchi e il tetto rosso.": "Elle a des murs blancs et un toit rouge.",
     "»": "»",
     "La mucca alza la testa e risponde: «Non conosco la tua casa.": "La vache lève la tête et répond : « Je ne connais pas ta maison.",
     "Ma se segui il fiume, trovi il cavallo.": "Mais si tu suis la rivière, tu trouves le cheval.",
@@ -353,7 +351,7 @@
     "Bip è molto felice.": "Bip est très heureux.",
     "Bip racconta tutto: la mucca gentile, il cavallo saggio, gli uccelli veloci, il coniglio simpatico e le anatre allegre.": "Bip raconte tout : la vache gentille, le cheval sage, les oiseaux rapides, le lapin sympathique et les canards joyeux.",
     "La sera, Bip guarda le stelle dal giardino.": "Le soir, Bip regarde les étoiles depuis le jardin.",
-    "Bip pensa che la campagna è piena di amici buoni.": "Bip pense que la campagne est pleine de bons amis.",
+    "Per Bip la campagna è piena di amici buoni.": "Pour Bip, la campagne est pleine de bons amis.",
     "Domani Bip vuole tornare a salutarli tutti.": "Demain, Bip veut retourner tous les saluer."
   }
 }

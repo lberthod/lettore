@@ -9,7 +9,7 @@
     "— Buonasera! Sì, abbiamo una stanza libera al secondo piano. Venite da lontano?",
     "— Camminiamo da stamattina, circa sei ore. Siamo davvero stanchi ma felici.",
     "— Capisco bene. La cena è alle sette: stasera abbiamo polenta e formaggio locale.",
-    "— Perfetto, non vediamo l'ora! A che ora parte il sentiero per la vetta domani?",
+    "— Perfetto, non vediamo l'ora! A che ora conviene partire domani per la vetta?",
     "— Vi consiglio di partire presto, verso le sei, per evitare le nuvole del pomeriggio."
   ],
   "questions": [
@@ -63,6 +63,7 @@
     "circa": "environ",
     "consiglia": "conseille",
     "consiglio": "je conseille",
+    "conviene": "il vaut mieux",
     "cosa": "chose",
     "da": "depuis",
     "davvero": "vraiment",
@@ -71,7 +72,6 @@
     "domani": "demain",
     "due": "deux",
     "e": "et",
-    "è": "est",
     "evitare": "éviter",
     "felici": "heureux",
     "formaggio": "fromage",
@@ -97,7 +97,6 @@
     "nuvole": "nuages",
     "ora": "heure",
     "ore": "heures",
-    "parte": "part",
     "partire": "partir",
     "per": "pour",
     "perfetto": "parfait",
@@ -111,16 +110,15 @@
     "ristorante": "restaurant",
     "secondo": "deuxième",
     "sei": "six",
-    "sentiero": "sentier",
     "sette": "sept",
     "siamo": "nous sommes",
-    "sì": "oui",
     "sono": "sont",
     "stamattina": "ce matin",
     "stanchi": "fatigués",
     "stanotte": "cette nuit",
     "stanza": "chambre",
     "stasera": "ce soir",
+    "sì": "oui",
     "tempo": "temps",
     "trenta": "trente",
     "un": "un",
@@ -131,7 +129,8 @@
     "vetta": "sommet",
     "vi": "vous",
     "viaggiatori": "voyageurs",
-    "vicino": "proche"
+    "vicino": "proche",
+    "è": "est"
   },
   "sentences": {
     "— Buonasera, avete ancora posti letto per stanotte?": "— Bonsoir, avez-vous encore des lits disponibles pour cette nuit ?",
@@ -144,7 +143,7 @@
     "— Capisco bene.": "— Je comprends bien.",
     "La cena è alle sette: stasera abbiamo polenta e formaggio locale.": "Le dîner est à sept heures : ce soir nous avons de la polenta et du fromage local.",
     "— Perfetto, non vediamo l'ora!": "— Parfait, nous avons hâte !",
-    "A che ora parte il sentiero per la vetta domani?": "À quelle heure part le sentier pour le sommet demain ?",
+    "A che ora conviene partire domani per la vetta?": "À quelle heure vaut-il mieux partir demain pour le sommet ?",
     "— Vi consiglio di partire presto, verso le sei, per evitare le nuvole del pomeriggio.": "— Je vous conseille de partir tôt, vers six heures, pour éviter les nuages de l'après-midi."
   }
 }

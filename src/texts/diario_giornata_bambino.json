@@ -10,7 +10,7 @@
     "A scuola imparo i numeri e i colori. Gioco con i miei amici in cortile. La maestra è molto gentile.",
     "Nel pomeriggio torno a casa. Faccio i compiti con mia mamma. Poi guardo un cartone animato.",
     "La sera ceniamo tutti insieme. Mangiamo la pasta e un'insalata. Mio papà racconta una storia divertente.",
-    "Prima di dormire, bacio la mamma e il papà. Dico buonanotte al mio cane. Domani è un altro giorno bello."
+    "Prima di dormire, bacio la mamma e il papà. Dico buonanotte al mio cane. Domani è un'altra bella giornata."
   ],
   "questions": [
     {
@@ -48,11 +48,9 @@
     "a": "à",
     "al": "au",
     "alle": "à (heure)",
-    "altro": "autre",
     "amici": "amis",
     "animato": "animé",
     "bacio": "j'embrasse",
-    "bello": "beau",
     "biscotti": "biscuits",
     "buonanotte": "bonne nuit",
     "cane": "chien",
@@ -121,7 +119,10 @@
     "un": "un",
     "un'insalata": "une salade",
     "una": "une",
-    "vado": "je vais"
+    "vado": "je vais",
+    "altra": "autre",
+    "bella": "belle",
+    "giornata": "journée"
   },
   "sentences": {
     "Lunedì.": "Lundi.",
@@ -143,6 +144,6 @@
     "Mio papà racconta una storia divertente.": "Mon papa raconte une histoire amusante.",
     "Prima di dormire, bacio la mamma e il papà.": "Avant de dormir, j'embrasse maman et papa.",
     "Dico buonanotte al mio cane.": "Je dis bonne nuit à mon chien.",
-    "Domani è un altro giorno bello.": "Demain c'est encore une belle journée."
+    "Domani è un'altra bella giornata.": "Demain est une autre belle journée."
   }
 }

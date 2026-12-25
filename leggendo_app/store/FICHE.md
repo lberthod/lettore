@@ -71,7 +71,7 @@ Première version de Leggendo : textes gradués, livres, chansons, cartes de voc
 | Identifiant | `fr.leggendo.premium` (exactement, il ne se modifie plus) |
 | Nom | Leggendo, version complète |
 | Description | Débloque tous les textes, livres, chansons, cartes et le dictionnaire, à vie. |
-| Prix | CHF 5.00 |
+| Prix | Suisse 5,00 CHF ; 21 pays de la zone euro et Monaco 4,99 EUR ; Canada 8,49 CAD (l'outil groupé ajoute la TVA : saisir le prix hors taxe) |
 
 ## Questionnaires (« Contenu de l'application »)
 
